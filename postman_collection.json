@@ -92,6 +92,10 @@
                   "    pm.expect(data).to.have.property('id');",
                   "    pm.expect(data).to.have.property('name');",
                   "    pm.expect(data).to.have.property('price');",
+                  "    pm.expect(data).to.have.property('stock');",
+                  "    pm.expect(data).to.have.property('in_stock');",
+                  "    pm.expect(data).to.have.property('has_image');",
+                  "    pm.expect(data).to.have.property('image_url');",
                   "});"
                 ],
                 "type": "text/javascript"
@@ -147,9 +151,11 @@
                   "pm.test(\"Статус-код 201 Created\", function () {",
                   "    pm.response.to.have.status(201);",
                   "});",
-                  "pm.test(\"Повертається створений об'єкт із ID\", function () {",
+                  "pm.test(\"Повертається створений об'єкт із ID та stock\", function () {",
                   "    var data = pm.response.json();",
                   "    pm.expect(data).to.have.property('id');",
+                  "    pm.expect(data).to.have.property('stock');",
+                  "    pm.expect(data.stock).to.eql(5);",
                   "    pm.expect(data.name).to.eql(\"Парка утеплена Postman\");",
                   "});"
                 ],
@@ -167,7 +173,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"name\": \"Парка утеплена Postman\",\n  \"category\": \"Парки\",\n  \"price\": 3750.0,\n  \"description\": \"Створено під час тестування Postman\"\n}"
+              "raw": "{\n  \"name\": \"Парка утеплена Postman\",\n  \"category\": \"Парки\",\n  \"price\": 3750.0,\n  \"stock\": 5,\n  \"description\": \"Створено під час тестування Postman\"\n}"
             },
             "url": {
               "raw": "{{baseUrl}}/api/v1/products",
@@ -680,6 +686,43 @@
             "body": {
               "mode": "raw",
               "raw": "{\n  \"name\": \"Ольга Ковальчук\",\n  \"phone\": \"+380671112233\",\n  \"address\": \"м. Львів, пр. Свободи, 12\",\n  \"coupon_code\": \"SALE10\",\n  \"items\": [\n    {\n      \"product_id\": 1,\n      \"quantity\": 1,\n      \"price\": 3200.0\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/orders",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "orders"]
+            }
+          }
+        },
+        {
+          "name": "POST Замовлення з перевищенням складу (409 Conflict)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('order rejected', () => {",
+                  "    pm.response.to.have.status(409);",
+                  "});",
+                  "pm.test('error message is present', () => {",
+                  "    pm.expect(pm.response.json()).to.have.property('error');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Тестовий Клієнт\",\n  \"phone\": \"+380671112233\",\n  \"address\": \"м. Київ, вул. Хрещатик, 1\",\n  \"items\": [\n    {\n      \"product_id\": 1,\n      \"quantity\": 999\n    }\n  ]\n}"
             },
             "url": {
               "raw": "{{baseUrl}}/api/v1/orders",

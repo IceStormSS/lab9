@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: outerwear-shop
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --bind 0.0.0.0:$PORT --workers 2 --threads 4 app:app
+    healthCheckPath: /health
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: FLASK_ENV
+        value: production
+      - key: DATABASE_PATH
+        value: /var/data/db.sqlite
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: TRUST_PROXY
+        value: "1"
+    disk:
+      name: shop-data
+      mountPath: /var/data
+      sizeGB: 1
