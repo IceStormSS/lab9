@@ -4,7 +4,7 @@
     {% set meta = category_meta(item.category) %}
     <div class="relative w-full aspect-[4/3] overflow-hidden bg-gray-100 {{ extra_class }}">
         {% if item.has_image %}
-            <img src="{{ url_for('shop_bp.product_image', product_id=item.id) }}"
+            <img src="{{ product_image_url(item) }}"
                  alt="{{ item.name }}"
                  loading="lazy" decoding="async"
                  class="w-full h-full object-cover transition duration-300 group-hover:scale-105">

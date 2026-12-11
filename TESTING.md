@@ -232,7 +232,7 @@ Coverage HTML written to dir htmlcov
 | 23 | `DELETE /api/v1/orders/99999` | `test_delete_order_not_found` | Спроба видалення неіснуючого замовлення | `404` |
 | 24 | `GET /api/v1/coupons` | `test_get_coupons_list` | Отримання списку 4 активних промокодів | `200` |
 | 25 | `POST /api/v1/coupons/validate` | `test_validate_coupon_case_insensitive` | Перевірка купона в нижньому регістрі (`sale10` -> `SALE10`) | `200` |
-| 26 | `POST /api/v1/coupons/validate` | `test_validate_coupon_invalid` | Перевірка недійсного промокоду (`valid: false`) | `200` |
+| 30 | `POST /api/v1/coupons/validate` | `test_validate_coupon_invalid` | Перевірка недійсного промокоду (`valid: false`) | `200` |
 | 27 | `POST /api/v1/coupons/validate` | `test_validate_coupon_missing_code` | Запит валідації без передачі коду купона | `400` |
 | 28 | `GET /api/v1/customers` | `test_get_customers_list` | Отримання списку клієнтів | `200` |
 | 29 | `GET /api/v2/products` | `test_api_v2_products_pagination` | Перевірка envelope-структури пагінації v2 (`page=1&per_page=4`) | `200` |
@@ -279,19 +279,20 @@ platform win32 -- Python 3.14.0, pytest-9.2.0, pluggy-1.7.0
 rootdir: C:\Users\sasko\Downloads\lab8-main
 configfile: pytest.ini
 testpaths: tests
-collected 121 items
+collected 125 items
 
-tests/test_integration_api.py ...............................            [ 25%]
-tests/test_lab09_features.py ..........................                  [ 47%]
+tests/test_integration_api.py ...............................            [ 24%]
+tests/test_lab09_features.py ..............................              [ 48%]
 tests/test_unit_calculations.py ..............................           [ 72%]
 tests/test_unit_validation.py ..................................         [100%]
 
-============================ 121 passed in 5.75s ===============================
+============================ 125 passed in 5.02s ==============================
 ```
 
-> 🆕 **ЛР9:** додано 26 integration-тестів у `tests/test_lab09_features.py` —
-> фото товарів, облік складу, обране, сортування/пагінація каталогу, нові поля
-> API, кастомна 404 та security-заголовки.
+> 🆕 **ЛР9:** додано 30 integration-тестів у `tests/test_lab09_features.py` —
+> фото товарів (завантаження, валідація, версіонування URL), облік складу,
+> обране, сортування/пагінація каталогу, нові поля API, кастомна 404 та
+> security-заголовки.
 
 ### 8.4. Фінальний звіт покриття коду (Full Application Coverage)
 
@@ -304,7 +305,7 @@ tests/test_unit_validation.py ..................................         [100%]
 ```text
 Name                      Stmts   Miss  Cover   Missing
 -------------------------------------------------------
-app.py                      118     37    69%   20, 44, 128-131, 136, 141-143, 147-149, 180, 190-200, 210, 215-222, 228-233, 240
+app.py                      124     37    70%   20, 44, 128-131, 136, 141-143, 147-149, 180, 190-200, 210, 215-222, 228-233, 240
 models.py                   248     40    84%   76, 176-178, 261-263, 362-363, 394-397, 405-411, 414-416, 439, 443-444, 446, 461, 467, 541, 545, 565, 588-590, 599, 610-616, 620-622
 routes\__init__.py            0      0   100%
 routes\admin.py             194    105    46%   22, 24, 29-31, 36-38, 45-46, 52-53, 59-71, 89-90, 95-97, 116-117, 126, 135-136, 140-141, 149, 151, 161-162, 178-180, 185-187, 193-194, 199-210, 215-217, 227-235, 247-252, 263-279, 285-287, 294-295, 301-319, 325-327
@@ -315,15 +316,15 @@ routes\shop.py               95     26    73%   19, 30, 35-36, 48-49, 92-93, 102
 routes\wishlist.py           48      4    92%   17, 22-23, 43
 services\__init__.py          0      0   100%
 services\catalog.py          16      2    88%   62-63
-services\images.py           84     13    85%   30-33, 49, 51, 68, 73, 78, 94-97
-services\serializers.py      11      2    82%   12, 17
+services\images.py           84     12    86%   30-33, 49, 51, 68, 73, 78, 94-97
+services\serializers.py      13      1    92%   12, 17
 services\validation.py      130      2    98%   76, 78
 -------------------------------------------------------
-TOTAL                      1173    278    76%
+TOTAL                      1181    276    77%
 ```
 
-Покриття зросло з 69 % (ЛР7) до **76 %** завдяки integration-тестам нових
-маршрутів (`shop.py` 22 % → 73 %, додано `wishlist.py` 92 %, `images.py` 85 %).
+Покриття зросло з 69 % (ЛР7) до **77 %** завдяки integration-тестам нових
+маршрутів (`shop.py` 22 % → 73 %, додано `wishlist.py` 92 %, `images.py` 86 %).
 Адмінські та службові гілки (`flash`, службові повідомлення) покриваються
 ручними сценаріями, наведеними у звіті ЛР9.
 

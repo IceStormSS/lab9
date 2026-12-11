@@ -17,7 +17,7 @@
     <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden grid grid-cols-1 md:grid-cols-2">
         <div class="relative bg-gradient-to-br {{ meta.gradient }} min-h-[320px] flex items-center justify-center">
             {% if product.has_image %}
-                <img src="{{ url_for('shop_bp.product_image', product_id=product.id) }}"
+                <img src="{{ product_image_url(product) }}"
                      alt="{{ product.name }}"
                      class="absolute inset-0 w-full h-full object-contain p-6">
             {% else %}

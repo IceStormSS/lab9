@@ -380,13 +380,13 @@ def set_product_image(product_id, data, mimetype, width, height):
     db = get_db()
     db.execute('''
         INSERT INTO product_images (product_id, data, mimetype, width, height, updated_at)
-        VALUES (?, ?, ?, ?, ?, CURRENT_TIMESTAMP)
+        VALUES (?, ?, ?, ?, ?, strftime('%Y-%m-%d %H:%M:%f', 'now'))
         ON CONFLICT(product_id) DO UPDATE SET
             data = excluded.data,
             mimetype = excluded.mimetype,
             width = excluded.width,
             height = excluded.height,
-            updated_at = CURRENT_TIMESTAMP;
+            updated_at = strftime('%Y-%m-%d %H:%M:%f', 'now');
     ''', (product_id, data, mimetype, width, height))
     db.commit()
 

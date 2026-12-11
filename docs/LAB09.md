@@ -95,7 +95,7 @@ templates/
 └── admin/
     ├── products.html    # + фото, склад, акордеон редагування
     └── dashboard.html   # + вартість складу, низькі залишки
-tests/test_lab09_features.py  # NEW: 26 тестів
+tests/test_lab09_features.py  # NEW: 30 тестів
 docs/LAB09.md, docs/PRESENTATION.md
 ```
 
@@ -186,6 +186,8 @@ CREATE INDEX IF NOT EXISTS idx_orders_status ON orders(status);
 - зберігання BLOB у SQLite → фото потрапляють у backup і Docker volume;
 - віддача `/product/<id>/image` з `ETag`, `If-None-Match → 304` та
   `Cache-Control: public, max-age=604800, immutable`;
+- URL фото версіонується (`?v=<updated_at>`), тому після заміни зображення
+  браузер одразу завантажує нове, а не показує старе з кешу;
 - демонстраційні градієнтні постери генеруються для товарів без фото
   (тільки поза тестами), тому каталог наповнений одразу.
 
@@ -344,7 +346,7 @@ docker compose -f compose.yaml -f compose.prod.yaml up -d --build
 ## 9. Тестування
 
 ```text
-121 passed in 4.44s
+125 passed in 5.02s
 ```
 
 | Група | Файл | Кількість |
@@ -352,13 +354,15 @@ docker compose -f compose.yaml -f compose.prod.yaml up -d --build
 | Unit: валідація | `tests/test_unit_validation.py` | 30 |
 | Unit: розрахунки/пагінація | `tests/test_unit_calculations.py` | 34 |
 | Integration: REST API | `tests/test_integration_api.py` | 31 |
-| **Integration: ЛР9** | `tests/test_lab09_features.py` | **26** |
+| **Integration: ЛР9** | `tests/test_lab09_features.py` | **30** |
 
 Нові тести перевіряють:
 
 - генерацію демо-постерів і стиснення великих фото;
 - відмову для не-зображень і порожніх файлів;
 - завантаження фото через адмінку та віддачу з ETag/304;
+- приймання справжнього JPEG та відмову для файлів > 5 МБ;
+- зміну версії URL після заміни фото (кеш не показує старе зображення);
 - додавання товару з фото, редагування, видалення фото;
 - списання складу, відмову при нестачі, повернення при скасуванні;
 - ігнорування ціни клієнта;
@@ -465,6 +469,6 @@ Nginx термінує HTTPS, Gunicorn обслуговує Flask, SQLite леж
 - [x] Розширено REST API та валідацію.
 - [x] Оптимізовано продуктивність (індекси, WAL, ETag, lazy-load).
 - [x] Додано заходи безпеки.
-- [x] 121 тест проходить.
+- [x] 125 тестів проходить.
 - [x] Оновлено документацію, створено презентацію та звіт.
 - [ ] Публічне розгортання та CI/CD — Частина 2 (Матвій).

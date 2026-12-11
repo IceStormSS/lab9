@@ -68,7 +68,7 @@
             <div class="flex flex-col sm:flex-row sm:items-center gap-4">
                 <div class="w-20 h-20 rounded-xl overflow-hidden shrink-0 bg-gray-100 flex items-center justify-center">
                     {% if item.has_image %}
-                        <img src="{{ url_for('shop_bp.product_image', product_id=item.id) }}" alt="{{ item.name }}" class="w-full h-full object-cover" loading="lazy">
+                        <img src="{{ product_image_url(item) }}" alt="{{ item.name }}" class="w-full h-full object-cover" loading="lazy">
                     {% else %}
                         <span class="text-3xl" aria-hidden="true">{{ category_meta(item.category).icon }}</span>
                     {% endif %}

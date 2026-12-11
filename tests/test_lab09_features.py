@@ -26,10 +26,10 @@ def _image_bytes(size=(800, 600), color=(30, 90, 160), fmt='PNG'):
     return buffer
 
 
-def _post_image(client, product_id, size=(800, 600), filename='photo.png'):
+def _post_image(client, product_id, size=(800, 600), color=(30, 90, 160), filename='photo.png'):
     return client.post(
         f'/admin/products/{product_id}/image',
-        data={'image': (_image_bytes(size), filename)},
+        data={'image': (_image_bytes(size, color), filename)},
         content_type='multipart/form-data',
         follow_redirects=True,
     )
@@ -150,6 +150,54 @@ def test_admin_rejects_wrong_image_type(client):
     )
     assert response.status_code == 200
     assert 'не є коректним зображенням' in response.get_data(as_text=True).lower()
+
+
+def test_admin_accepts_real_jpeg(app, client):
+    response = client.post(
+        '/admin/products/1/image',
+        data={'image': (_image_bytes((900, 700), color=(90, 40, 20), fmt='JPEG'), 'photo.jpg')},
+        content_type='multipart/form-data',
+        follow_redirects=True,
+    )
+    assert 'Зображення товару оновлено' in response.get_data(as_text=True)
+
+    with app.app_context():
+        image = models.get_product_image(1)
+        assert image is not None
+        assert image['data'][:2] == b'\xff\xd8'
+
+
+def test_admin_rejects_too_large_photo(client):
+    big = BytesIO(b'\xff\xd8' + b'0' * (5 * 1024 * 1024))
+    response = client.post(
+        '/admin/products/1/image',
+        data={'image': (big, 'huge.jpg')},
+        content_type='multipart/form-data',
+        follow_redirects=True,
+    )
+    assert 'завелике' in response.get_data(as_text=True).lower()
+
+
+def test_replacing_photo_changes_cache_version(app, client):
+    _post_image(client, 1, color=(200, 30, 30))
+    with app.app_context():
+        first = models.get_product_by_id(1)['image_updated_at']
+
+    _post_image(client, 1, color=(30, 30, 200))
+    with app.app_context():
+        second = models.get_product_by_id(1)['image_updated_at']
+
+    assert first != second
+
+    page = client.get('/product/1').get_data(as_text=True)
+    version = ''.join(ch for ch in str(second) if ch.isdigit())
+    assert f'v={version}' in page
+
+
+def test_api_image_url_is_versioned(client):
+    _post_image(client, 1)
+    data = client.get('/api/v1/products/1').get_json()
+    assert 'v=' in data['image_url']
 
 
 # ============================================================================

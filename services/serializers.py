@@ -13,9 +13,11 @@ def product_to_dict(row):
     data = dict(row)
     data['has_image'] = bool(data.get('has_image'))
     data['in_stock'] = int(data.get('stock') or 0) > 0
+    updated_at = str(data.get('image_updated_at') or '')
+    version = ''.join(ch for ch in updated_at if ch.isdigit()) or '0'
     if data.get('has_image'):
         data['image_url'] = url_for(
-            'shop_bp.product_image', product_id=data['id'], _external=True
+            'shop_bp.product_image', product_id=data['id'], v=version, _external=True
         )
     else:
         data['image_url'] = None

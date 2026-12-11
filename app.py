@@ -1,5 +1,5 @@
 import os
-from flask import Flask, render_template, request, jsonify, session
+from flask import Flask, render_template, request, jsonify, session, url_for
 from flasgger import Swagger
 from werkzeug.middleware.proxy_fix import ProxyFix
 import models
@@ -91,6 +91,22 @@ app.jinja_env.globals.update(
     stock_state=stock_state,
     sort_label=sort_label,
 )
+
+
+def product_image_url(product):
+    """Повертає URL фото товару з версією (час оновлення).
+
+    Без версії браузер кешує ``/product/<id>/image`` на 7 днів (``immutable``),
+    тому після заміни фото користувач бачив старе зображення. Параметр ``v``
+    робить URL унікальним для кожної версії фото.
+    """
+    data = dict(product)
+    updated_at = str(data.get('image_updated_at') or '')
+    version = ''.join(ch for ch in updated_at if ch.isdigit()) or '0'
+    return url_for('shop_bp.product_image', product_id=data['id'], v=version)
+
+
+app.jinja_env.globals['product_image_url'] = product_image_url
 
 
 @app.context_processor
