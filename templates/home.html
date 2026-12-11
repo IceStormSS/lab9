@@ -63,7 +63,7 @@
                 {{ meta.icon }}
             </div>
             <div class="text-xs font-bold text-gray-800 leading-tight group-hover:text-blue-700">{{ category.category }}</div>
-            <div class="text-[11px] text-gray-400 mt-0.5">{{ category.total }} тов.</div>
+            <div class="text-[11px] text-gray-600 mt-0.5">{{ category.total }} тов.</div>
         </a>
         {% endfor %}
     </div>
@@ -115,7 +115,7 @@
         {% for fb in feedbacks %}
         <div class="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm flex flex-col justify-between">
             <p class="text-gray-700 italic text-sm mb-3">“{{ fb.message }}”</p>
-            <div class="text-xs text-gray-500 font-medium">
+            <div class="text-xs text-gray-600 font-medium">
                 <span class="font-bold text-gray-800">{{ fb.name }}</span>
             </div>
         </div>

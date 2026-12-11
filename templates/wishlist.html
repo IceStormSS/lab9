@@ -4,13 +4,13 @@
 {% block content %}
 <div class="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
     <div>
-        <nav class="text-xs text-gray-400 mb-2" aria-label="Хлібні крихти">
+        <nav class="text-xs text-gray-600 mb-2" aria-label="Хлібні крихти">
             <a href="{{ url_for('home') }}" class="hover:text-blue-600">Головна</a>
             <span class="mx-1">/</span>
             <span class="text-gray-600 font-medium">Обране</span>
         </nav>
         <h1 class="text-3xl font-extrabold text-gray-900">♥ Моє обране</h1>
-        <p class="text-gray-500 text-sm mt-1">Товари, які ви зберегли. Список зберігається у вашій сесії.</p>
+        <p class="text-gray-600 text-sm mt-1">Товари, які ви зберегли. Список зберігається у вашій сесії.</p>
     </div>
     {% if products %}
     <form method="POST" action="{{ url_for('wishlist_bp.clear') }}">
@@ -31,7 +31,7 @@
 <div class="bg-white rounded-2xl p-12 text-center border border-gray-100">
     <div class="text-6xl mb-4" aria-hidden="true">♡</div>
     <h2 class="text-lg font-bold text-gray-800 mb-1">Список обраного порожній</h2>
-    <p class="text-gray-500 text-sm mb-5">Натискайте на сердечко біля товару в каталозі, щоб зберегти його тут.</p>
+    <p class="text-gray-600 text-sm mb-5">Натискайте на сердечко біля товару в каталозі, щоб зберегти його тут.</p>
     <a href="{{ url_for('shop_bp.shop') }}" class="inline-block bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-xl text-sm font-semibold transition">
         Перейти до каталогу
     </a>

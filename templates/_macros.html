@@ -35,7 +35,7 @@
                 class="flex items-center justify-center gap-1.5 rounded-lg font-semibold transition cursor-pointer
                        {% if compact %}h-9 w-9 bg-white/90 hover:bg-white shadow-sm text-lg{% else %}px-4 py-2 text-xs border{% endif %}
                        {% if liked %}text-rose-600 {% if not compact %}bg-rose-50 border-rose-200 hover:bg-rose-100{% endif %}
-                       {% else %}text-gray-500 {% if not compact %}bg-white border-gray-200 hover:bg-gray-50{% endif %}{% endif %}">
+                       {% else %}text-gray-600 {% if not compact %}bg-white border-gray-200 hover:bg-gray-50{% endif %}{% endif %}">
             <span aria-hidden="true">{{ '♥' if liked else '♡' }}</span>
             {% if not compact %}<span>{{ 'В обраному' if liked else 'В обране' }}</span>{% endif %}
         </button>
@@ -64,14 +64,14 @@
                     <a href="{{ url_for('shop_bp.product_detail', product_id=item.id) }}" class="hover:text-blue-700 transition">{{ item.name }}</a>
                 </h2>
             </div>
-            <p class="text-gray-500 text-xs mb-3 line-clamp-2 flex-grow">{{ item.description or 'Опис товару незабаром з\'явиться.' }}</p>
+            <p class="text-gray-600 text-xs mb-3 line-clamp-2 flex-grow">{{ item.description or 'Опис товару незабаром з\'явиться.' }}</p>
 
             <div class="mb-3">{{ stock_badge(item) }}</div>
 
             <div class="flex items-center justify-between pt-3 border-t border-gray-100 mt-auto">
                 <div>
-                    <span class="text-[10px] text-gray-400 block uppercase tracking-wide">Ціна</span>
-                    <span class="text-lg font-extrabold text-gray-900">{{ "%.2f"|format(item.price) }} <span class="text-xs font-normal text-gray-500">грн</span></span>
+                    <span class="text-[10px] text-gray-600 block uppercase tracking-wide">Ціна</span>
+                    <span class="text-lg font-extrabold text-gray-900">{{ "%.2f"|format(item.price) }} <span class="text-xs font-normal text-gray-600">грн</span></span>
                 </div>
                 <a href="{{ url_for('shop_bp.product_detail', product_id=item.id) }}"
                    class="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-4 py-2 rounded-lg text-xs transition shadow-sm">

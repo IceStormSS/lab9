@@ -4,7 +4,7 @@
 {% block content %}
 <div class="mb-6 flex flex-col md:flex-row md:items-end md:justify-between gap-3">
     <div>
-        <nav class="text-xs text-gray-400 mb-2" aria-label="Хлібні крихти">
+        <nav class="text-xs text-gray-600 mb-2" aria-label="Хлібні крихти">
             <a href="{{ url_for('home') }}" class="hover:text-blue-600">Головна</a>
             <span class="mx-1">/</span>
             <span class="text-gray-600 font-medium">Каталог</span>
@@ -14,7 +14,7 @@
             {% endif %}
         </nav>
         <h1 class="text-3xl font-extrabold text-gray-900">Каталог верхнього одягу</h1>
-        <p class="text-gray-500 text-sm mt-1">
+        <p class="text-gray-600 text-sm mt-1">
             {% if search_query %}
                 Результати за запитом «{{ search_query }}»: <strong>{{ total_items }}</strong>
             {% else %}
@@ -41,7 +41,7 @@
     <a href="{{ url_for('shop_bp.shop', category=category.category, search=search_query or None, sort=current_sort) }}"
        class="px-3 py-1.5 rounded-full text-xs font-semibold border transition flex items-center gap-1.5 {% if current_category == category.category %}bg-blue-600 border-blue-600 text-white{% else %}bg-white border-gray-200 text-gray-600 hover:border-blue-300 hover:text-blue-700{% endif %}">
         <span aria-hidden="true">{{ meta.icon }}</span>{{ category.category }}
-        <span class="{% if current_category == category.category %}text-blue-100{% else %}text-gray-400{% endif %}">{{ category.total }}</span>
+        <span class="{% if current_category == category.category %}text-blue-100{% else %}text-gray-600{% endif %}">{{ category.total }}</span>
     </a>
     {% endfor %}
 </div>
@@ -105,7 +105,7 @@
 <!-- Пагінація -->
 {% if pagination.total_pages > 1 %}
 <nav class="mt-10 flex flex-col sm:flex-row items-center justify-between gap-4" aria-label="Пагінація каталогу">
-    <p class="text-xs text-gray-500">
+    <p class="text-xs text-gray-600">
         Сторінка {{ pagination.page }} з {{ pagination.total_pages }} · показано {{ items|length }} із {{ pagination.total_items }}
     </p>
     <div class="flex items-center gap-1.5">
@@ -133,7 +133,7 @@
 <div class="bg-white rounded-2xl p-12 text-center border border-gray-100">
     <div class="text-5xl mb-3" aria-hidden="true">🔍</div>
     <h3 class="text-lg font-bold text-gray-800 mb-1">Товарів не знайдено</h3>
-    <p class="text-gray-500 text-sm mb-4">Спробуйте змінити критерії пошуку, зняти фільтр наявності або обрати іншу категорію.</p>
+    <p class="text-gray-600 text-sm mb-4">Спробуйте змінити критерії пошуку, зняти фільтр наявності або обрати іншу категорію.</p>
     <a href="{{ url_for('shop_bp.shop') }}" class="inline-block bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 rounded-lg text-sm font-medium transition">Показати всі товари</a>
 </div>
 {% endif %}

@@ -383,6 +383,9 @@ docker compose -f compose.yaml -f compose.prod.yaml up -d --build
 | `loading="lazy"` + `decoding="async"` | браузер не вантажить позаекранні фото |
 | Один SQL-запит категорій із `COUNT` | замість запиту на кожну категорію |
 
+**Lighthouse для `/shop`:** Accessibility **100**, Best Practices **100**,
+SEO **100** (контрастність службових підписів перевірена й виправлена).
+
 ---
 
 ## 11. Безпека
