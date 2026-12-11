@@ -1,0 +1,50 @@
+# Файли, які не потрібні всередині образу (менший і безпечніший context)
+.git
+.gitignore
+.gitattributes
+.vscode
+.idea
+.venv
+venv
+env
+
+# Python-кеш та артефакти тестування
+__pycache__
+*.py[cod]
+.pytest_cache
+.coverage
+.coverage.*
+htmlcov
+coverage.xml
+
+# Секрети та локальні налаштування
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Локальні бази даних і логи (у контейнері БД живе у volume)
+db.sqlite
+*.db
+*.sqlite
+*.sqlite3
+*.log
+backups
+
+# Тести, звіти й інструменти розробки не потрібні в production-образі
+tests
+test_api.py
+pytest.ini
+requirements-dev.txt
+postman_collection.json
+lab-reports
+*.md
+!README.md
+
+# Файли інфраструктури самого Docker
+Dockerfile
+.dockerignore
+compose*.yaml
+docker-compose*.yaml
+.env.example

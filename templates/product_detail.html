@@ -1,0 +1,141 @@
+{% extends "base.html" %}
+{% from "_macros.html" import product_card, stock_badge, wishlist_toggle %}
+{% block title %}{{ product.name }} - Теплий Сезон{% endblock %}
+{% block content %}
+{% set meta = category_meta(product.category) %}
+<div class="max-w-5xl mx-auto">
+    <nav class="text-xs text-gray-400 mb-4" aria-label="Хлібні крихти">
+        <a href="{{ url_for('home') }}" class="hover:text-blue-600">Головна</a>
+        <span class="mx-1">/</span>
+        <a href="{{ url_for('shop_bp.shop') }}" class="hover:text-blue-600">Каталог</a>
+        <span class="mx-1">/</span>
+        <a href="{{ url_for('shop_bp.shop', category=product.category) }}" class="hover:text-blue-600">{{ product.category }}</a>
+        <span class="mx-1">/</span>
+        <span class="text-gray-600 font-medium">{{ product.name }}</span>
+    </nav>
+
+    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden grid grid-cols-1 md:grid-cols-2">
+        <div class="relative bg-gradient-to-br {{ meta.gradient }} min-h-[320px] flex items-center justify-center">
+            {% if product.has_image %}
+                <img src="{{ url_for('shop_bp.product_image', product_id=product.id) }}"
+                     alt="{{ product.name }}"
+                     class="absolute inset-0 w-full h-full object-contain p-6">
+            {% else %}
+                <span class="text-[9rem]" aria-hidden="true">{{ meta.icon }}</span>
+            {% endif %}
+            <span class="absolute top-4 left-4 bg-white/90 backdrop-blur-sm text-gray-800 px-3 py-1 rounded-full text-xs font-semibold shadow-sm">
+                {{ meta.icon }} {{ product.category }}
+            </span>
+        </div>
+
+        <div class="p-8 flex flex-col justify-between">
+            <div>
+                <div class="flex items-center justify-between gap-3 mb-2">
+                    <span class="text-xs text-blue-600 font-semibold tracking-wide uppercase">Артикул: #{{ product.id }}</span>
+                    {{ wishlist_toggle(product, wishlist_ids) }}
+                </div>
+                <h1 class="text-2xl md:text-3xl font-extrabold text-gray-900 mb-3">{{ product.name }}</h1>
+
+                <div class="mb-4">{{ stock_badge(product) }}</div>
+
+                <div class="mb-6">
+                    <span class="text-3xl font-extrabold text-gray-900">{{ "%.2f"|format(product.price) }}</span>
+                    <span class="text-lg text-gray-500 font-medium">грн</span>
+                </div>
+
+                <div class="prose text-gray-600 text-sm mb-6">
+                    <h3 class="font-bold text-gray-800 text-sm mb-2">Опис товару:</h3>
+                    <p>{{ product.description or 'Детальний опис товару доступний за запитом.' }}</p>
+                </div>
+
+                <dl class="grid grid-cols-2 gap-3 text-xs mb-6">
+                    <div class="bg-gray-50 border border-gray-100 rounded-xl p-3">
+                        <dt class="text-gray-400 mb-0.5">Категорія</dt>
+                        <dd class="font-semibold text-gray-800">{{ product.category }}</dd>
+                    </div>
+                    <div class="bg-gray-50 border border-gray-100 rounded-xl p-3">
+                        <dt class="text-gray-400 mb-0.5">На складі</dt>
+                        <dd class="font-semibold text-gray-800">{{ product.stock }} шт.</dd>
+                    </div>
+                </dl>
+            </div>
+
+            <div class="bg-gray-50 border border-gray-200 rounded-2xl p-6 mt-2">
+                <h3 class="text-base font-bold text-gray-900 mb-3 flex items-center gap-2">
+                    <span aria-hidden="true">🛒</span> Швидке оформлення замовлення
+                </h3>
+
+                {% if product.stock <= 0 %}
+                <div class="bg-red-50 border border-red-200 text-red-700 text-sm rounded-xl p-4">
+                    <p class="font-bold mb-1">Товар тимчасово відсутній</p>
+                    <p class="text-xs">Додайте його в обране — ми повідомимо, коли він з'явиться в наявності.</p>
+                </div>
+                {% else %}
+                <form method="POST" action="{{ url_for('shop_bp.create_product_order', product_id=product.id) }}" class="space-y-3">
+                    <div>
+                        <label for="customer_name" class="block text-xs font-semibold text-gray-700 mb-1">Ваше ім'я та прізвище *</label>
+                        <input id="customer_name" type="text" name="customer_name" required placeholder="Іван Коваль"
+                               class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label for="customer_phone" class="block text-xs font-semibold text-gray-700 mb-1">Телефон *</label>
+                            <input id="customer_phone" type="tel" name="customer_phone" required placeholder="+380991234567"
+                                   class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                        </div>
+                        <div>
+                            <label for="quantity" class="block text-xs font-semibold text-gray-700 mb-1">Кількість (шт.)</label>
+                            <input id="quantity" type="number" name="quantity" value="1" min="1" max="{{ product.stock }}" required
+                                   class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="customer_address" class="block text-xs font-semibold text-gray-700 mb-1">Адреса доставки *</label>
+                        <input id="customer_address" type="text" name="customer_address" required placeholder="м. Київ, Відділення Нової Пошти №1"
+                               class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    </div>
+
+                    <div>
+                        <label for="coupon_code" class="block text-xs font-semibold text-gray-700 mb-1">
+                            Промокод на знижку <span class="text-gray-400 font-normal">(необов'язково)</span>
+                        </label>
+                        <input id="coupon_code" type="text" name="coupon_code" placeholder="Наприклад: SALE10, WARM20"
+                               class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none uppercase">
+                        {% if coupons %}
+                        <div class="mt-1 flex flex-wrap gap-1 text-[11px] text-gray-500">
+                            <span>Доступні купони:</span>
+                            {% for c in coupons %}
+                                <span class="bg-blue-50 text-blue-700 font-semibold px-1.5 py-0.5 rounded border border-blue-200">
+                                    {{ c.code }} (-{{ c.discount_percent }}%)
+                                </span>
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+                    </div>
+
+                    <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-xl text-sm transition shadow-sm hover:shadow flex items-center justify-center gap-2 cursor-pointer mt-2">
+                        <span aria-hidden="true">🚀</span> Оформити замовлення
+                    </button>
+                </form>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    {% if related %}
+    <section class="mt-12">
+        <div class="flex items-center justify-between mb-5">
+            <h2 class="text-xl font-bold text-gray-800">Схожі товари</h2>
+            <a href="{{ url_for('shop_bp.shop', category=product.category) }}" class="text-sm font-semibold text-blue-600 hover:text-blue-800">Уся категорія &rarr;</a>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {% for item in related %}
+                {{ product_card(item, wishlist_ids) }}
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+</div>
+{% endblock %}

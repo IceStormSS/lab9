@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% from "_macros.html" import product_card %}
+{% block title %}Обране - Теплий Сезон{% endblock %}
+{% block content %}
+<div class="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+    <div>
+        <nav class="text-xs text-gray-400 mb-2" aria-label="Хлібні крихти">
+            <a href="{{ url_for('home') }}" class="hover:text-blue-600">Головна</a>
+            <span class="mx-1">/</span>
+            <span class="text-gray-600 font-medium">Обране</span>
+        </nav>
+        <h1 class="text-3xl font-extrabold text-gray-900">♥ Моє обране</h1>
+        <p class="text-gray-500 text-sm mt-1">Товари, які ви зберегли. Список зберігається у вашій сесії.</p>
+    </div>
+    {% if products %}
+    <form method="POST" action="{{ url_for('wishlist_bp.clear') }}">
+        <button type="submit" class="text-sm bg-gray-100 hover:bg-red-50 hover:text-red-600 text-gray-600 font-semibold px-4 py-2 rounded-xl transition">
+            Очистити список
+        </button>
+    </form>
+    {% endif %}
+</div>
+
+{% if products %}
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+    {% for item in products %}
+        {{ product_card(item, wishlist_ids) }}
+    {% endfor %}
+</div>
+{% else %}
+<div class="bg-white rounded-2xl p-12 text-center border border-gray-100">
+    <div class="text-6xl mb-4" aria-hidden="true">♡</div>
+    <h2 class="text-lg font-bold text-gray-800 mb-1">Список обраного порожній</h2>
+    <p class="text-gray-500 text-sm mb-5">Натискайте на сердечко біля товару в каталозі, щоб зберегти його тут.</p>
+    <a href="{{ url_for('shop_bp.shop') }}" class="inline-block bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-xl text-sm font-semibold transition">
+        Перейти до каталогу
+    </a>
+</div>
+{% endif %}
+{% endblock %}

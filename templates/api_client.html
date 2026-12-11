@@ -1,0 +1,986 @@
+{% extends "base.html" %}
+
+{% block title %}Інтеграція клієнта з API (Лабораторна робота №6){% endblock %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto py-6">
+
+    <!-- Заголовок лабораторної роботи -->
+    <div class="bg-gradient-to-r from-blue-700 via-indigo-700 to-purple-800 rounded-2xl shadow-lg p-6 sm:p-8 text-white mb-8">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+                <span class="inline-block bg-blue-500/30 text-blue-100 text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider mb-2 border border-blue-400/30">
+                    Лабораторна робота №6 • Frontend + Async JavaScript
+                </span>
+                <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+                    Інтеграція клієнтської частини з REST API
+                </h1>
+                <p class="mt-2 text-blue-100 text-sm sm:text-base max-w-2xl">
+                    Асинхронна взаємодія за допомогою <code class="bg-black/30 px-2 py-0.5 rounded text-amber-300">fetch()</code> та 
+                    <code class="bg-black/30 px-2 py-0.5 rounded text-amber-300">async/await</code>. 
+                    Отримання даних, відправка форм, динамічний рендеринг DOM та обробка HTTP статус-кодів (200, 201, 204, 400, 404).
+                </p>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-2 shrink-0">
+                <a href="/apidocs/" target="_blank" class="inline-flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-600 text-white font-semibold px-4 py-2.5 rounded-xl shadow transition text-sm">
+                    <span>📖</span> Swagger API Docs
+                </a>
+                <button id="btn-reload-all" class="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white font-semibold px-4 py-2.5 rounded-xl border border-white/20 transition text-sm">
+                    <span id="reload-icon" class="inline-block">🔄</span> Оновити все
+                </button>
+            </div>
+        </div>
+
+        <!-- Індикатор розподілу 50% / 50% -->
+        <div class="mt-6 pt-4 border-t border-white/20 flex flex-wrap items-center justify-between text-xs sm:text-sm gap-2">
+            <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-emerald-400 inline-block animate-pulse"></span>
+                <span><strong>Частина 1 (50%, виконано):</strong> Товари (CRUD, фільтрація, валідація, v1/v2)</span>
+            </div>
+            <div class="flex items-center gap-2 text-white">
+                <span class="w-3 h-3 rounded-full bg-emerald-400 inline-block animate-pulse"></span>
+                <span><strong>Частина 2 (50%, виконано):</strong> Замовлення та промокоди (Checkout, Live Coupons, Tracking)</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- БЛОК СПОВІЩЕНЬ (АЛЕРТИ ПРО УСПІХ АБО ПОМИЛКИ) -->
+    <div id="alert-container" class="mb-6 hidden transition-all duration-300">
+        <div id="alert-box" class="p-4 rounded-xl flex items-start justify-between shadow-md border">
+            <div class="flex items-start gap-3">
+                <span id="alert-icon" class="text-2xl leading-none"></span>
+                <div>
+                    <h4 id="alert-title" class="font-bold text-sm"></h4>
+                    <div id="alert-message" class="text-xs sm:text-sm mt-1 space-y-1"></div>
+                </div>
+            </div>
+            <button id="alert-close" class="text-gray-400 hover:text-gray-700 font-bold text-lg leading-none ml-4">&times;</button>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+
+        <!-- ЛІВА КОЛОНКА: ФОРМА ДОДАВАННЯ РЕСУРСУ (POST /api/v1/products) -->
+        <div class="lg:col-span-4">
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-6 sticky top-6">
+                <div class="flex items-center justify-between pb-4 border-b border-gray-100 mb-5">
+                    <div>
+                        <h2 class="text-lg font-bold text-gray-800 flex items-center gap-2">
+                            <span>➕</span> Додати новий товар
+                        </h2>
+                        <p class="text-xs text-gray-500 mt-0.5">Відправка через <code class="bg-gray-100 px-1 py-0.5 rounded text-blue-600">POST /api/v1/products</code></p>
+                    </div>
+                    <span class="px-2 py-1 text-xs font-bold rounded bg-blue-50 text-blue-600 border border-blue-200">POST JSON</span>
+                </div>
+
+                <form id="product-form" class="space-y-4">
+                    <!-- Назва товару -->
+                    <div>
+                        <label for="prod-name" class="block text-xs font-bold uppercase tracking-wider text-gray-600 mb-1">
+                            Назва товару <span class="text-red-500">*</span>
+                        </label>
+                        <input type="text" id="prod-name" name="name" required placeholder="наприклад, Парка зимова Nord"
+                               class="w-full px-3.5 py-2.5 text-sm border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition">
+                    </div>
+
+                    <!-- Категорія -->
+                    <div>
+                        <label for="prod-category" class="block text-xs font-bold uppercase tracking-wider text-gray-600 mb-1">
+                            Категорія <span class="text-red-500">*</span>
+                        </label>
+                        <select id="prod-category" name="category" required
+                                class="w-full px-3.5 py-2.5 text-sm border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition bg-white">
+                            <option value="">Оберіть категорію...</option>
+                            <option value="Куртки">Куртки</option>
+                            <option value="Пальта">Пальта</option>
+                            <option value="Парки">Парки</option>
+                            <option value="Легкий верхній одяг">Легкий верхній одяг</option>
+                            <option value="Жилети">Жилети</option>
+                            <option value="Зимовий одяг">Зимовий одяг</option>
+                            <option value="Спортивний одяг">Спортивний одяг</option>
+                        </select>
+                    </div>
+
+                    <!-- Ціна -->
+                    <div>
+                        <label for="prod-price" class="block text-xs font-bold uppercase tracking-wider text-gray-600 mb-1">
+                            Ціна (₴) <span class="text-red-500">*</span>
+                        </label>
+                        <div class="relative">
+                            <input type="number" id="prod-price" name="price" step="0.01" required placeholder="3500.00"
+                                   class="w-full px-3.5 py-2.5 text-sm border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition pr-10">
+                            <span class="absolute right-3.5 top-2.5 text-sm text-gray-400 font-medium">грн</span>
+                        </div>
+                    </div>
+
+                    <!-- Опис -->
+                    <div>
+                        <label for="prod-desc" class="block text-xs font-bold uppercase tracking-wider text-gray-600 mb-1">
+                            Опис товару (опціонально)
+                        </label>
+                        <textarea id="prod-desc" name="description" rows="3" placeholder="Детальний опис матеріалів, утеплювача та посадки..."
+                                  class="w-full px-3.5 py-2 text-sm border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition resize-none"></textarea>
+                    </div>
+
+                    <!-- Кнопка швидкого тестування помилки -->
+                    <div class="bg-gray-50 border border-gray-200 rounded-xl p-3 text-xs text-gray-600 flex items-center justify-between">
+                        <span>🧪 Тест валідації 400:</span>
+                        <button type="button" id="btn-fill-invalid" class="text-red-600 hover:text-red-700 font-semibold underline cursor-pointer">
+                            Заповнити невалідними даними
+                        </button>
+                    </div>
+
+                    <!-- Кнопка відправки -->
+                    <button type="submit" id="btn-submit-product"
+                            class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-xl transition duration-200 shadow-md flex items-center justify-center gap-2 cursor-pointer">
+                        <span id="btn-spinner" class="hidden animate-spin">⏳</span>
+                        <span id="btn-text">Додати товар через API</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- ПРАВА КОЛОНКА: СПИСОК РЕСУРСІВ ТА УПРАВЛІННЯ (GET / DELETE / PAGINATION) -->
+        <div class="lg:col-span-8 space-y-6">
+
+            <!-- ПАНЕЛЬ ФІЛЬТРІВ ТА ВЕРСІОНУВАННЯ API -->
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-4 sm:p-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-gray-100">
+                    <div class="flex items-center gap-2">
+                        <span class="text-lg">📦</span>
+                        <h3 class="font-bold text-gray-800 text-base">Каталог товарів (Live API)</h3>
+                        <span id="items-count-badge" class="bg-gray-100 text-gray-700 text-xs font-bold px-2.5 py-0.5 rounded-full border border-gray-200">
+                            завантаження...
+                        </span>
+                    </div>
+
+                    <!-- Перемикач версій API (v1 / v2) -->
+                    <div class="flex items-center bg-gray-100 p-1 rounded-xl text-xs font-bold">
+                        <button id="tab-v1" class="px-3 py-1.5 rounded-lg bg-white text-blue-600 shadow-xs transition">
+                            API v1 (весь список)
+                        </button>
+                        <button id="tab-v2" class="px-3 py-1.5 rounded-lg text-gray-600 hover:text-gray-900 transition">
+                            API v2 (з пагінацією)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Рядок пошуку та фільтрації -->
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 mt-4">
+                    <div class="sm:col-span-6">
+                        <input type="text" id="search-input" placeholder="🔍 Пошук за назвою або описом..."
+                               class="w-full px-3.5 py-2 text-sm border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none">
+                    </div>
+                    <div class="sm:col-span-4">
+                        <select id="filter-category"
+                                class="w-full px-3.5 py-2 text-sm border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none bg-white">
+                            <option value="">Усі категорії</option>
+                            <option value="Куртки">Куртки</option>
+                            <option value="Пальта">Пальта</option>
+                            <option value="Парки">Парки</option>
+                            <option value="Легкий верхній одяг">Легкий верхній одяг</option>
+                            <option value="Жилети">Жилети</option>
+                            <option value="Зимовий одяг">Зимовий одяг</option>
+                            <option value="Спортивний одяг">Спортивний одяг</option>
+                        </select>
+                    </div>
+                    <div class="sm:col-span-2">
+                        <button id="btn-reset-filters" class="w-full bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold py-2 rounded-xl text-xs transition">
+                            Скинути
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Інформація про поточний ендпоінт -->
+                <div class="mt-3 text-xs text-gray-500 flex items-center justify-between">
+                    <span>Поточний ендпоінт: <code id="current-endpoint-url" class="font-mono text-indigo-600 font-semibold">/api/v1/products</code></span>
+                    <span id="response-time" class="text-gray-400"></span>
+                </div>
+            </div>
+
+            <!-- СПИСОК ТОВАРІВ (DYNAMIC CONTAINER) -->
+            <div class="relative min-h-[300px]">
+
+                <!-- Loading Spinner -->
+                <div id="loading-spinner" class="absolute inset-0 bg-white/70 backdrop-blur-xs flex flex-col items-center justify-center rounded-2xl z-10">
+                    <div class="w-10 h-10 border-4 border-blue-600 border-t-transparent rounded-full animate-spin"></div>
+                    <span class="text-xs font-semibold text-gray-600 mt-3">Виконується асинхронний запит до API...</span>
+                </div>
+
+                <!-- Контейнер карток -->
+                <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <!-- Заповнюється динамічно через JS -->
+                </div>
+
+                <!-- Стан: нічого не знайдено -->
+                <div id="empty-state" class="hidden bg-white rounded-2xl p-8 text-center border border-dashed border-gray-300">
+                    <span class="text-4xl">🔍</span>
+                    <h4 class="font-bold text-gray-700 text-base mt-2">Товарів не знайдено</h4>
+                    <p class="text-xs text-gray-500 mt-1">Спробуйте змінити пошуковий запит або категорію.</p>
+                </div>
+            </div>
+
+            <!-- БЛОК ПАГІНАЦІЇ ДЛЯ API v2 -->
+            <div id="pagination-controls" class="hidden bg-white rounded-2xl p-4 border border-gray-200 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm">
+                <div class="text-xs text-gray-500">
+                    Сторінка <strong id="current-page-num" class="text-gray-800">1</strong> з <strong id="total-pages-num" class="text-gray-800">1</strong> 
+                    (всього: <span id="v2-total-items">0</span> товарів)
+                </div>
+                <div class="flex items-center gap-2">
+                    <button id="btn-prev-page" class="px-3 py-1.5 rounded-lg border border-gray-300 hover:bg-gray-100 disabled:opacity-40 disabled:cursor-not-allowed font-medium text-xs transition">
+                        ← Попередня
+                    </button>
+                    <button id="btn-next-page" class="px-3 py-1.5 rounded-lg border border-gray-300 hover:bg-gray-100 disabled:opacity-40 disabled:cursor-not-allowed font-medium text-xs transition">
+                        Наступна →
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- СЕКЦІЯ ЧАСТИНИ 2: ЗАМОВЛЕННЯ ТА ПРОМОКОДИ -->
+    <div id="teammate-section" class="mt-12 bg-white rounded-2xl shadow-sm border border-gray-200 p-6 sm:p-8">
+        <div class="border-b border-gray-100 pb-4 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+                <span class="inline-block bg-indigo-100 text-indigo-800 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-1">
+                    Частина 2 (Виконано напарником)
+                </span>
+                <h3 class="text-xl font-bold text-gray-800">
+                    🛒 Оформлення замовлення та перевірка промокодів
+                </h3>
+                <p class="text-xs text-gray-500 mt-1">
+                    Асинхронна робота з ресурсами <code class="text-blue-600 bg-gray-100 px-1 py-0.5 rounded">POST /api/v1/orders</code>, 
+                    <code class="text-blue-600 bg-gray-100 px-1 py-0.5 rounded">POST /api/v1/coupons/validate</code> та 
+                    <code class="text-blue-600 bg-gray-100 px-1 py-0.5 rounded">GET /api/v1/orders/{id}</code>
+                </p>
+            </div>
+            <span class="px-3 py-1 text-xs font-bold rounded-full bg-emerald-100 text-emerald-800 self-start sm:self-auto">
+                Live Orders API
+            </span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            
+            <!-- ЛІВА ЧАСТИНА: ФОРМА ШВИДКОГО ОФОРМЛЕННЯ ЗАМОВЛЕННЯ -->
+            <div class="lg:col-span-7">
+                <h4 class="font-bold text-gray-800 text-sm mb-3 flex items-center gap-2">
+                    <span>📝</span> Форма замовлення (Fast Checkout)
+                </h4>
+
+                <form id="order-form" class="space-y-4 bg-gray-50 p-5 rounded-2xl border border-gray-200">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="order-name" class="block text-xs font-bold text-gray-600 uppercase mb-1">
+                                ПІБ Одержувача <span class="text-red-500">*</span>
+                            </label>
+                            <input type="text" id="order-name" required placeholder="Олександр Петренко"
+                                   class="w-full px-3.5 py-2 text-sm border border-gray-300 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none bg-white">
+                        </div>
+                        <div>
+                            <label for="order-phone" class="block text-xs font-bold text-gray-600 uppercase mb-1">
+                                Номер телефону <span class="text-red-500">*</span>
+                            </label>
+                            <input type="tel" id="order-phone" required placeholder="+380671234567"
+                                   class="w-full px-3.5 py-2 text-sm border border-gray-300 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none bg-white">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="order-address" class="block text-xs font-bold text-gray-600 uppercase mb-1">
+                            Адреса доставки (Нова Пошта / кур'єр) <span class="text-red-500">*</span>
+                        </label>
+                        <input type="text" id="order-address" required placeholder="м. Київ, відділення №15"
+                               class="w-full px-3.5 py-2 text-sm border border-gray-300 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none bg-white">
+                    </div>
+
+                    <!-- Вибір товару для замовлення -->
+                    <div>
+                        <label for="order-product-select" class="block text-xs font-bold text-gray-600 uppercase mb-1">
+                            Товар для придбання <span class="text-red-500">*</span>
+                        </label>
+                        <div class="flex gap-2">
+                            <select id="order-product-select" class="flex-grow px-3.5 py-2 text-sm border border-gray-300 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none bg-white">
+                                <option value="1" data-price="3200">Зимова куртка-пуховик (3200 ₴)</option>
+                                <option value="2" data-price="4500">Пальто вовняне Classic (4500 ₴)</option>
+                                <option value="3" data-price="2800">Парка осіння Casual (2800 ₴)</option>
+                            </select>
+                            <input type="number" id="order-quantity" value="1" min="1" max="10" class="w-20 px-3 py-2 text-sm border border-gray-300 rounded-xl text-center bg-white">
+                        </div>
+                    </div>
+
+                    <!-- Блок промокоду -->
+                    <div class="pt-2 border-t border-gray-200">
+                        <label for="order-coupon" class="block text-xs font-bold text-gray-600 uppercase mb-1">
+                            Промокод на знижку
+                        </label>
+                        <div class="flex gap-2">
+                            <input type="text" id="order-coupon" placeholder="наприклад, SALE10"
+                                   class="flex-grow px-3.5 py-2 text-sm border border-gray-300 rounded-xl uppercase font-mono tracking-wider focus:ring-2 focus:ring-indigo-500 outline-none bg-white">
+                            <button type="button" id="btn-validate-coupon"
+                                    class="bg-gray-800 hover:bg-black text-white px-4 py-2 rounded-xl text-xs font-bold transition">
+                                Застосувати
+                            </button>
+                        </div>
+                        <div id="coupon-status" class="text-xs mt-1.5 hidden"></div>
+                    </div>
+
+                    <!-- Підсумок до оплати -->
+                    <div class="p-3 bg-indigo-50/70 border border-indigo-100 rounded-xl flex items-center justify-between">
+                        <div>
+                            <span class="text-xs text-indigo-700 block">Сума до сплати:</span>
+                            <div class="flex items-baseline gap-2">
+                                <span id="order-total-price" class="text-xl font-black text-indigo-950">3200.00 ₴</span>
+                                <span id="order-discount-badge" class="text-xs font-bold text-emerald-600 hidden"></span>
+                            </div>
+                        </div>
+                        <button type="submit" id="btn-submit-order"
+                                class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-6 py-2.5 rounded-xl text-sm transition shadow-md">
+                            Підтвердити замовлення
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- ПРАВА ЧАСТИНА: ТРЕКІНГ ЗАМОВЛЕННЯ ЗА ID -->
+            <div class="lg:col-span-5 space-y-4">
+                <h4 class="font-bold text-gray-800 text-sm mb-3 flex items-center gap-2">
+                    <span>🔍</span> Перевірка статусу замовлення (Tracking)
+                </h4>
+
+                <div class="bg-gray-50 p-5 rounded-2xl border border-gray-200">
+                    <label for="track-order-id" class="block text-xs font-bold text-gray-600 uppercase mb-1">
+                        Введіть номер замовлення (#ID)
+                    </label>
+                    <div class="flex gap-2 mb-4">
+                        <input type="number" id="track-order-id" placeholder="наприклад, 1"
+                               class="flex-grow px-3.5 py-2 text-sm border border-gray-300 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none bg-white">
+                        <button type="button" id="btn-track-order"
+                                class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-xl text-xs font-bold transition">
+                            Знайти
+                        </button>
+                    </div>
+
+                    <!-- Результат пошуку замовлення -->
+                    <div id="track-result" class="hidden bg-white p-4 rounded-xl border border-gray-200 shadow-xs space-y-2">
+                        <div class="flex items-center justify-between border-b pb-2">
+                            <span class="font-bold text-sm text-gray-800" id="track-result-id">Замовлення #1</span>
+                            <span class="px-2 py-0.5 text-xs font-bold rounded-full bg-amber-100 text-amber-800" id="track-result-status">Новий</span>
+                        </div>
+                        <div class="text-xs text-gray-600 space-y-1">
+                            <div><strong>Клієнт:</strong> <span id="track-result-client">...</span></div>
+                            <div><strong>Телефон:</strong> <span id="track-result-phone">...</span></div>
+                            <div><strong>Адреса:</strong> <span id="track-result-address">...</span></div>
+                            <div><strong>Сума:</strong> <span id="track-result-total" class="font-bold text-indigo-700">...</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Блок "Не знайдено" для трекінгу -->
+                    <div id="track-not-found" class="hidden p-4 bg-rose-50 border border-rose-200 rounded-xl text-center text-xs text-rose-700">
+                        ❌ Замовлення з таким номером не знайдено в базі даних (HTTP 404).
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+<!-- КЛІЄНТСЬКИЙ АСИНХРОННИЙ JAVASCRIPT (ЛР 6) -->
+<script>
+    // Стан клієнтського застосунку
+    const state = {
+        apiVersion: 'v1',       // 'v1' або 'v2'
+        page: 1,
+        perPage: 6,
+        totalPages: 1,
+        category: '',
+        search: ''
+    };
+
+    // DOM-елементи
+    const productsGrid = document.getElementById('products-grid');
+    const loadingSpinner = document.getElementById('loading-spinner');
+    const emptyState = document.getElementById('empty-state');
+    const itemsCountBadge = document.getElementById('items-count-badge');
+    const currentEndpointUrl = document.getElementById('current-endpoint-url');
+    const responseTimeEl = document.getElementById('response-time');
+    
+    // Елементи сповіщень
+    const alertContainer = document.getElementById('alert-container');
+    const alertBox = document.getElementById('alert-box');
+    const alertIcon = document.getElementById('alert-icon');
+    const alertTitle = document.getElementById('alert-title');
+    const alertMessage = document.getElementById('alert-message');
+    const alertClose = document.getElementById('alert-close');
+
+    // Форма додавання
+    const productForm = document.getElementById('product-form');
+    const btnSubmit = document.getElementById('btn-submit-product');
+    const btnSpinner = document.getElementById('btn-spinner');
+    const btnText = document.getElementById('btn-text');
+    const btnFillInvalid = document.getElementById('btn-fill-invalid');
+
+    // Фільтри та пагінація
+    const searchInput = document.getElementById('search-input');
+    const filterCategory = document.getElementById('filter-category');
+    const btnResetFilters = document.getElementById('btn-reset-filters');
+    const btnReloadAll = document.getElementById('btn-reload-all');
+    const tabV1 = document.getElementById('tab-v1');
+    const tabV2 = document.getElementById('tab-v2');
+    const paginationControls = document.getElementById('pagination-controls');
+    const currentPageNum = document.getElementById('current-page-num');
+    const totalPagesNum = document.getElementById('total-pages-num');
+    const v2TotalItems = document.getElementById('v2-total-items');
+    const btnPrevPage = document.getElementById('btn-prev-page');
+    const btnNextPage = document.getElementById('btn-next-page');
+
+    // --- ФУНКЦІЯ ВІДОБРАЖЕННЯ СПОВІЩЕНЬ (SUCCESS / ERROR / WARNING) ---
+    function showAlert(type, title, messages) {
+        alertContainer.classList.remove('hidden');
+        alertBox.className = 'p-4 rounded-xl flex items-start justify-between shadow-md border ';
+
+        if (type === 'success') {
+            alertBox.classList.add('bg-emerald-50', 'text-emerald-900', 'border-emerald-200');
+            alertIcon.textContent = '✅';
+        } else if (type === 'error') {
+            alertBox.classList.add('bg-rose-50', 'text-rose-900', 'border-rose-200');
+            alertIcon.textContent = '❌';
+        } else {
+            alertBox.classList.add('bg-amber-50', 'text-amber-900', 'border-amber-200');
+            alertIcon.textContent = '⚠️';
+        }
+
+        alertTitle.textContent = title;
+        alertMessage.innerHTML = '';
+
+        if (Array.isArray(messages)) {
+            const ul = document.createElement('ul');
+            ul.className = 'list-disc list-inside space-y-0.5 mt-1';
+            messages.forEach(msg => {
+                const li = document.createElement('li');
+                li.textContent = msg;
+                ul.appendChild(li);
+            });
+            alertMessage.appendChild(ul);
+        } else {
+            alertMessage.textContent = messages;
+        }
+
+        // Автозакриття через 7 секунд для успішних сповіщень
+        if (type === 'success') {
+            setTimeout(() => {
+                hideAlert();
+            }, 7000);
+        }
+    }
+
+    function hideAlert() {
+        alertContainer.classList.add('hidden');
+    }
+
+    alertClose.addEventListener('click', hideAlert);
+
+    // --- АСИНХРОННЕ ОТРИМАННЯ ТОВАРІВ (FETCH GET) ---
+    async function fetchProducts() {
+        showLoading(true);
+        const startTime = performance.now();
+
+        try {
+            let url = '';
+            if (state.apiVersion === 'v1') {
+                const params = new URLSearchParams();
+                if (state.category) params.append('category', state.category);
+                if (state.search) params.append('search', state.search);
+                url = `/api/v1/products${params.toString() ? '?' + params.toString() : ''}`;
+                paginationControls.classList.add('hidden');
+            } else {
+                // API v2
+                const params = new URLSearchParams({
+                    page: state.page,
+                    per_page: state.perPage
+                });
+                if (state.category) params.append('category', state.category);
+                url = `/api/v2/products?${params.toString()}`;
+                paginationControls.classList.remove('hidden');
+            }
+
+            currentEndpointUrl.textContent = url;
+
+            const response = await fetch(url, {
+                method: 'GET',
+                headers: { 'Accept': 'application/json' }
+            });
+
+            const duration = Math.round(performance.now() - startTime);
+            responseTimeEl.textContent = `⏱️ ${duration} ms (HTTP ${response.status})`;
+
+            if (!response.ok) {
+                const errData = await response.json().catch(() => ({}));
+                throw new Error(errData.error || `Помилка сервера (HTTP ${response.status})`);
+            }
+
+            const data = await response.json();
+            let items = [];
+
+            if (state.apiVersion === 'v1') {
+                items = data;
+                itemsCountBadge.textContent = `${items.length} товарів`;
+            } else {
+                items = data.items || [];
+                state.totalPages = data.pagination.total_pages;
+                currentPageNum.textContent = data.pagination.page;
+                totalPagesNum.textContent = data.pagination.total_pages;
+                v2TotalItems.textContent = data.pagination.total_items;
+                itemsCountBadge.textContent = `${data.pagination.total_items} всього (v2)`;
+
+                btnPrevPage.disabled = !data.pagination.has_prev;
+                btnNextPage.disabled = !data.pagination.has_next;
+            }
+
+            renderProducts(items);
+
+        } catch (error) {
+            console.error('Помилка при завантаженні товарів:', error);
+            showAlert('error', 'Не вдалося завантажити ресурси з API', error.message);
+            productsGrid.innerHTML = '';
+            emptyState.classList.remove('hidden');
+            itemsCountBadge.textContent = 'Помилка';
+        } finally {
+            showLoading(false);
+        }
+    }
+
+    // --- РЕНДЕРИНГ СПИСКУ ТОВАРІВ У DOM ---
+    function renderProducts(products) {
+        productsGrid.innerHTML = '';
+
+        if (!products || products.length === 0) {
+            emptyState.classList.remove('hidden');
+            return;
+        }
+
+        emptyState.classList.add('hidden');
+
+        products.forEach(p => {
+            const card = document.createElement('div');
+            card.className = 'bg-white rounded-2xl p-5 border border-gray-200 shadow-xs hover:shadow-md transition duration-200 flex flex-col justify-between group';
+            card.id = `product-card-${p.id}`;
+
+            card.innerHTML = `
+                <div>
+                    <div class="flex items-start justify-between gap-2 mb-2">
+                        <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200">
+                            ${escapeHtml(p.category || 'Без категорії')}
+                        </span>
+                        <span class="text-xs font-mono text-gray-400">ID: #${p.id}</span>
+                    </div>
+                    <h4 class="font-bold text-gray-900 text-base group-hover:text-blue-600 transition">
+                        ${escapeHtml(p.name)}
+                    </h4>
+                    <p class="text-xs text-gray-500 mt-1.5 line-clamp-2">
+                        ${escapeHtml(p.description || 'Опис відсутній.')}
+                    </p>
+                </div>
+                <div class="pt-4 mt-4 border-t border-gray-100 flex items-center justify-between">
+                    <div>
+                        <span class="text-xs text-gray-400 block leading-tight">Ціна</span>
+                        <span class="text-lg font-extrabold text-gray-900">${Number(p.price).toFixed(2)} ₴</span>
+                    </div>
+                    <button onclick="deleteProduct(${p.id}, '${escapeHtml(p.name)}')" 
+                            class="px-3 py-1.5 rounded-lg text-xs font-semibold text-rose-600 hover:bg-rose-50 border border-rose-200 hover:border-rose-300 transition cursor-pointer flex items-center gap-1">
+                        <span>🗑️</span> Видалити
+                    </button>
+                </div>
+            `;
+            productsGrid.appendChild(card);
+        });
+    }
+
+    // --- АСИНХРОННЕ ДОДАВАННЯ ТОВАРУ (FETCH POST) ---
+    productForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        setFormSubmitting(true);
+        hideAlert();
+
+        const payload = {
+            name: document.getElementById('prod-name').value.trim(),
+            category: document.getElementById('prod-category').value.trim(),
+            price: parseFloat(document.getElementById('prod-price').value),
+            description: document.getElementById('prod-desc').value.trim()
+        };
+
+        try {
+            const response = await fetch('/api/v1/products', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify(payload)
+            });
+
+            const result = await response.json();
+
+            if (response.status === 201) {
+                // Успіх (201 Created)
+                showAlert('success', 'Товар успішно додано!', `Створено товар "${result.name}" з ідентифікатором ID #${result.id} (HTTP 201 Created).`);
+                productForm.reset();
+                // Оновлюємо список
+                fetchProducts();
+            } else if (response.status === 400) {
+                // Помилка валідації (400 Bad Request)
+                const errorMessages = result.details || [result.error || 'Некоректні дані'];
+                showAlert('error', 'Помилка валідації (HTTP 400 Bad Request)', errorMessages);
+            } else {
+                throw new Error(result.error || `Неочікувана відповідь сервера (HTTP ${response.status})`);
+            }
+
+        } catch (error) {
+            console.error('Помилка при додаванні товару:', error);
+            showAlert('error', 'Помилка виконання запиту', error.message || 'Сервер недоступний або сталася помилка мережі.');
+        } finally {
+            setFormSubmitting(false);
+        }
+    });
+
+    // --- АСИНХРОННЕ ВИДАЛЕННЯ ТОВАРУ (FETCH DELETE) ---
+    window.deleteProduct = async function(id, name) {
+        if (!confirm(`Ви дійсно бажаєте видалити товар "${name}" (ID #${id}) через API?`)) {
+            return;
+        }
+
+        try {
+            const response = await fetch(`/api/v1/products/${id}`, {
+                method: 'DELETE',
+                headers: { 'Accept': 'application/json' }
+            });
+
+            if (response.status === 204) {
+                showAlert('success', 'Товар видалено!', `Товар "${name}" (ID #${id}) успішно вилучено з бази даних (HTTP 204 No Content).`);
+                // Видаляємо картку з DOM або оновлюємо список
+                const card = document.getElementById(`product-card-${id}`);
+                if (card) {
+                    card.classList.add('opacity-30', 'scale-95');
+                    setTimeout(() => fetchProducts(), 300);
+                } else {
+                    fetchProducts();
+                }
+            } else {
+                const errData = await response.json().catch(() => ({}));
+                showAlert('error', 'Помилка видалення', errData.error || `Не вдалося видалити товар (HTTP ${response.status})`);
+            }
+        } catch (error) {
+            console.error('Помилка DELETE:', error);
+            showAlert('error', 'Помилка мережі', error.message);
+        }
+    };
+
+    // --- КНОПКА ТЕСТУВАННЯ НЕВАЛІДНИХ ДАНИХ (ДЕМО 400 ДЛЯ ВИКЛАДАЧА) ---
+    btnFillInvalid.addEventListener('click', () => {
+        document.getElementById('prod-name').value = ' ';     // Порожнє ім'я
+        document.getElementById('prod-category').value = '';   // Без категорії
+        document.getElementById('prod-price').value = '-250';  // Від'ємна ціна
+        document.getElementById('prod-desc').value = 'Тест виклику помилки валідації';
+        showAlert('warning', 'Форму заповнено невалідними даними', 'Тепер натисніть кнопку "Додати товар", щоб перевірити обробку статусу 400 Bad Request від сервера.');
+    });
+
+    // --- ПЕРЕМИКАННЯ ВЕРСІЙ API (v1 / v2) ---
+    tabV1.addEventListener('click', () => {
+        state.apiVersion = 'v1';
+        tabV1.className = 'px-3 py-1.5 rounded-lg bg-white text-blue-600 shadow-xs transition';
+        tabV2.className = 'px-3 py-1.5 rounded-lg text-gray-600 hover:text-gray-900 transition';
+        fetchProducts();
+    });
+
+    tabV2.addEventListener('click', () => {
+        state.apiVersion = 'v2';
+        state.page = 1;
+        tabV2.className = 'px-3 py-1.5 rounded-lg bg-white text-blue-600 shadow-xs transition';
+        tabV1.className = 'px-3 py-1.5 rounded-lg text-gray-600 hover:text-gray-900 transition';
+        fetchProducts();
+    });
+
+    // Пагінація v2
+    btnPrevPage.addEventListener('click', () => {
+        if (state.page > 1) {
+            state.page--;
+            fetchProducts();
+        }
+    });
+
+    btnNextPage.addEventListener('click', () => {
+        if (state.page < state.totalPages) {
+            state.page++;
+            fetchProducts();
+        }
+    });
+
+    // Пошук та фільтрація (debounce)
+    let searchTimeout;
+    searchInput.addEventListener('input', (e) => {
+        clearTimeout(searchTimeout);
+        searchTimeout = setTimeout(() => {
+            state.search = e.target.value.trim();
+            state.page = 1;
+            fetchProducts();
+        }, 350);
+    });
+
+    filterCategory.addEventListener('change', (e) => {
+        state.category = e.target.value;
+        state.page = 1;
+        fetchProducts();
+    });
+
+    btnResetFilters.addEventListener('click', () => {
+        searchInput.value = '';
+        filterCategory.value = '';
+        state.search = '';
+        state.category = '';
+        state.page = 1;
+        fetchProducts();
+    });
+
+    btnReloadAll.addEventListener('click', () => {
+        const icon = document.getElementById('reload-icon');
+        icon.classList.add('animate-spin');
+        fetchProducts().finally(() => {
+            setTimeout(() => icon.classList.remove('animate-spin'), 500);
+        });
+    });
+
+    // Допоміжні функції
+    function showLoading(show) {
+        if (show) {
+            loadingSpinner.classList.remove('hidden');
+        } else {
+            loadingSpinner.classList.add('hidden');
+        }
+    }
+
+    function setFormSubmitting(submitting) {
+        btnSubmit.disabled = submitting;
+        if (submitting) {
+            btnSpinner.classList.remove('hidden');
+            btnText.textContent = 'Відправка запиту...';
+            btnSubmit.classList.add('opacity-75', 'cursor-not-allowed');
+        } else {
+            btnSpinner.classList.add('hidden');
+            btnText.textContent = 'Додати товар через API';
+            btnSubmit.classList.remove('opacity-75', 'cursor-not-allowed');
+        }
+    }
+
+    function escapeHtml(text) {
+        if (!text) return '';
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+    }
+
+    // ========================================================
+    // ЧАСТИНА 2: ЗАМОВЛЕННЯ ТА ПРОМОКОДИ (ЛОГІКА НАПАРНИКА)
+    // ========================================================
+
+    const orderForm = document.getElementById('order-form');
+    const orderProductSelect = document.getElementById('order-product-select');
+    const orderQuantityInput = document.getElementById('order-quantity');
+    const orderCouponInput = document.getElementById('order-coupon');
+    const btnValidateCoupon = document.getElementById('btn-validate-coupon');
+    const couponStatus = document.getElementById('coupon-status');
+    const orderTotalPriceEl = document.getElementById('order-total-price');
+    const orderDiscountBadge = document.getElementById('order-discount-badge');
+    const btnSubmitOrder = document.getElementById('btn-submit-order');
+
+    // Трекінг замовлення
+    const trackOrderIdInput = document.getElementById('track-order-id');
+    const btnTrackOrder = document.getElementById('btn-track-order');
+    const trackResult = document.getElementById('track-result');
+    const trackNotFound = document.getElementById('track-not-found');
+
+    let appliedDiscount = 0; // відсоток знижки
+
+    // Перерахунок вартості замовлення
+    function calculateOrderTotal() {
+        if (!orderProductSelect || !orderQuantityInput || !orderTotalPriceEl) return;
+        const selectedOption = orderProductSelect.options[orderProductSelect.selectedIndex];
+        const basePrice = parseFloat(selectedOption?.getAttribute('data-price') || 0);
+        const qty = parseInt(orderQuantityInput.value) || 1;
+        
+        let subtotal = basePrice * qty;
+        let finalPrice = subtotal;
+
+        if (appliedDiscount > 0) {
+            const discountAmount = subtotal * (appliedDiscount / 100);
+            finalPrice = subtotal - discountAmount;
+            orderDiscountBadge.textContent = `-${appliedDiscount}%`;
+            orderDiscountBadge.classList.remove('hidden');
+        } else {
+            orderDiscountBadge.classList.add('hidden');
+        }
+
+        orderTotalPriceEl.textContent = `${finalPrice.toFixed(2)} ₴`;
+    }
+
+    if (orderProductSelect && orderQuantityInput) {
+        orderProductSelect.addEventListener('change', calculateOrderTotal);
+        orderQuantityInput.addEventListener('input', calculateOrderTotal);
+    }
+
+    // 1. Асинхронна перевірка купона (POST /api/v1/coupons/validate)
+    if (btnValidateCoupon) {
+        btnValidateCoupon.addEventListener('click', async () => {
+            const code = orderCouponInput.value.trim().toUpperCase();
+            if (!code) {
+                couponStatus.className = 'text-xs mt-1.5 text-rose-600 block';
+                couponStatus.textContent = 'Будь ласка, введіть код купона';
+                return;
+            }
+
+            try {
+                btnValidateCoupon.disabled = true;
+                btnValidateCoupon.textContent = 'Перевірка...';
+
+                const response = await fetch('/api/v1/coupons/validate', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({ code: code })
+                });
+
+                const data = await response.json();
+
+                if (response.ok && data.valid) {
+                    appliedDiscount = data.discount_percent || 10;
+                    couponStatus.className = 'text-xs mt-1.5 text-emerald-600 font-semibold block';
+                    couponStatus.textContent = `✅ Промокод застосовано! Знижка: ${appliedDiscount}%`;
+                    calculateOrderTotal();
+                } else {
+                    appliedDiscount = 0;
+                    couponStatus.className = 'text-xs mt-1.5 text-rose-600 block';
+                    couponStatus.textContent = `❌ ${data.message || data.error || 'Недійсний промокод'}`;
+                    calculateOrderTotal();
+                }
+            } catch (err) {
+                couponStatus.className = 'text-xs mt-1.5 text-rose-600 block';
+                couponStatus.textContent = '❌ Помилка з\'єднання при перевірці купона';
+            } finally {
+                btnValidateCoupon.disabled = false;
+                btnValidateCoupon.textContent = 'Застосувати';
+            }
+        });
+    }
+
+    // 2. Асинхронне створення замовлення (POST /api/v1/orders)
+    if (orderForm) {
+        orderForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            hideAlert();
+
+            const selectedOption = orderProductSelect.options[orderProductSelect.selectedIndex];
+            const selectedProductId = parseInt(orderProductSelect.value);
+            const qty = parseInt(orderQuantityInput.value) || 1;
+            const price = parseFloat(selectedOption?.getAttribute('data-price') || 3200);
+
+            const payload = {
+                name: document.getElementById('order-name').value.trim(),
+                phone: document.getElementById('order-phone').value.trim(),
+                address: document.getElementById('order-address').value.trim(),
+                coupon_code: orderCouponInput.value.trim().toUpperCase() || null,
+                items: [
+                    { product_id: selectedProductId, quantity: qty, price: price }
+                ]
+            };
+
+            try {
+                btnSubmitOrder.disabled = true;
+                btnSubmitOrder.textContent = 'Оформлення...';
+
+                const response = await fetch('/api/v1/orders', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                const result = await response.json();
+
+                if (response.status === 201) {
+                    showAlert('success', 'Замовлення успішно оформлено!', 
+                              `Створено замовлення #${result.id} на ім'я ${result.customer_name}. Загальна сума: ${Number(result.total_price).toFixed(2)} ₴ (HTTP 201 Created).`);
+                    orderForm.reset();
+                    appliedDiscount = 0;
+                    couponStatus.classList.add('hidden');
+                    calculateOrderTotal();
+                } else if (response.status === 400) {
+                    const errMsgs = result.details || [result.error || 'Помилка валідації замовлення'];
+                    showAlert('error', 'Помилка валідації замовлення (HTTP 400 Bad Request)', errMsgs);
+                } else {
+                    throw new Error(result.error || `Помилка сервера (HTTP ${response.status})`);
+                }
+            } catch (err) {
+                showAlert('error', 'Помилка оформлення замовлення', err.message || 'Сервер недоступний');
+            } finally {
+                btnSubmitOrder.disabled = false;
+                btnSubmitOrder.textContent = 'Підтвердити замовлення';
+            }
+        });
+    }
+
+    // 3. Асинхронний трекінг статусу замовлення (GET /api/v1/orders/<id>)
+    if (btnTrackOrder) {
+        btnTrackOrder.addEventListener('click', async () => {
+            const orderId = trackOrderIdInput.value.trim();
+            if (!orderId) {
+                showAlert('warning', 'Введіть номер замовлення', 'Будь ласка, введіть числовий ID замовлення для пошуку.');
+                return;
+            }
+
+            trackResult.classList.add('hidden');
+            trackNotFound.classList.add('hidden');
+
+            try {
+                btnTrackOrder.disabled = true;
+                btnTrackOrder.textContent = 'Пошук...';
+
+                const response = await fetch(`/api/v1/orders/${orderId}`, {
+                    method: 'GET',
+                    headers: { 'Accept': 'application/json' }
+                });
+
+                if (response.status === 200) {
+                    const data = await response.json();
+                    document.getElementById('track-result-id').textContent = `Замовлення #${data.id}`;
+                    document.getElementById('track-result-status').textContent = data.status || 'Новий';
+                    document.getElementById('track-result-client').textContent = data.customer_name || data.name || '—';
+                    document.getElementById('track-result-phone').textContent = data.customer_phone || data.phone || '—';
+                    document.getElementById('track-result-address').textContent = data.delivery_address || data.address || '—';
+                    document.getElementById('track-result-total').textContent = `${Number(data.total_price || 0).toFixed(2)} ₴`;
+                    trackResult.classList.remove('hidden');
+                } else if (response.status === 404) {
+                    trackNotFound.classList.remove('hidden');
+                } else {
+                    showAlert('error', 'Помилка пошуку замовлення', `HTTP код ${response.status}`);
+                }
+            } catch (err) {
+                showAlert('error', 'Помилка мережі', err.message);
+            } finally {
+                btnTrackOrder.disabled = false;
+                btnTrackOrder.textContent = 'Знайти';
+            }
+        });
+    }
+
+    // Початкове завантаження при відкритті сторінки
+    document.addEventListener('DOMContentLoaded', () => {
+        fetchProducts();
+        calculateOrderTotal();
+    });
+</script>
+{% endblock %}

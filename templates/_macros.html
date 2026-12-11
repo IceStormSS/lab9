@@ -1,0 +1,83 @@
+{# Спільні макроси для карток товарів (каталог, головна, обране). #}
+
+{% macro product_media(item, extra_class='') %}
+    {% set meta = category_meta(item.category) %}
+    <div class="relative w-full aspect-[4/3] overflow-hidden bg-gray-100 {{ extra_class }}">
+        {% if item.has_image %}
+            <img src="{{ url_for('shop_bp.product_image', product_id=item.id) }}"
+                 alt="{{ item.name }}"
+                 loading="lazy" decoding="async"
+                 class="w-full h-full object-cover transition duration-300 group-hover:scale-105">
+        {% else %}
+            <div class="w-full h-full bg-gradient-to-br {{ meta.gradient }} flex items-center justify-center text-6xl">
+                {{ meta.icon }}
+            </div>
+        {% endif %}
+
+        <span class="absolute top-3 left-3 bg-white/90 backdrop-blur-sm text-gray-800 px-2.5 py-1 rounded-full text-[11px] font-semibold shadow-sm">
+            {{ meta.icon }} {{ item.category }}
+        </span>
+
+        {% if item.stock <= 0 %}
+        <span class="absolute inset-0 bg-gray-900/55 flex items-center justify-center">
+            <span class="bg-white text-gray-900 text-xs font-bold px-3 py-1.5 rounded-full">Немає в наявності</span>
+        </span>
+        {% endif %}
+    </div>
+{% endmacro %}
+
+{% macro wishlist_toggle(item, wishlist_ids, compact=False) %}
+    {% set liked = item.id in wishlist_ids %}
+    <form method="POST" action="{{ url_for('wishlist_bp.toggle', product_id=item.id) }}">
+        <button type="submit"
+                title="{{ 'Прибрати з обраного' if liked else 'Додати в обране' }}"
+                aria-label="{{ 'Прибрати з обраного' if liked else 'Додати в обране' }}"
+                class="flex items-center justify-center gap-1.5 rounded-lg font-semibold transition cursor-pointer
+                       {% if compact %}h-9 w-9 bg-white/90 hover:bg-white shadow-sm text-lg{% else %}px-4 py-2 text-xs border{% endif %}
+                       {% if liked %}text-rose-600 {% if not compact %}bg-rose-50 border-rose-200 hover:bg-rose-100{% endif %}
+                       {% else %}text-gray-500 {% if not compact %}bg-white border-gray-200 hover:bg-gray-50{% endif %}{% endif %}">
+            <span aria-hidden="true">{{ '♥' if liked else '♡' }}</span>
+            {% if not compact %}<span>{{ 'В обраному' if liked else 'В обране' }}</span>{% endif %}
+        </button>
+    </form>
+{% endmacro %}
+
+{% macro stock_badge(item) %}
+    {% set state = stock_state(item.stock) %}
+    <span class="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-1 rounded-full {{ state.classes }}">
+        <span class="w-1.5 h-1.5 rounded-full bg-current"></span>{{ state.label }}
+    </span>
+{% endmacro %}
+
+{% macro product_card(item, wishlist_ids) %}
+    <article class="group bg-white rounded-2xl shadow-sm hover:shadow-xl transition duration-200 border border-gray-100 overflow-hidden flex flex-col">
+        <div class="relative">
+            <a href="{{ url_for('shop_bp.product_detail', product_id=item.id) }}" class="block">
+                {{ product_media(item) }}
+            </a>
+            <div class="absolute top-3 right-3">{{ wishlist_toggle(item, wishlist_ids, compact=True) }}</div>
+        </div>
+
+        <div class="p-5 flex flex-col flex-grow">
+            <div class="flex items-start justify-between gap-2 mb-2">
+                <h2 class="font-bold text-gray-900 text-base leading-snug">
+                    <a href="{{ url_for('shop_bp.product_detail', product_id=item.id) }}" class="hover:text-blue-700 transition">{{ item.name }}</a>
+                </h2>
+            </div>
+            <p class="text-gray-500 text-xs mb-3 line-clamp-2 flex-grow">{{ item.description or 'Опис товару незабаром з\'явиться.' }}</p>
+
+            <div class="mb-3">{{ stock_badge(item) }}</div>
+
+            <div class="flex items-center justify-between pt-3 border-t border-gray-100 mt-auto">
+                <div>
+                    <span class="text-[10px] text-gray-400 block uppercase tracking-wide">Ціна</span>
+                    <span class="text-lg font-extrabold text-gray-900">{{ "%.2f"|format(item.price) }} <span class="text-xs font-normal text-gray-500">грн</span></span>
+                </div>
+                <a href="{{ url_for('shop_bp.product_detail', product_id=item.id) }}"
+                   class="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-4 py-2 rounded-lg text-xs transition shadow-sm">
+                    Деталі
+                </a>
+            </div>
+        </div>
+    </article>
+{% endmacro %}

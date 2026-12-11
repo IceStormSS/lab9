@@ -1,0 +1,155 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}Керування товарами - Адмін-панель{% endblock %}
+{% block admin_content %}
+<div class="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+    <div>
+        <h1 class="text-2xl font-bold text-gray-900">Товари магазину</h1>
+        <p class="text-gray-500 text-sm">Додавання, редагування, фото та залишки на складі</p>
+    </div>
+    <span class="text-sm font-semibold bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full self-start">Усього: {{ products|length }}</span>
+</div>
+
+<!-- Форма додавання нового товару -->
+<div class="bg-white rounded-xl border border-gray-200 shadow-sm p-6 mb-8">
+    <h2 class="text-lg font-bold text-gray-900 mb-1 flex items-center gap-2">
+        <span aria-hidden="true">➕</span> Додати новий товар
+    </h2>
+    <p class="text-xs text-gray-500 mb-4">Фото обробляється автоматично: обрізається до 1200 px, стискається у JPEG і зберігається в базі.</p>
+
+    <form method="POST" action="{{ url_for('admin_bp.product_add') }}" enctype="multipart/form-data" class="grid grid-cols-1 md:grid-cols-12 gap-4">
+        <div class="md:col-span-4">
+            <label for="add-name" class="block text-xs font-semibold text-gray-700 mb-1">Назва товару *</label>
+            <input id="add-name" type="text" name="name" required placeholder="Наприклад: Зимовий пуховик Arctic"
+                   class="w-full px-4 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+        </div>
+        <div class="md:col-span-3">
+            <label for="add-category" class="block text-xs font-semibold text-gray-700 mb-1">Категорія *</label>
+            <input id="add-category" type="text" name="category" required list="category-options" placeholder="Куртки, Пальта, Жилети..."
+                   class="w-full px-4 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+            <datalist id="category-options">
+                {% for category in categories %}<option value="{{ category }}">{% endfor %}
+            </datalist>
+        </div>
+        <div class="md:col-span-2">
+            <label for="add-price" class="block text-xs font-semibold text-gray-700 mb-1">Ціна (грн) *</label>
+            <input id="add-price" type="number" step="0.01" min="0.01" name="price" required placeholder="3500.00"
+                   class="w-full px-4 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+        </div>
+        <div class="md:col-span-3">
+            <label for="add-stock" class="block text-xs font-semibold text-gray-700 mb-1">Залишок (шт.)</label>
+            <input id="add-stock" type="number" min="0" name="stock" value="10"
+                   class="w-full px-4 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+        </div>
+        <div class="md:col-span-8">
+            <label for="add-description" class="block text-xs font-semibold text-gray-700 mb-1">Опис товару</label>
+            <textarea id="add-description" name="description" rows="2" placeholder="Короткий опис матеріалів, фасону, температурного режиму..."
+                      class="w-full px-4 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none"></textarea>
+        </div>
+        <div class="md:col-span-4">
+            <label for="add-image" class="block text-xs font-semibold text-gray-700 mb-1">Фото товару</label>
+            <input id="add-image" type="file" name="image" accept="image/jpeg,image/png,image/webp,image/gif,image/bmp"
+                   class="block w-full text-xs text-gray-600 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-emerald-50 file:text-emerald-700 file:font-semibold hover:file:bg-emerald-100">
+            <p class="text-[11px] text-gray-400 mt-1">JPEG, PNG, WebP, GIF або BMP · до 5 МБ</p>
+        </div>
+        <div class="md:col-span-12">
+            <button type="submit" class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2.5 px-6 rounded-lg text-sm transition">
+                Зберегти товар
+            </button>
+        </div>
+    </form>
+</div>
+
+<!-- Список товарів -->
+<div class="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
+    {% if products %}
+    <div class="divide-y divide-gray-100">
+        {% for item in products %}
+        <div class="p-4 sm:p-5">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+                <div class="w-20 h-20 rounded-xl overflow-hidden shrink-0 bg-gray-100 flex items-center justify-center">
+                    {% if item.has_image %}
+                        <img src="{{ url_for('shop_bp.product_image', product_id=item.id) }}" alt="{{ item.name }}" class="w-full h-full object-cover" loading="lazy">
+                    {% else %}
+                        <span class="text-3xl" aria-hidden="true">{{ category_meta(item.category).icon }}</span>
+                    {% endif %}
+                </div>
+
+                <div class="flex-grow min-w-0">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="text-xs font-bold text-gray-400">#{{ item.id }}</span>
+                        <h3 class="font-bold text-gray-900 truncate">{{ item.name }}</h3>
+                        <span class="bg-gray-100 text-gray-700 px-2 py-0.5 rounded-full text-[11px] font-medium">{{ item.category }}</span>
+                        {% set state = stock_state(item.stock) %}
+                        <span class="text-[11px] font-bold px-2 py-0.5 rounded-full {{ state.classes }}">{{ state.label }}</span>
+                        {% if not item.has_image %}
+                        <span class="text-[11px] font-semibold bg-amber-50 text-amber-700 px-2 py-0.5 rounded-full">без фото</span>
+                        {% endif %}
+                    </div>
+                    <p class="text-xs text-gray-500 mt-1 line-clamp-1">{{ item.description or 'Опис не вказано' }}</p>
+                    <p class="text-sm font-extrabold text-emerald-700 mt-1">{{ "%.2f"|format(item.price) }} грн</p>
+                </div>
+
+                <div class="flex items-center gap-2 shrink-0">
+                    <a href="{{ url_for('shop_bp.product_detail', product_id=item.id) }}" target="_blank" rel="noopener"
+                       class="text-xs bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold px-3 py-2 rounded-lg transition">На сайті</a>
+                    <form method="POST" action="{{ url_for('admin_bp.product_delete', product_id=item.id) }}" onsubmit="return confirm('Видалити цей товар разом із фото?');">
+                        <button type="submit" class="text-xs bg-red-50 hover:bg-red-100 text-red-600 font-semibold px-3 py-2 rounded-lg transition">Видалити</button>
+                    </form>
+                </div>
+            </div>
+
+            <details class="mt-3 group">
+                <summary class="cursor-pointer text-xs font-semibold text-blue-700 hover:text-blue-900 select-none">✏️ Редагувати товар або фото</summary>
+                <form method="POST" action="{{ url_for('admin_bp.product_edit', product_id=item.id) }}" enctype="multipart/form-data"
+                      class="grid grid-cols-1 md:grid-cols-12 gap-3 mt-3 p-4 bg-gray-50 rounded-xl border border-gray-200">
+                    <div class="md:col-span-4">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Назва *</label>
+                        <input type="text" name="name" value="{{ item.name }}" required
+                               class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    </div>
+                    <div class="md:col-span-3">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Категорія *</label>
+                        <input type="text" name="category" value="{{ item.category }}" required list="category-options"
+                               class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Ціна *</label>
+                        <input type="number" step="0.01" min="0.01" name="price" value="{{ item.price }}" required
+                               class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    </div>
+                    <div class="md:col-span-3">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Залишок (шт.)</label>
+                        <input type="number" min="0" name="stock" value="{{ item.stock }}"
+                               class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    </div>
+                    <div class="md:col-span-8">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Опис</label>
+                        <textarea name="description" rows="2"
+                                  class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">{{ item.description }}</textarea>
+                    </div>
+                    <div class="md:col-span-4">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">{{ 'Замінити фото' if item.has_image else 'Додати фото' }}</label>
+                        <input type="file" name="image" accept="image/jpeg,image/png,image/webp,image/gif,image/bmp"
+                               class="block w-full text-xs text-gray-600 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-blue-50 file:text-blue-700 file:font-semibold hover:file:bg-blue-100">
+                        {% if item.has_image %}
+                        <label class="inline-flex items-center gap-2 text-[11px] text-red-600 font-medium mt-2">
+                            <input type="checkbox" name="remove_image" value="1" class="rounded border-red-300 text-red-600 focus:ring-red-500">
+                            Видалити поточне фото
+                        </label>
+                        {% endif %}
+                    </div>
+                    <div class="md:col-span-12">
+                        <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-5 rounded-lg text-sm transition">
+                            Зберегти зміни
+                        </button>
+                    </div>
+                </form>
+            </details>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="p-8 text-center text-gray-400">У каталозі ще немає товарів.</div>
+    {% endif %}
+</div>
+{% endblock %}

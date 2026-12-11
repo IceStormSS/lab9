@@ -1,0 +1,60 @@
+# =============================================================================
+# Outerwear Shop — базовий файл Docker Compose (Лабораторна робота №8)
+#
+#   docker compose up --build        # development (авто-підхоплює compose.override.yaml)
+#   docker compose -f compose.yaml -f compose.prod.yaml up -d --build   # production
+#
+# Значення змінних беруться з .env (див. .env.example) або зі значень нижче.
+# =============================================================================
+name: outerwear-shop
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: runtime
+    image: outerwear-shop:${IMAGE_TAG:-latest}
+    container_name: outerwear-shop-app
+    restart: unless-stopped
+    init: true
+    security_opt:
+      - no-new-privileges:true
+    ports:
+      - "${APP_PORT:-5000}:5000"
+    environment:
+      SECRET_KEY: ${SECRET_KEY:-dev-secret-key-change-me}
+      FLASK_ENV: ${FLASK_ENV:-production}
+      TRUST_PROXY: ${TRUST_PROXY:-0}
+      WEB_CONCURRENCY: ${WEB_CONCURRENCY:-2}
+      GUNICORN_THREADS: ${GUNICORN_THREADS:-4}
+      GUNICORN_TIMEOUT: ${GUNICORN_TIMEOUT:-60}
+    volumes:
+      # Іменований volume: SQLite переживає перезапуск і перезбирання контейнера
+      - shop-data:/app/data
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - |
+          import sys, urllib.request
+          try:
+              r = urllib.request.urlopen('http://127.0.0.1:5000/health', timeout=3)
+              sys.exit(0 if r.status == 200 else 1)
+          except Exception:
+              sys.exit(1)
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    stop_grace_period: 10s
+
+volumes:
+  shop-data:
+    driver: local

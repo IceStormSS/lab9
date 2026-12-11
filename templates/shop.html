@@ -1,0 +1,140 @@
+{% extends "base.html" %}
+{% from "_macros.html" import product_card %}
+{% block title %}Каталог - Теплий Сезон{% endblock %}
+{% block content %}
+<div class="mb-6 flex flex-col md:flex-row md:items-end md:justify-between gap-3">
+    <div>
+        <nav class="text-xs text-gray-400 mb-2" aria-label="Хлібні крихти">
+            <a href="{{ url_for('home') }}" class="hover:text-blue-600">Головна</a>
+            <span class="mx-1">/</span>
+            <span class="text-gray-600 font-medium">Каталог</span>
+            {% if current_category != 'all' %}
+            <span class="mx-1">/</span>
+            <span class="text-gray-600 font-medium">{{ current_category }}</span>
+            {% endif %}
+        </nav>
+        <h1 class="text-3xl font-extrabold text-gray-900">Каталог верхнього одягу</h1>
+        <p class="text-gray-500 text-sm mt-1">
+            {% if search_query %}
+                Результати за запитом «{{ search_query }}»: <strong>{{ total_items }}</strong>
+            {% else %}
+                Знайдено товарів: <strong>{{ total_items }}</strong>
+            {% endif %}
+            · сортування: {{ sort_label(current_sort) }}
+        </p>
+    </div>
+    {% if wishlist_count %}
+    <a href="{{ url_for('wishlist_bp.wishlist') }}" class="inline-flex items-center gap-2 bg-rose-50 border border-rose-200 text-rose-700 font-semibold text-sm px-4 py-2 rounded-xl hover:bg-rose-100 transition self-start">
+        ♥ В обраному: {{ wishlist_count }}
+    </a>
+    {% endif %}
+</div>
+
+<!-- Швидкі категорії -->
+<div class="flex flex-wrap gap-2 mb-5">
+    <a href="{{ url_for('shop_bp.shop', search=search_query or None, sort=current_sort) }}"
+       class="px-3 py-1.5 rounded-full text-xs font-semibold border transition {% if current_category == 'all' %}bg-blue-600 border-blue-600 text-white{% else %}bg-white border-gray-200 text-gray-600 hover:border-blue-300 hover:text-blue-700{% endif %}">
+        Усі категорії
+    </a>
+    {% for category in categories %}
+    {% set meta = category_meta(category.category) %}
+    <a href="{{ url_for('shop_bp.shop', category=category.category, search=search_query or None, sort=current_sort) }}"
+       class="px-3 py-1.5 rounded-full text-xs font-semibold border transition flex items-center gap-1.5 {% if current_category == category.category %}bg-blue-600 border-blue-600 text-white{% else %}bg-white border-gray-200 text-gray-600 hover:border-blue-300 hover:text-blue-700{% endif %}">
+        <span aria-hidden="true">{{ meta.icon }}</span>{{ category.category }}
+        <span class="{% if current_category == category.category %}text-blue-100{% else %}text-gray-400{% endif %}">{{ category.total }}</span>
+    </a>
+    {% endfor %}
+</div>
+
+<!-- Панель фільтрації та пошуку -->
+<div class="bg-white p-5 rounded-2xl shadow-sm border border-gray-100 mb-8">
+    <form method="GET" action="{{ url_for('shop_bp.shop') }}" class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
+        <div class="md:col-span-5">
+            <label for="search" class="block text-xs font-semibold text-gray-600 mb-1">Пошук за назвою або описом</label>
+            <input id="search" type="text" name="search" value="{{ search_query }}" placeholder="Наприклад: пуховик, парка..."
+                   class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none text-sm">
+        </div>
+
+        <div class="md:col-span-3">
+            <label for="category" class="block text-xs font-semibold text-gray-600 mb-1">Категорія</label>
+            <select id="category" name="category" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none text-sm bg-white">
+                <option value="all" {% if current_category == 'all' %}selected{% endif %}>Усі категорії</option>
+                {% for category in categories %}
+                    <option value="{{ category.category }}" {% if current_category == category.category %}selected{% endif %}>{{ category.category }} ({{ category.total }})</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="md:col-span-2">
+            <label for="sort" class="block text-xs font-semibold text-gray-600 mb-1">Сортування</label>
+            <select id="sort" name="sort" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none text-sm bg-white">
+                <option value="newest" {% if current_sort == 'newest' %}selected{% endif %}>Новинки</option>
+                <option value="price_asc" {% if current_sort == 'price_asc' %}selected{% endif %}>Ціна ↑</option>
+                <option value="price_desc" {% if current_sort == 'price_desc' %}selected{% endif %}>Ціна ↓</option>
+                <option value="name_asc" {% if current_sort == 'name_asc' %}selected{% endif %}>Назва А–Я</option>
+                <option value="stock_desc" {% if current_sort == 'stock_desc' %}selected{% endif %}>За наявністю</option>
+            </select>
+        </div>
+
+        <div class="md:col-span-2 flex flex-col gap-2">
+            <label class="inline-flex items-center gap-2 text-xs font-semibold text-gray-600">
+                <input type="checkbox" name="in_stock" value="1" {% if in_stock_only %}checked{% endif %}
+                       class="rounded border-gray-300 text-blue-600 focus:ring-blue-500">
+                Лише в наявності
+            </label>
+            <div class="flex gap-2">
+                <button type="submit" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white py-2 px-3 rounded-lg font-medium text-sm transition">
+                    Знайти
+                </button>
+                <a href="{{ url_for('shop_bp.shop') }}" class="bg-gray-100 hover:bg-gray-200 text-gray-600 py-2 px-3 rounded-lg text-sm text-center transition" title="Скинути фільтри">
+                    ✕
+                </a>
+            </div>
+        </div>
+    </form>
+</div>
+
+<!-- Сітка товарів -->
+{% if items %}
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+    {% for item in items %}
+        {{ product_card(item, wishlist_ids) }}
+    {% endfor %}
+</div>
+
+<!-- Пагінація -->
+{% if pagination.total_pages > 1 %}
+<nav class="mt-10 flex flex-col sm:flex-row items-center justify-between gap-4" aria-label="Пагінація каталогу">
+    <p class="text-xs text-gray-500">
+        Сторінка {{ pagination.page }} з {{ pagination.total_pages }} · показано {{ items|length }} із {{ pagination.total_items }}
+    </p>
+    <div class="flex items-center gap-1.5">
+        <a href="{{ url_for('shop_bp.shop', page=pagination.page - 1, category=current_category, search=search_query or None, sort=current_sort, in_stock='1' if in_stock_only else None) }}"
+           class="px-3 py-2 text-sm rounded-lg border {% if pagination.has_prev %}bg-white border-gray-200 text-gray-700 hover:bg-gray-50{% else %}bg-gray-100 border-gray-100 text-gray-300 pointer-events-none{% endif %}"
+           {% if not pagination.has_prev %}aria-disabled="true" tabindex="-1"{% endif %}>
+            &larr; Назад
+        </a>
+        {% for p in range(1, pagination.total_pages + 1) %}
+        <a href="{{ url_for('shop_bp.shop', page=p, category=current_category, search=search_query or None, sort=current_sort, in_stock='1' if in_stock_only else None) }}"
+           class="w-9 h-9 flex items-center justify-center text-sm rounded-lg border font-semibold {% if p == pagination.page %}bg-blue-600 border-blue-600 text-white{% else %}bg-white border-gray-200 text-gray-700 hover:bg-gray-50{% endif %}"
+           {% if p == pagination.page %}aria-current="page"{% endif %}>
+            {{ p }}
+        </a>
+        {% endfor %}
+        <a href="{{ url_for('shop_bp.shop', page=pagination.page + 1, category=current_category, search=search_query or None, sort=current_sort, in_stock='1' if in_stock_only else None) }}"
+           class="px-3 py-2 text-sm rounded-lg border {% if pagination.has_next %}bg-white border-gray-200 text-gray-700 hover:bg-gray-50{% else %}bg-gray-100 border-gray-100 text-gray-300 pointer-events-none{% endif %}"
+           {% if not pagination.has_next %}aria-disabled="true" tabindex="-1"{% endif %}>
+            Далі &rarr;
+        </a>
+    </div>
+</nav>
+{% endif %}
+{% else %}
+<div class="bg-white rounded-2xl p-12 text-center border border-gray-100">
+    <div class="text-5xl mb-3" aria-hidden="true">🔍</div>
+    <h3 class="text-lg font-bold text-gray-800 mb-1">Товарів не знайдено</h3>
+    <p class="text-gray-500 text-sm mb-4">Спробуйте змінити критерії пошуку, зняти фільтр наявності або обрати іншу категорію.</p>
+    <a href="{{ url_for('shop_bp.shop') }}" class="inline-block bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 rounded-lg text-sm font-medium transition">Показати всі товари</a>
+</div>
+{% endif %}
+{% endblock %}
