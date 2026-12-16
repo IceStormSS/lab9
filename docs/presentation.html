@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Теплий Сезон — Презентація ЛР9</title>
+<meta name="description" content="Теплий Сезон — інтернет-магазин верхнього одягу. Підсумок розробки, тестування та публікації (Лабораторна робота №9).">
+<style>
+@font-face{
+  font-family:'Inter';
+  src:url('presentation/assets/fonts/InterVariable.woff2') format('woff2');
+  font-weight:100 900;
+  font-style:normal;
+  font-display:swap;
+}
+:root{
+  --ink:#12131A;
+  --ink2:#191B26;
+  --card:#1C1F2D;
+  --card2:#222638;
+  --line:rgba(255,255,255,.09);
+  --cream:#F7F3ED;
+  --paper:#FFFFFF;
+  --line-l:#E7DFD4;
+  --text:#161821;
+  --muted:#5F6577;
+  --mlight:#A9AFC2;
+  --orange:#E8622C;
+  --orange-d:#C94A18;
+  --amber:#F5A623;
+  --amber-2:#FFC65C;
+  --amber-soft:#FFF1DC;
+  --grad:linear-gradient(140deg,#F7B13E 0%,#EE7A2E 48%,#DD4F22 100%);
+  --blue:#2563EB;
+  --green:#16A34A;
+  --mint:#7EE2B8;
+  --mono:ui-monospace,'Cascadia Code',Consolas,'SFMono-Regular',Menlo,monospace;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  background:#0B0C11;
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+  text-rendering:geometricPrecision;
+  overflow:hidden;
+}
+#deck{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#0B0C11;}
+.slide{
+  display:none;
+  position:relative;
+  width:1280px;height:720px;
+  flex:none;
+  overflow:hidden;
+  background:var(--cream);
+  color:var(--text);
+  transform-origin:center center;
+  -webkit-print-color-adjust:exact;
+  print-color-adjust:exact;
+}
+.slide.active{display:block;}
+.slide.dark{background:var(--ink);color:#fff;}
+.slide.accent-strip::before{content:"";position:absolute;left:0;top:0;bottom:0;width:10px;background:var(--grad);z-index:5;}
+
+/* ---------- shared typography ---------- */
+.kicker{
+  position:absolute;top:44px;left:60px;
+  display:flex;align-items:center;gap:11px;
+  font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--orange);line-height:1;
+}
+.kicker::before{content:"";width:4px;height:16px;border-radius:2px;background:var(--orange);}
+.dark .kicker{color:var(--amber);}
+.dark .kicker::before{background:var(--amber);}
+.s-pad{position:absolute;inset:0;padding:92px 60px 66px;}
+.s-title{margin:0;font-size:42px;line-height:1.1;font-weight:800;letter-spacing:-.025em;}
+.s-sub{margin:12px 0 0;font-size:18px;line-height:1.45;color:var(--muted);max-width:1090px;}
+.dark .s-sub{color:var(--mlight);}
+.s-footer{
+  position:absolute;left:60px;right:60px;bottom:20px;
+  display:flex;justify-content:space-between;align-items:center;
+  padding-top:8px;border-top:1px solid rgba(20,22,32,.12);
+  font-size:11.5px;color:#70768A;letter-spacing:.02em;z-index:4;
+}
+.dark .s-footer{border-top-color:rgba(255,255,255,.10);color:#7F869C;}
+.s-footer b{font-weight:800;color:var(--text);letter-spacing:.04em;}
+.dark .s-footer b{color:#fff;}
+.card{background:var(--paper);border:1px solid var(--line-l);border-radius:18px;}
+.dark .card{background:var(--card);border-color:var(--line);}
+.grad-card{background:var(--grad);color:#fff;border:none;border-radius:18px;}
+.mono{font-family:var(--mono);}
+.amber{color:var(--amber);}
+.orange{color:var(--orange);}
+
+/* ---------- browser mockup ---------- */
+.browser{
+  position:absolute;background:#fff;border-radius:14px;overflow:hidden;
+  box-shadow:0 26px 60px rgba(15,15,30,.22),0 2px 6px rgba(15,15,30,.10);
+  border:1px solid rgba(15,15,30,.10);z-index:2;
+}
+.browser-bar{height:34px;background:#F2EFEA;position:relative;display:flex;align-items:center;padding:0 13px;gap:6px;border-bottom:1px solid rgba(0,0,0,.05);}
+.browser-dot{width:9px;height:9px;border-radius:50%;display:block;}
+.browser-url{position:absolute;left:80px;right:80px;text-align:center;font-size:11px;font-weight:600;color:#686D7C;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.browser img{display:block;width:100%;height:calc(100% - 34px);object-fit:cover;object-position:top center;}
+
+/* =====================================================
+   01 TITLE
+   ===================================================== */
+.s1-right{position:absolute;right:0;top:0;width:430px;height:720px;background:var(--grad);}
+.s1-left{position:absolute;left:60px;top:48px;width:640px;}
+.s1-left .kicker{position:static;}
+.s1 h1{margin:44px 0 0;font-size:86px;line-height:.96;font-weight:900;letter-spacing:-.035em;color:#fff;}
+.s1 h1 em{display:block;font-style:normal;margin-top:6px;background:linear-gradient(90deg,#FFD27A 0%,#F58A3C 100%);-webkit-background-clip:text;background-clip:text;color:transparent;}
+.s1-tag{margin-top:32px;font-size:29px;font-weight:800;color:#fff;letter-spacing:-.01em;}
+.s1-lead{margin:16px 0 0;font-size:21px;line-height:1.45;color:var(--mlight);font-weight:400;}
+.s1-rule{width:585px;height:1px;background:rgba(255,255,255,.15);margin-top:42px;}
+.s1-names{margin-top:24px;font-size:20px;font-weight:800;color:#fff;}
+.s1-meta{margin-top:10px;font-size:14px;color:#8B92A8;letter-spacing:.02em;}
+.s1-browser{left:648px;top:148px;width:592px;height:422px;border-radius:14px;}
+.s1-caption{position:absolute;left:650px;top:592px;font-size:14px;font-weight:800;letter-spacing:.05em;color:#fff;z-index:3;text-shadow:0 1px 8px rgba(120,40,0,.25);}
+
+/* =====================================================
+   02 META
+   ===================================================== */
+.s2-cards{position:absolute;left:60px;right:60px;top:236px;display:flex;gap:20px;}
+.s2-card{flex:1;height:340px;padding:28px 30px;position:relative;overflow:hidden;}
+.s2-card .num{font-size:50px;font-weight:800;line-height:1;color:var(--orange);letter-spacing:-.02em;}
+.s2-card h3{margin:20px 0 0;font-size:28px;font-weight:800;letter-spacing:-.015em;}
+.s2-card p{margin:12px 0 0;font-size:18px;line-height:1.5;color:var(--muted);}
+.s2-card.grad-card .num{color:rgba(255,255,255,.72);}
+.s2-card.grad-card h3{color:#fff;}
+.s2-card.grad-card p{color:rgba(255,255,255,.92);}
+
+/* =====================================================
+   03 TEAM
+   ===================================================== */
+.s3-grid{position:absolute;left:60px;right:60px;top:212px;display:flex;gap:24px;}
+.s3-card{flex:1;height:344px;padding:28px 30px;}
+.s3-head{display:flex;align-items:center;gap:18px;}
+.avatar{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:21px;font-weight:800;flex:none;}
+.avatar.grad{background:var(--grad);color:#fff;}
+.avatar.dark{background:var(--ink);color:var(--amber);}
+.s3-role{font-size:11.5px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:var(--orange);}
+.s3-name{margin-top:5px;font-size:27px;font-weight:800;letter-spacing:-.015em;line-height:1.1;}
+.s3-list{margin-top:22px;display:flex;flex-direction:column;gap:11px;}
+.s3-list div{display:flex;align-items:flex-start;gap:12px;font-size:16.5px;line-height:1.4;color:#343948;}
+.s3-list i{width:8px;height:8px;border-radius:2px;background:var(--orange);margin-top:6px;flex:none;font-style:normal;}
+.s3-card:last-child .s3-list i{background:var(--ink);}
+.s3-split{position:absolute;left:60px;right:60px;top:580px;height:42px;display:flex;border-radius:11px;overflow:hidden;font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;}
+.s3-split div{flex:1;display:flex;align-items:center;justify-content:center;color:#fff;}
+.s3-split .a{background:var(--grad);}
+.s3-split .b{background:var(--ink);}
+.s3-note{position:absolute;left:60px;right:60px;top:636px;font-size:14.5px;color:var(--muted);line-height:1.4;}
+
+/* =====================================================
+   04 TECH
+   ===================================================== */
+.s4-grid{position:absolute;left:60px;right:60px;top:222px;display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+.s4-card{height:188px;padding:24px 28px;position:relative;}
+.s4-card .idx{font-size:13px;font-weight:800;color:var(--amber);letter-spacing:.1em;}
+.s4-card .lbl{display:inline-block;margin-left:10px;font-size:11.5px;font-weight:800;letter-spacing:.12em;color:#7F869C;text-transform:uppercase;}
+.s4-card h3{margin:12px 0 0;font-size:28px;font-weight:800;letter-spacing:-.02em;color:#fff;}
+.s4-card p{margin:8px 0 0;font-size:16.5px;line-height:1.45;color:var(--mlight);}
+
+/* =====================================================
+   05 ARCHITECTURE
+   ===================================================== */
+.s5-flow{position:absolute;left:60px;right:60px;top:232px;display:flex;align-items:center;justify-content:space-between;}
+.s5-box{height:124px;border-radius:15px;padding:18px 14px;text-align:center;display:flex;flex-direction:column;justify-content:center;}
+.s5-box h4{margin:0;font-size:22px;font-weight:800;color:#fff;letter-spacing:-.01em;}
+.s5-box span{display:block;margin-top:8px;font-size:12.5px;line-height:1.35;color:var(--mlight);}
+.s5-arrow{font-size:22px;font-weight:800;color:var(--amber);line-height:1;}
+.s5-box.hot{background:var(--grad);border:none;}
+.s5-box.hot span{color:rgba(255,255,255,.9);}
+.s5-cols{position:absolute;left:60px;right:60px;top:390px;display:flex;gap:20px;}
+.s5-col{flex:1;height:196px;padding:24px 26px;position:relative;}
+.s5-bar{position:absolute;left:0;top:28px;width:5px;height:40px;border-radius:0 4px 4px 0;background:var(--amber);}
+.s5-bar.mint{background:var(--mint);}
+.s5-col h4{margin:0 0 0 6px;font-size:22px;font-weight:800;color:#fff;}
+.s5-col p{margin:14px 0 0 6px;font-size:16px;line-height:1.6;color:var(--mlight);}
+.s5-note{position:absolute;left:60px;right:60px;top:614px;font-size:14.5px;color:#838AA0;line-height:1.4;}
+
+/* =====================================================
+   06 HOME
+   ===================================================== */
+.s6-card{position:absolute;left:860px;top:208px;width:360px;height:464px;padding:30px;display:flex;flex-direction:column;}
+.s6-card .tag{font-size:12.5px;font-weight:800;letter-spacing:.14em;color:rgba(255,255,255,.78);}
+.s6-card h3{margin:42px 0 0;font-size:35px;line-height:1.15;font-weight:800;letter-spacing:-.02em;color:#fff;}
+.s6-card ul{list-style:none;margin:24px 0 0;padding:0;font-size:19px;line-height:1.95;color:#fff;font-weight:500;}
+.s6-card .foot{margin-top:auto;font-size:13.5px;line-height:1.45;color:rgba(255,255,255,.82);border-top:1px solid rgba(255,255,255,.25);padding-top:12px;}
+
+/* =====================================================
+   07 CATALOG
+   ===================================================== */
+.s7-mock{position:absolute;left:60px;top:214px;width:372px;height:430px;background:var(--ink);color:#fff;border-radius:18px;padding:26px 26px;}
+.s7-mock .lbl{font-size:12px;font-weight:800;letter-spacing:.13em;color:var(--amber);text-transform:uppercase;}
+.s7-input{margin-top:12px;height:48px;border:1px solid #363B50;background:#202435;border-radius:10px;padding:0 16px;display:flex;align-items:center;font-size:15.5px;color:#DDE1EE;}
+.s7-input:first-of-type{margin-top:16px;}
+.s7-toggle{margin-top:16px;display:flex;align-items:center;gap:10px;font-size:14px;color:#C6CBDD;}
+.s7-toggle i{width:16px;height:16px;border-radius:4px;border:1.5px solid #6B7390;display:block;font-style:normal;}
+.s7-btn{margin-top:20px;height:46px;border-radius:10px;background:var(--grad);display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:800;letter-spacing:.1em;color:#fff;}
+.s7-rows{position:absolute;left:456px;top:214px;width:764px;display:flex;flex-direction:column;gap:14px;}
+.s7-row{height:86px;display:flex;align-items:center;gap:18px;padding:0 22px;}
+.s7-num{width:40px;height:40px;border-radius:50%;background:var(--amber-soft);color:var(--orange-d);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;flex:none;}
+.s7-row h3{margin:0;font-size:21px;font-weight:800;letter-spacing:-.01em;}
+.s7-row p{margin:3px 0 0;font-size:15.5px;color:var(--muted);line-height:1.35;}
+.s7-note{position:absolute;left:60px;right:60px;top:662px;font-size:14px;color:var(--muted);}
+
+/* =====================================================
+   08 PRODUCT / ORDER
+   ===================================================== */
+.s8-steps{position:absolute;left:752px;top:204px;width:468px;display:flex;flex-direction:column;gap:12px;}
+.s8-step{height:112px;display:flex;align-items:flex-start;gap:16px;padding:18px 20px;}
+.s8-step .n{font-size:30px;font-weight:800;color:var(--orange);line-height:1;width:44px;flex:none;letter-spacing:-.02em;}
+.s8-step h3{margin:2px 0 0;font-size:20px;font-weight:800;letter-spacing:-.01em;}
+.s8-step p{margin:5px 0 0;font-size:15px;line-height:1.4;color:var(--muted);}
+.s8-hint{margin-top:0;background:var(--amber-soft);border:1px solid #F5D6A6;border-radius:12px;padding:14px 18px;font-size:15.5px;font-weight:700;line-height:1.4;color:#8A3A10;}
+
+/* =====================================================
+   09 WISHLIST
+   ===================================================== */
+.s9-rows{position:absolute;left:752px;top:208px;width:468px;display:flex;flex-direction:column;gap:12px;}
+.s9-row{height:86px;display:flex;align-items:center;gap:16px;padding:0 20px;}
+.s9-ico{width:36px;height:36px;border-radius:50%;background:var(--amber-soft);color:var(--orange);display:flex;align-items:center;justify-content:center;font-size:18px;flex:none;font-weight:800;}
+.s9-row h3{margin:0;font-size:19px;font-weight:800;letter-spacing:-.01em;}
+.s9-row p{margin:3px 0 0;font-size:14.5px;color:var(--muted);line-height:1.35;}
+.s9-note{position:absolute;left:752px;top:606px;width:468px;height:50px;border-radius:12px;background:#EAF1FF;color:#1D4ED8;display:flex;align-items:center;justify-content:center;text-align:center;font-size:14px;font-weight:700;padding:0 14px;}
+
+/* =====================================================
+   10 PHOTO PIPELINE
+   ===================================================== */
+.s10-flow{position:absolute;left:60px;right:60px;top:214px;display:flex;align-items:center;justify-content:space-between;}
+.s10-box{width:202px;height:136px;border-radius:14px;padding:15px 16px;}
+.s10-box .n{font-size:11.5px;font-weight:800;color:var(--amber);letter-spacing:.12em;}
+.s10-box h4{margin:7px 0 0;font-size:17px;font-weight:800;color:#fff;letter-spacing:-.005em;}
+.s10-box p{margin:5px 0 0;font-size:13px;line-height:1.4;color:var(--mlight);}
+.s10-arrow{color:var(--amber);font-size:19px;font-weight:800;}
+.s10-cards{position:absolute;left:60px;right:60px;top:382px;display:flex;gap:20px;}
+.s10-card{flex:1;height:190px;padding:22px 24px;}
+.s10-card .lbl{font-size:11.5px;font-weight:800;letter-spacing:.12em;color:var(--amber);text-transform:uppercase;}
+.s10-card h3{margin:9px 0 0;font-size:21px;font-weight:800;color:#fff;letter-spacing:-.01em;}
+.s10-card p{margin:8px 0 0;font-size:15px;line-height:1.5;color:var(--mlight);}
+.s10-path{position:absolute;left:60px;right:60px;top:604px;font-family:var(--mono);font-size:13px;line-height:1.5;color:#8F96AC;letter-spacing:-.01em;}
+
+/* =====================================================
+   11 STOCK
+   ===================================================== */
+.s11-card{position:absolute;left:60px;top:212px;width:388px;height:426px;padding:30px 30px;display:flex;flex-direction:column;}
+.s11-card .big{font-size:68px;font-weight:900;line-height:1;color:#fff;letter-spacing:-.03em;}
+.s11-card .cap{margin-top:8px;font-size:27px;font-weight:800;color:#fff;letter-spacing:-.01em;}
+.s11-card p{margin:auto 0 0;font-size:16.5px;line-height:1.5;color:rgba(255,255,255,.92);}
+.s11-status{position:absolute;left:478px;top:212px;width:742px;display:flex;flex-direction:column;gap:14px;}
+.s11-item{display:flex;align-items:flex-start;gap:18px;padding:4px 0;}
+.s11-dot{width:24px;height:24px;border-radius:50%;flex:none;margin-top:2px;}
+.s11-dot.g{background:#22A565;}
+.s11-dot.a{background:var(--amber);}
+.s11-dot.s{background:#9AA1B4;}
+.s11-item h3{margin:0;font-size:21px;font-weight:800;letter-spacing:-.01em;}
+.s11-item p{margin:4px 0 0;font-size:15.5px;color:var(--muted);line-height:1.4;}
+.s11-note{margin-top:4px;padding:18px 22px;font-size:16px;font-weight:700;line-height:1.45;color:#9A3B11;background:#fff;border:1px solid var(--line-l);border-radius:14px;}
+
+/* =====================================================
+   12 ADMIN
+   ===================================================== */
+.s12-side{position:absolute;left:800px;top:206px;width:420px;height:464px;display:flex;flex-direction:column;gap:10px;}
+.s12-item{height:78px;display:flex;align-items:center;gap:12px;padding:0 16px;}
+.s12-item .ico{width:32px;height:32px;border-radius:9px;background:var(--amber-soft);color:var(--orange-d);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;flex:none;}
+.s12-item h3{margin:0;font-size:17px;font-weight:800;letter-spacing:-.01em;}
+.s12-item p{margin:2px 0 0;font-size:13.5px;color:var(--muted);line-height:1.3;}
+.s12-dash{margin-top:4px;height:100px;border-radius:16px;background:var(--ink);color:#fff;padding:15px 18px;display:flex;flex-direction:column;justify-content:center;}
+.s12-dash b{font-size:11px;letter-spacing:.12em;color:var(--amber);text-transform:uppercase;}
+.s12-dash span{margin-top:6px;font-size:15px;line-height:1.4;color:#E6E9F3;}
+
+/* =====================================================
+   13 DATA
+   ===================================================== */
+.s13-card{position:absolute;left:60px;top:212px;width:300px;height:428px;padding:30px 30px;display:flex;flex-direction:column;}
+.s13-card .big{font-size:104px;font-weight:900;line-height:.92;color:#fff;letter-spacing:-.04em;}
+.s13-card .cap{margin-top:6px;font-size:27px;font-weight:800;color:#fff;}
+.s13-card .meta{margin-top:24px;font-size:15px;line-height:1.55;color:rgba(255,255,255,.86);}
+.s13-rows{position:absolute;left:386px;top:212px;width:834px;display:flex;flex-direction:column;gap:14px;}
+.s13-row{height:120px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 26px;}
+.s13-row h3{margin:0;font-size:22px;font-weight:800;color:#fff;letter-spacing:-.01em;white-space:nowrap;}
+.s13-row p{margin:0;font-size:16.5px;color:var(--mlight);text-align:right;line-height:1.45;}
+.s13-row code{font-family:var(--mono);font-size:15px;color:#D5DAEA;}
+.s13-note{position:absolute;left:386px;top:612px;width:834px;font-size:14.5px;color:#858CA2;line-height:1.45;}
+
+/* =====================================================
+   14 API
+   ===================================================== */
+.s14-list{position:absolute;left:60px;top:204px;width:566px;height:458px;padding:20px 24px;}
+.s14-list .lbl{font-size:11.5px;font-weight:800;letter-spacing:.13em;color:var(--amber);text-transform:uppercase;}
+.s14-rows{margin-top:10px;display:flex;flex-direction:column;}
+.s14-row{height:41px;display:flex;align-items:center;gap:12px;border-bottom:1px solid rgba(255,255,255,.05);}
+.s14-row:last-child{border-bottom:none;}
+.m{width:56px;padding:4px 0;border-radius:5px;text-align:center;font-size:10.5px;font-weight:800;letter-spacing:.04em;flex:none;}
+.m.get{background:rgba(34,197,94,.15);color:var(--mint);}
+.m.post{background:rgba(59,130,246,.20);color:#93C5FD;}
+.m.put{background:rgba(245,166,35,.16);color:#FCD38A;}
+.m.patch{background:rgba(168,85,247,.20);color:#D8B4FE;}
+.m.del{background:rgba(239,68,68,.18);color:#FCA5A5;}
+.s14-row code{font-family:var(--mono);font-size:14.5px;color:#E5E8F2;letter-spacing:-.01em;}
+.s14-v1{position:absolute;left:650px;top:204px;width:570px;height:166px;padding:22px 26px;}
+.s14-v2{position:absolute;left:650px;top:386px;width:570px;height:276px;padding:22px 26px;}
+.s14-v1 h3,.s14-v2 h3{margin:0;font-size:26px;font-weight:800;letter-spacing:-.01em;}
+.s14-code{margin-top:12px;font-family:var(--mono);font-size:13px;line-height:1.6;white-space:pre;color:#CBD2E6;letter-spacing:-.02em;}
+.s14-v1 .s14-code{font-size:13.5px;color:#C7CEDF;}
+.s14-v2 .s14-code{color:#fff;}
+.s14-v2 .foot{margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.28);font-size:13.5px;line-height:1.45;color:rgba(255,255,255,.93);}
+
+/* =====================================================
+   15 SECURITY
+   ===================================================== */
+.s15-grid{position:absolute;left:60px;right:60px;top:216px;display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+.s15-item{height:158px;padding:22px 24px;display:flex;gap:18px;align-items:flex-start;}
+.s15-item .n{font-size:28px;font-weight:800;color:var(--amber);width:46px;flex:none;line-height:1.1;letter-spacing:-.02em;}
+.s15-item h3{margin:0;font-size:22px;font-weight:800;color:#fff;letter-spacing:-.01em;}
+.s15-item p{margin:7px 0 0;font-size:15.5px;line-height:1.45;color:var(--mlight);}
+.s15-note{position:absolute;left:60px;right:60px;top:604px;font-size:15.5px;color:#C0C5D6;line-height:1.45;}
+
+/* =====================================================
+   16 QUALITY
+   ===================================================== */
+.s16-metrics{position:absolute;left:60px;right:60px;top:196px;display:flex;gap:18px;}
+.s16-metric{flex:1;height:146px;padding:22px 26px;display:flex;flex-direction:column;justify-content:center;}
+.s16-metric .big{font-size:50px;font-weight:800;line-height:1;letter-spacing:-.03em;color:var(--amber);}
+.s16-metric .cap{margin-top:9px;font-size:16px;font-weight:600;color:var(--mlight);}
+.s16-metric.hot .big{color:#fff;}
+.s16-metric.hot .cap{color:rgba(255,255,255,.9);}
+.s16-bars{position:absolute;left:60px;right:60px;top:368px;display:flex;flex-direction:column;gap:11px;}
+.s16-bar{display:flex;align-items:center;height:30px;gap:14px;}
+.s16-bar .name{width:230px;font-size:14.5px;color:var(--mlight);}
+.s16-bar .track{flex:1;height:12px;border-radius:6px;background:rgba(255,255,255,.10);overflow:hidden;}
+.s16-bar .fill{height:100%;border-radius:6px;background:linear-gradient(90deg,#F7B13E,#EE7A2E);}
+.s16-bar .val{width:58px;text-align:right;font-size:14.5px;font-weight:800;color:#fff;}
+.s16-note{position:absolute;left:60px;right:60px;top:610px;font-size:14.5px;color:#858CA2;line-height:1.45;}
+
+/* =====================================================
+   17 INFRA
+   ===================================================== */
+.s17-grid{position:absolute;left:60px;top:206px;width:728px;display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.s17-card{height:180px;padding:20px 22px;}
+.s17-card .tag{font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--orange);text-transform:uppercase;}
+.s17-card h3{margin:8px 0 0;font-size:21px;font-weight:800;letter-spacing:-.01em;}
+.s17-card p{margin:7px 0 0;font-size:14.5px;line-height:1.45;color:var(--muted);}
+.s17-load{position:absolute;left:814px;top:206px;width:406px;height:376px;padding:26px 28px;display:flex;flex-direction:column;}
+.s17-load .lbl{font-size:12px;font-weight:800;letter-spacing:.13em;color:rgba(255,255,255,.8);}
+.s17-load .big{font-size:64px;font-weight:900;line-height:1;color:#fff;letter-spacing:-.03em;margin-top:14px;}
+.s17-load .sub{font-size:15px;color:rgba(255,255,255,.9);margin-bottom:14px;}
+.s17-load .line{display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(255,255,255,.25);padding:10px 0;font-size:15px;color:rgba(255,255,255,.9);}
+.s17-load .line b{font-size:22px;font-weight:800;color:#fff;}
+.s17-load .foot{margin-top:auto;font-size:12.5px;color:rgba(255,255,255,.82);}
+.s17-note{position:absolute;left:60px;right:60px;top:612px;font-size:14.5px;color:var(--muted);line-height:1.45;}
+
+/* =====================================================
+   18 DEPLOY / GITHUB PAGES
+   ===================================================== */
+.s18-left{position:absolute;left:60px;top:208px;width:746px;height:450px;padding:28px 30px;}
+.s18-left .lbl{font-size:12px;font-weight:800;letter-spacing:.13em;color:var(--orange);text-transform:uppercase;}
+.s18-flow{margin-top:22px;display:flex;align-items:center;justify-content:space-between;}
+.s18-box{width:202px;height:98px;border-radius:14px;background:#F2EFE9;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;}
+.s18-box b{font-size:21px;font-weight:800;letter-spacing:-.01em;}
+.s18-box span{font-size:13px;color:var(--muted);margin-top:4px;}
+.s18-box.hot{background:var(--grad);color:#fff;}
+.s18-box.hot span{color:rgba(255,255,255,.88);}
+.s18-arrow{color:var(--orange);font-size:20px;font-weight:800;}
+.s18-term{margin-top:20px;border-radius:14px;background:var(--ink);padding:16px 22px;font-family:var(--mono);font-size:13.5px;line-height:1.7;color:#CDD3E5;overflow:hidden;}
+.s18-stack{display:flex;gap:10px;margin-top:16px;}
+.s18-stack span{flex:1;height:42px;border-radius:10px;border:1px solid var(--line-l);background:#FAF7F2;display:flex;align-items:center;justify-content:center;gap:7px;font-size:12px;font-weight:700;color:#3A3F4E;white-space:nowrap;}
+.s18-stack b{font-family:var(--mono);font-size:11.5px;color:var(--orange-d);font-weight:800;}
+.s18-term .mint{color:var(--mint);}
+.s18-term .amber{color:var(--amber);}
+.s18-term .dim{color:#8890A6;}
+.s18-qr{position:absolute;left:832px;top:208px;width:388px;height:450px;padding:28px;display:flex;flex-direction:column;align-items:center;}
+.s18-qrbox{width:196px;height:196px;background:#fff;border-radius:12px;padding:8px;box-shadow:0 8px 24px rgba(100,30,0,.18);}
+.s18-qrbox img{width:100%;height:100%;display:block;border-radius:6px;}
+.s18-qr h3{margin:24px 0 0;font-size:24px;font-weight:800;color:#fff;text-decoration:underline;text-underline-offset:4px;text-align:center;letter-spacing:-.01em;}
+.s18-qr .url{margin-top:10px;font-size:14px;font-weight:600;color:rgba(255,255,255,.9);text-align:center;}
+.s18-qr .small{margin-top:10px;font-size:13px;line-height:1.4;color:rgba(255,255,255,.8);text-align:center;}
+
+/* =====================================================
+   19 SUMMARY
+   ===================================================== */
+.s19-left{position:absolute;left:72px;top:48px;width:700px;}
+.s19-left .kicker{position:static;}
+.s19 h1{margin:52px 0 0;font-size:57px;line-height:1.08;font-weight:800;letter-spacing:-.03em;color:#fff;}
+.s19 h1 em{font-style:normal;color:var(--amber);}
+.s19-rows{margin-top:48px;display:flex;flex-direction:column;gap:22px;}
+.s19-row{display:flex;align-items:baseline;gap:18px;}
+.s19-row .n{width:34px;font-size:15.5px;font-weight:800;color:var(--amber);letter-spacing:.04em;flex:none;}
+.s19-row h3{width:172px;margin:0;font-size:22px;font-weight:800;color:#fff;letter-spacing:-.01em;flex:none;}
+.s19-row p{margin:0;font-size:16px;line-height:1.4;color:var(--mlight);}
+.s19-next{position:absolute;left:72px;top:612px;width:700px;font-size:14.5px;line-height:1.5;color:#8B92A8;}
+.s19-qr{position:absolute;left:830px;top:50px;width:390px;height:620px;padding:30px;display:flex;flex-direction:column;align-items:center;}
+.s19-qr .lbl{font-size:12.5px;font-weight:800;letter-spacing:.14em;color:rgba(255,255,255,.82);align-self:flex-start;}
+.s19-qrbox{width:200px;height:200px;background:#fff;border-radius:12px;padding:8px;margin-top:34px;box-shadow:0 10px 30px rgba(100,30,0,.2);}
+.s19-qrbox img{width:100%;height:100%;display:block;border-radius:6px;}
+.s19-qr h2{margin:42px 0 0;font-size:35px;line-height:1.18;font-weight:800;color:#fff;text-align:center;letter-spacing:-.02em;}
+.s19-qr .url{margin-top:18px;font-size:14px;font-weight:600;color:rgba(255,255,255,.92);text-align:center;}
+.s19-qr .small{margin-top:6px;font-size:13px;color:rgba(255,255,255,.78);text-align:center;}
+
+/* ---------- web navigation UI ---------- */
+.nav-ui{position:fixed;right:18px;bottom:16px;display:flex;align-items:center;gap:8px;z-index:50;font-family:'Inter',sans-serif;font-size:12px;color:#fff;background:rgba(18,19,26,.82);border:1px solid rgba(255,255,255,.14);padding:7px 10px;border-radius:999px;backdrop-filter:blur(8px);transition:opacity .25s;}
+.nav-ui button{all:unset;cursor:pointer;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;color:#fff;}
+.nav-ui button:hover{background:rgba(255,255,255,.14);}
+.nav-ui .count{min-width:52px;text-align:center;font-weight:700;letter-spacing:.04em;}
+.nav-ui .count span{color:#F5A623;}
+.progress{position:fixed;left:0;top:0;height:3px;background:linear-gradient(90deg,#F7B13E,#EE7A2E);z-index:60;transition:width .2s;width:0;}
+.hint{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:50;font-family:'Inter',sans-serif;font-size:12px;color:#D7DBE8;background:rgba(18,19,26,.82);border:1px solid rgba(255,255,255,.12);padding:6px 12px;border-radius:999px;opacity:0;animation:hint 6s ease forwards;pointer-events:none;}
+@keyframes hint{0%,8%{opacity:1}70%{opacity:1}100%{opacity:0}}
+body.exporting .nav-ui,body.exporting .hint,body.exporting .progress{display:none;}
+body.exporting{overflow:visible;background:#fff;}
+body.exporting #deck{position:static;display:block;background:#fff;}
+body.exporting .slide{display:block !important;transform:none !important;page-break-after:always;break-after:page;margin:0;}
+body.exporting .slide:last-child{page-break-after:auto;break-after:auto;}
+
+/* ---------- print / PDF ---------- */
+@page{size:1280px 720px;margin:0;}
+@media print{
+  html,body{background:#fff !important;overflow:visible !important;}
+  #deck{position:static !important;display:block !important;background:#fff !important;}
+  .slide{display:block !important;transform:none !important;page-break-after:always;break-after:page;margin:0 !important;}
+  .slide:last-child{page-break-after:auto;break-after:auto;}
+  .nav-ui,.hint,.progress{display:none !important;}
+}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div id="deck">
+
+<!-- ======================= SLIDE 1 ======================= -->
+<section class="slide dark s1" data-n="1">
+  <div class="s1-right"></div>
+  <div class="s1-left">
+    <div class="kicker">Основи програмної інженерії</div>
+    <h1>ТЕПЛИЙ <em>СЕЗОН.</em></h1>
+    <div class="s1-tag">Інтернет-магазин верхнього одягу</div>
+    <p class="s1-lead">Підсумок розробки, тестування<br>та публікації проєкту</p>
+    <div class="s1-rule"></div>
+    <div class="s1-names">Биков Олександр &nbsp;·&nbsp; Мазурик Матвій</div>
+    <div class="s1-meta">ІПЗ-22 &nbsp;/&nbsp; Лабораторна №9 &nbsp;/&nbsp; Грудень 2026</div>
+  </div>
+  <div class="browser s1-browser">
+    <div class="browser-bar">
+      <span class="browser-dot" style="background:#FF5F57"></span>
+      <span class="browser-dot" style="background:#FEBC2E"></span>
+      <span class="browser-dot" style="background:#28C840"></span>
+      <span class="browser-url">icestormss.github.io/lab9</span>
+    </div>
+    <img src="presentation/assets/home_top.jpg" alt="Головна сторінка магазину Теплий Сезон">
+  </div>
+  <div class="s1-caption">01 &nbsp;/&nbsp; PRODUCT &amp; ENGINEERING</div>
+</section>
+
+<!-- ======================= SLIDE 2 ======================= -->
+<section class="slide" data-n="2">
+  <div class="kicker">01 / Мета</div>
+  <div class="s-pad">
+    <h2 class="s-title">Від прототипу до продукту</h2>
+    <p class="s-sub">Три напрями завершення лабораторної роботи №9.</p>
+  </div>
+  <div class="s2-cards">
+    <div class="s2-card card">
+      <div class="num">01</div>
+      <h3>Доповнити</h3>
+      <p>Фото товарів, облік складу, обране й розумний каталог із фільтрами.</p>
+    </div>
+    <div class="s2-card card">
+      <div class="num">02</div>
+      <h3>Перевірити</h3>
+      <p>125 автотестів, покриття 77%, CI та захист від oversell і підміни ціни.</p>
+    </div>
+    <div class="s2-card grad-card">
+      <div class="num">03</div>
+      <h3>Опублікувати</h3>
+      <p>GitHub Pages, Docker і Render-конфіг, документація, Swagger і презентація.</p>
+    </div>
+  </div>
+  <div class="s-footer"><b>ТЕПЛИЙ СЕЗОН</b><span>ІПЗ-22 &nbsp;·&nbsp; ЛР 09</span><span>02 / 19</span></div>
+</section>
+
+<!-- ======================= SLIDE 3 ======================= -->
+<section class="slide" data-n="3">
+  <div class="kicker">01 / Команда</div>
+  <div class="s-pad">
+    <h2 class="s-title">Дві частини. Один продукт.</h2>
+    <p class="s-sub">Розподіл 50/50: функціональність застосунку та інфраструктура для запуску.</p>
+  </div>
+  <div class="s3-grid">
+    <div class="s3-card card">
+      <div class="s3-head">
+        <div class="avatar grad">ОБ</div>
+        <div>
+          <div class="s3-role">Частина 1 · 50% · Виконано</div>
+          <div class="s3-name">Олександр Биков</div>
+        </div>
+      </div>
+      <div class="s3-list">
+        <div><i></i><span>Фото товарів, облік складу, обране, каталог</span></div>
+        <div><i></i><span>Адмінка, UI/UX, розширений REST API v1/v2</span></div>
+        <div><i></i><span>30 нових тестів, документація й презентація</span></div>
+      </div>
+    </div>
+    <div class="s3-card card">
+      <div class="s3-head">
+        <div class="avatar dark">ММ</div>
+        <div>
+          <div class="s3-role">Частина 2 · 50% · Інфраструктура</div>
+          <div class="s3-name">Мазурик Матвій</div>
+        </div>
+      </div>
+      <div class="s3-list">
+        <div><i></i><span>Render Blueprint, CI/CD і Docker smoke-test</span></div>
+        <div><i></i><span>Nginx security, rate limit, Locust-навантаження</span></div>
+        <div><i></i><span>Backup / restore drill і Postman-колекція</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="s3-split">
+    <div class="a">50% · застосунок та контент</div>
+    <div class="b">50% · інфраструктура та якість</div>
+  </div>
+  <div class="s3-note">Інфраструктурна частина — у гілці <b>feature/lab09-infra</b>; звіти обох учасників лежать у <b>lab-reports/</b>.</div>
+  <div class="s-footer"><b>ТЕПЛИЙ СЕЗОН</b><span>ІПЗ-22 &nbsp;·&nbsp; ЛР 09</span><span>03 / 19</span></div>
+</section>
+
+<!-- ======================= SLIDE 4 ======================= -->
+<section class="slide dark" data-n="4">
+  <div class="kicker">02 / Технології</div>
+  <div class="s-pad">
+    <h2 class="s-title">Стек без зайвої складності</h2>
+    <p class="s-sub">Окремі шари інтерфейсу, серверної логіки, даних та інфраструктури.</p>
+  </div>
+  <div class="s4-grid">
+    <div class="s4-card card">
+      <span class="idx">01</span><span class="lbl">Frontend</span>
+      <h3>Jinja2 · Tailwind CSS 4</h3>
+      <p>20 шаблонів, адаптивні сітки, макрос картки товару та хлібні крихти.</p>
+    </div>
+    <div class="s4-card card">
+      <span class="idx">02</span><span class="lbl">Backend</span>
+      <h3>Python 3.12+ · Flask 3.1</h3>
+      <p>6 Blueprints, валідація payload, серіалізатори, Pillow і Flasgger.</p>
+    </div>
+    <div class="s4-card card">
+      <span class="idx">03</span><span class="lbl">Data</span>
+      <h3>SQLite 3 · WAL</h3>
+      <p>7 таблиць, 5 індексів, фото як BLOB, ідемпотентні міграції без ORM.</p>
+    </div>
+    <div class="s4-card card">
+      <span class="idx">04</span><span class="lbl">Infrastructure</span>
+      <h3>Docker · Nginx · Gunicorn</h3>
+      <p>GitHub Actions, Render Blueprint, health-check і backup/restore.</p>
+    </div>
+  </div>
+  <div class="s-footer"><b>ТЕПЛИЙ СЕЗОН</b><span>ІПЗ-22 &nbsp;·&nbsp; ЛР 09</span><span>04 / 19</span></div>
+</section>
+
+<!-- ======================= SLIDE 5 ======================= -->
+<section class="slide dark" data-n="5">
+  <div class="kicker">02 / Архітектура</div>
+  <div class="s-pad">
+    <h2 class="s-title">Один застосунок — два способи запуску</h2>
+    <p class="s-sub">Клієнт, Flask-маршрути та шар даних взаємодіють через чіткі межі.</p>
+  </div>
+  <div class="s5-flow">
+    <div class="s5-box card" style="width:225px">
+      <h4>Браузер</h4>
+      <span>Jinja2 · Tailwind<br>адаптивний UI</span>
+    </div>
+    <div class="s5-arrow">→</div>
+    <div class="s5-box card hot" style="width:225px">
+      <h4>Flask</h4>
+      <span>app.py<br>маршрути · помилки</span>
+    </div>
+    <div class="s5-arrow">→</div>
+    <div class="s5-box card" style="width:320px">
+      <h4>Blueprints</h4>
+      <span>shop · admin · wishlist · feedback<br>api_v1 · api_v2</span>
+    </div>
+    <div class="s5-arrow">→</div>
+    <div class="s5-box card" style="width:245px">
+      <h4>SQLite</h4>
+      <span>models.py · WAL<br>db.sqlite + BLOB-фото</span>
+    </div>
+  </div>
+  <div class="s5-cols">
+    <div class="s5-col card">
+      <div class="s5-bar"></div>
+      <h4>Сервісний шар</h4>
+      <p>services/validation.py · images.py · catalog.py · serializers.py<br>Pillow: перевірка, EXIF-поворот, 1200 px, JPEG q82</p>
+    </div>
+    <div class="s5-col card">
+      <div class="s5-bar mint"></div>
+      <h4>Два способи запуску</h4>
+      <p>Docker: Nginx → Gunicorn → Flask, volume shop-data → /app/data<br>Render Blueprint: Gunicorn 2×4, persistent disk /var/data, /health</p>
+    </div>
+  </div>
+  <div class="s5-note">Один <span class="mono">LEFT JOIN product_images</span> замість N+1 · єдиний серіалізатор товару для API v1 і v2.</div>
+  <div class="s-footer"><b>ТЕПЛИЙ СЕЗОН</b><span>ІПЗ-22 &nbsp;·&nbsp; ЛР 09</span><span>05 / 19</span></div>
+</section>
+
+<!-- ======================= SLIDE 6 ======================= -->
+<section class="slide" data-n="6">
+  <div class="kicker">03 / Продукт</div>
+  <div class="s-pad">
+    <h2 class="s-title">Головна сторінка</h2>
+    <p class="s-sub">Вітрина магазину: статистика, категорії, популярні товари та відгуки клієнтів.</p>
+  </div>
+  <div class="browser" style="left:60px;top:208px;width:768px;height:464px;">
+    <div class="browser-bar">
+      <span class="browser-dot" style="background:#FF5F57"></span>
+      <span class="browser-dot" style="background:#FEBC2E"></span>
+      <span class="browser-dot" style="background:#28C840"></span>
+      <span class="browser-url">127.0.0.1:5000 — Теплий Сезон</span>
+    </div>
+    <img src="presentation/assets/home_top.jpg" alt="Головна сторінка Теплий Сезон">
+  </div>
+  <div class="s6-card grad-card">
+    <div class="tag">UX</div>
+    <h3>Вітрина<br>магазину</h3>
+    <ul>
+      <li>Категорії з іконками</li>
+      <li>Популярні товари</li>
+      <li>Блок переваг</li>
+      <li>Відгуки покупців</li>
+    </ul>
+    <div class="foot">Hero-блок із живою статистикою: 20 товарів · 7 категорій · 20 у наявності.</div>
+  </div>
+  <div class="s-footer"><b>ТЕПЛИЙ СЕЗОН</b><span>ІПЗ-22 &nbsp;·&nbsp; ЛР 09</span><span>06 / 19</span></div>
+</section>
+
+<!-- ======================= SLIDE 7 ======================= -->
+<section class="slide" data-n="7">
+  <div class="kicker">03 / Каталог</div>
+  <div class="s-pad">
+    <h2 class="s-title">Каталог, у якому легко знайти своє</h2>
+    <p class="s-sub">Пошук за назвою чи описом, фільтр за категорією, сортування та пагінація.</p>
+  </div>
+  <div class="s7-mock">
+    <div class="lbl">Фільтри</div>
+    <div class="s7-input">Назва або опис: «пуховик»</div>
+    <div class="s7-input">Категорія: усі категорії</div>
+    <div class="s7-input">Ціна від / до, грн</div>
+    <div class="s7-toggle"><i></i><span>Лише в наявності</span></div>
+    <div class="s7-btn">ЗНАЙТИ</div>
+  </div>
+  <div class="s7-rows">
+    <div class="s7-row card">
+      <div class="s7-num">01</div>
+      <div><h3>Сортування</h3><p>Новинки, ціна ↑↓, назва А–Я та за наявністю — білий список на сервері.</p></div>
+    </div>
+    <div class="s7-row card">
+      <div class="s7-num">02</div>
+      <div><h3>Пагінація по 12 товарів</h3><p>Усі фільтри зберігаються в URL під час переходу між сторінками.</p></div>
+    </div>
+    <div class="s7-row card">
+      <div class="s7-num">03</div>
+      <div><h3>Фільтр «лише в наявності»</h3><p>Показує тільки позиції зі stock &gt; 0, щоб не обирати те, чого немає.</p></div>
+    </div>
+    <div class="s7-row card">
+      <div class="s7-num">04</div>
+      <div><h3>Категорії з іконками</h3><p>7 категорій із лічильником товарів, хлібні крихти й порожній стан із підказкою.</p></div>
+    </div>
+  </div>
+  <div class="s7-note">Каталог доступний і через API: <span class="mono">GET /api/v1/products?category=Куртки&amp;sort=price_asc</span></div>
+  <div class="s-footer"><b>ТЕПЛИЙ СЕЗОН</b><span>ІПЗ-22 &nbsp;·&nbsp; ЛР 09</span><span>07 / 19</span></div>
+</section>
+
+<!-- ======================= SLIDE 8 ======================= -->
+<section class="slide" data-n="8">
+  <div class="kicker">03 / Покупка</div>
+  <div class="s-pad">
+    <h2 class="s-title">Від картки товару до замовлення</h2>
+    <p class="s-sub">Реальні фото, актуальний залишок, промокод і перевірка кількості на сервері.</p>
+  </div>
+  <div class="browser" style="left:60px;top:204px;width:668px;height:462px;">
+    <div class="browser-bar">
+      <span class="browser-dot" style="background:#FF5F57"></span>
+      <span class="browser-dot" style="background:#FEBC2E"></span>
+      <span class="browser-dot" style="background:#28C840"></span>
+      <span class="browser-url">127.0.0.1:5000/product/20</span>
+    </div>
+    <img src="presentation/assets/product_top.jpg" alt="Сторінка товару Куртка гірськолижна">
+  </div>
+  <div class="s8-steps">
+    <div class="s8-step card">
+      <div class="n">01</div>
+      <div><h3>Обрати товар</h3><p>Фото, ціна, опис, категорія, хлібні крихти та схожі товари.</p></div>
+    </div>
+    <div class="s8-step card">
+      <div class="n">02</div>
+      <div><h3>Перевірити залишок</h3><p>Бейдж наявності; якщо stock = 0 — форма замовлення не показується.</p></div>
+    </div>
+    <div class="s8-step card">
+      <div class="n">03</div>
+      <div><h3>Оформити замовлення</h3><p>Кількість ≤ залишку, промокод SALE10 / WARM20 / WINTER15 / VIP30.</p></div>
+    </div>
+    <div class="s8-hint">Ціна й залишок завжди беруться з БД, а не з даних форми.</div>
+  </div>
+  <div class="s-footer"><b>ТЕПЛИЙ СЕЗОН</b><span>ІПЗ-22 &nbsp;·&nbsp; ЛР 09</span><span>08 / 19</span></div>
+</section>
+
+<!-- ======================= SLIDE 9 ======================= -->
+<section class="slide" data-n="9">
+  <div class="kicker">03 / Обране</div>
+  <div class="s-pad">
+    <h2 class="s-title">Обране, яке живе в сесії</h2>
+    <p class="s-sub">Список ID у підписаній сесії Flask — без реєстрації та зайвих акаунтів.</p>
+  </div>
+  <div class="browser" style="left:60px;top:208px;width:664px;height:452px;">
+    <div class="browser-bar">
+      <span class="browser-dot" style="background:#FF5F57"></span>
+      <span class="browser-dot" style="background:#FEBC2E"></span>
+      <span class="browser-dot" style="background:#28C840"></span>
+      <span class="browser-url">127.0.0.1:5000/wishlist</span>
+    </div>
+    <img src="presentation/assets/wishlist_top.jpg" alt="Сторінка обраного">
+  </div>
+  <div class="s9-rows">
+    <div class="s9-row card">
+      <div class="s9-ico">♥</div>
+      <div><h3>Серце на картці й у навігації</h3><p>Один клік додає або прибирає товар зі списку.</p></div>
+    </div>
+    <div class="s9-row card">
+      <div class="s9-ico">2</div>
+      <div><h3>Лічильник у меню</h3><p>Оновлюється на десктопі та в мобільному меню.</p></div>
+    </div>
+    <div class="s9-row card">
+      <div class="s9-ico">/</div>
+      <div><h3>Окрема сторінка /wishlist</h3><p>Ціни й наявність завжди актуальні з бази даних.</p></div>
+    </div>
+    <div class="s9-row card">
+      <div class="s9-ico">↺</div>
+      <div><h3>Очищення та чистка списку</h3><p>Видалені з каталогу товари автоматично зникають з обраного.</p></div>
+    </div>
+  </div>
+  <div class="s9-note">Демо: ♥ на двох товарах → лічильник 2 → /wishlist → очистити список</div>
+  <div class="s-footer"><b>ТЕПЛИЙ СЕЗОН</b><span>ІПЗ-22 &nbsp;·&nbsp; ЛР 09</span><span>09 / 19</span></div>
+</section>
+
+<!-- ======================= SLIDE 10 ======================= -->
+<section class="slide dark" data-n="10">
+  <div class="kicker">03 / Фото товарів</div>
+  <div class="s-pad">
+    <h2 class="s-title">Фото товарів: від файлу до BLOB</h2>
+    <p class="s-sub">Завантаження в адмінці, автоматична обробка Pillow і кешована віддача з ETag.</p>
+  </div>
+  <div class="s10-flow">
+    <div class="s10-box card"><div class="n">КРОК 01</div><h4>multipart</h4><p>ліміт 5 МБ, перевірка наявності файлу</p></div>
+    <div class="s10-arrow">→</div>
+    <div class="s10-box card"><div class="n">КРОК 02</div><h4>verify()</h4><p>Pillow + білий список форматів, 40 Мпікс</p></div>
+    <div class="s10-arrow">→</div>
+    <div class="s10-box card"><div class="n">КРОК 03</div><h4>EXIF · flatten</h4><p>поворот за метаданими, прозорість → фон</p></div>
+    <div class="s10-arrow">→</div>
+    <div class="s10-box card"><div class="n">КРОК 04</div><h4>Resize</h4><p>до 1200 px, стиснення JPEG q82</p></div>
+    <div class="s10-arrow">→</div>
+    <div class="s10-box card"><div class="n">КРОК 05</div><h4>BLOB</h4><p>product_images, 1:1, ON DELETE CASCADE</p></div>
+  </div>
+  <div class="s10-cards">
+    <div class="s10-card card">
+      <div class="lbl">Кеш і повторні запити</div>
+      <h3>ETag → 304 Not Modified</h3>
+      <p>Cache-Control: public, max-age=604800, immutable. Браузер не тягне байти фото повторно.</p>
+    </div>
+    <div class="s10-card card">
+      <div class="lbl">Версіонування URL</div>
+      <h3>?v=&lt;updated_at&gt;</h3>
+      <p>Після заміни фото URL змінюється, тож користувач одразу бачить нове зображення, а не старе з кешу.</p>
+    </div>
+    <div class="s10-card card">
+      <div class="lbl">Демо-постери</div>
+      <h3>Каталог наповнений одразу</h3>
+      <p>Для товарів без фото генеруються градієнтні постери (поза тестами); оригінал на диск не пишеться.</p>
+    </div>
+  </div>
+  <div class="s10-path">/product/&lt;id&gt;/image &nbsp;→&nbsp; If-None-Match &nbsp;→&nbsp; 304 &nbsp;·&nbsp; SQLite BLOB у backup і Docker volume</div>
+  <div class="s-footer"><b>ТЕПЛИЙ СЕЗОН</b><span>ІПЗ-22 &nbsp;·&nbsp; ЛР 09</span><span>10 / 19</span></div>
+</section>
+
+<!-- ======================= SLIDE 11 ======================= -->
+<section class="slide" data-n="11">
+  <div class="kicker">03 / Склад</div>
+  <div class="s-pad">
+    <h2 class="s-title">Склад без oversell</h2>
+    <p class="s-sub">Залишок списується в тій самій транзакції, що й створення замовлення.</p>
+  </div>
+  <div class="s11-card grad-card">
+    <div class="big">10 → 9</div>
+    <div class="cap">шт. на складі</div>
+    <p>quantity ≤ stock перевіряється до запису. Замовлення понад залишок відхиляється з поясненням.</p>
+  </div>
+  <div class="s11-status">
+    <div class="s11-item">
+      <div class="s11-dot g"></div>
+      <div><h3>В наявності: 10 шт.</h3><p>Зелений бейдж на картці товару та сторінці товару.</p></div>
+    </div>
+    <div class="s11-item">
+      <div class="s11-dot a"></div>
+      <div><h3>Залишилось 2 шт.</h3><p>Порог низького залишку ≤ 3 виводиться на дашборді адмінки.</p></div>
+    </div>
+    <div class="s11-item">
+      <div class="s11-dot s"></div>
+      <div><h3>Немає в наявності</h3><p>stock = 0 — форма замовлення не показується, API повертає 409.</p></div>
+    </div>
+    <div class="s11-note">Скасування замовлення повертає товар на склад, а повторна активація знову списує його — з перевіркою залишку.</div>
+  </div>
+  <div class="s-footer"><b>ТЕПЛИЙ СЕЗОН</b><span>ІПЗ-22 &nbsp;·&nbsp; ЛР 09</span><span>11 / 19</span></div>
+</section>
+
+<!-- ======================= SLIDE 12 ======================= -->
+<section class="slide" data-n="12">
+  <div class="kicker">03 / Адміністрування</div>
+  <div class="s-pad">
+    <h2 class="s-title">Адмінка: склад і фото під контролем</h2>
+    <p class="s-sub">Дашборд показує вартість складу, позиції без залишку та товари без фото.</p>
+  </div>
+  <div class="browser" style="left:60px;top:206px;width:716px;height:464px;">
+    <div class="browser-bar">
+      <span class="browser-dot" style="background:#FF5F57"></span>
+      <span class="browser-dot" style="background:#FEBC2E"></span>
+      <span class="browser-dot" style="background:#28C840"></span>
+      <span class="browser-url">127.0.0.1:5000/admin/</span>
+    </div>
+    <img src="presentation/assets/admin_top.jpg" alt="Дашборд адмін-панелі Теплий Сезон">
+  </div>
+  <div class="s12-side">
+    <div class="s12-item card">
+      <div class="ico">01</div>
+      <div><h3>Товари з фото й залишком</h3><p>Створення, редагування в акордеоні, заміна та видалення фото.</p></div>
+    </div>
+    <div class="s12-item card">
+      <div class="ico">02</div>
+      <div><h3>Замовлення та статуси</h3><p>Обробка, відправлення, доставка; скасування повертає склад.</p></div>
+    </div>
+    <div class="s12-item card">
+      <div class="ico">03</div>
+      <div><h3>Промокоди й клієнти</h3><p>Знижки 10–30%, база клієнтів і модерація відгуків.</p></div>
+    </div>
+    <div class="s12-item card">
+      <div class="ico">04</div>
+      <div><h3>Прев'ю та «без фото»</h3><p>Мініатюри в списку товарів і швидка діагностика наповнення.</p></div>
+    </div>
+    <div class="s12-dash">
+      <b>Дашборд зараз</b>
+      <span>20 товарів · 71 940 грн вартість складу · 0 без фото · 3 замовлення</span>
+    </div>
+  </div>
+  <div class="s-footer"><b>ТЕПЛИЙ СЕЗОН</b><span>ІПЗ-22 &nbsp;·&nbsp; ЛР 09</span><span>12 / 19</span></div>
+</section>
+
+<!-- ======================= SLIDE 13 ======================= -->
+<section class="slide dark" data-n="13">
+  <div class="kicker">04 / Дані</div>
+  <div class="s-pad">
+    <h2 class="s-title">7 таблиць SQLite і жодного ORM</h2>
+    <p class="s-sub">Реальна схема із зовнішніми ключами, індексами та транзакційним складом.</p>
+  </div>
+  <div class="s13-card grad-card">
+    <div class="big">7</div>
+    <div class="cap">таблиць</div>
+    <div class="meta">models.py<br>SQLite 3 · WAL<br>PRAGMA foreign_keys = ON</div>
+  </div>
+  <div class="s13-rows">
+    <div class="s13-row card">
+      <h3>Каталог</h3>
+      <p><code>products</code> · <code>product_images</code> (1:1, BLOB)</p>
+    </div>
+    <div class="s13-row card">
+      <h3>Замовлення</h3>
+      <p><code>orders</code> · <code>order_items</code> (M:N) · <code>customers</code></p>
+    </div>
+    <div class="s13-row card">
+      <h3>Сервісні</h3>
+      <p><code>coupons</code> · <code>feedbacks</code></p>
+    </div>
+  </div>
+  <div class="s13-note">5 індексів (category, price, stock, order_items.order_id, orders.status) · WAL + busy_timeout · міграції <span class="mono">PRAGMA table_info</span> + <span class="mono">ALTER TABLE</span> без втрати даних.</div>
+  <div class="s-footer"><b>ТЕПЛИЙ СЕЗОН</b><span>ІПЗ-22 &nbsp;·&nbsp; ЛР 09</span><span>13 / 19</span></div>
+</section>
+
+<!-- ======================= SLIDE 14 ======================= -->
+<section class="slide dark" data-n="14">
+  <div class="kicker">04 / REST API</div>
+  <div class="s-pad">
+    <h2 class="s-title">18 операцій у двох версіях</h2>
+    <p class="s-sub">Спільна бізнес-логіка, різний формат JSON-відповідей і єдиний серіалізатор товару.</p>
+  </div>
+  <div class="s14-list card">
+    <div class="lbl">15 операцій у v1 · 3 у v2</div>
+    <div class="s14-rows">
+      <div class="s14-row"><span class="m get">GET</span><code>/api/v1/products</code></div>
+      <div class="s14-row"><span class="m get">GET</span><code>/api/v1/products/{id}</code></div>
+      <div class="s14-row"><span class="m post">POST</span><code>/api/v1/products</code></div>
+      <div class="s14-row"><span class="m put">PUT</span><code>/api/v1/products/{id}</code></div>
+      <div class="s14-row"><span class="m del">DELETE</span><code>/api/v1/products/{id}</code></div>
+      <div class="s14-row"><span class="m post">POST</span><code>/api/v1/orders</code></div>
+      <div class="s14-row"><span class="m get">GET</span><code>/api/v1/orders/{id}</code></div>
+      <div class="s14-row"><span class="m patch">PATCH</span><code>/api/v1/orders/{id}/status</code></div>
+      <div class="s14-row"><span class="m post">POST</span><code>/api/v1/coupons/validate</code></div>
+    </div>
+  </div>
+  <div class="s14-v1 card">
+    <h3>v1</h3>
+    <div class="s14-code">[{ "id": 20, "name": "Куртка гірськолижна",
+   "price": 5400.0, "stock": 10,
+   "in_stock": true, "has_image": true }]</div>
+  </div>
+  <div class="s14-v2 grad-card">
+    <h3>v2</h3>
+    <div class="s14-code">{ "version": "v2",
+  "pagination": { "page": 1, "per_page": 6, "total_items": 20 },
+  "items": [
+    { "id": 20, "image_url": "…/product/20/image?v=…" }
+  ] }</div>
+    <div class="foot">Swagger UI: <b>/apidocs/</b> · 409 Conflict при нестачі · нові поля stock, in_stock, has_image, image_url</div>
+  </div>
+  <div class="s-footer"><b>ТЕПЛИЙ СЕЗОН</b><span>ІПЗ-22 &nbsp;·&nbsp; ЛР 09</span><span>14 / 19</span></div>
+</section>
+
+<!-- ======================= SLIDE 15 ======================= -->
+<section class="slide dark" data-n="15">
+  <div class="kicker">04 / Безпека</div>
+  <div class="s-pad">
+    <h2 class="s-title">Захист на рівні сервера й даних</h2>
+    <p class="s-sub">Безпека не залежить від того, що видно в браузері.</p>
+  </div>
+  <div class="s15-grid">
+    <div class="s15-item card">
+      <div class="n">01</div>
+      <div><h3>Валідація фото</h3><p>Pillow verify(), білий список форматів, ліміти 5 МБ і 40 Мпікс — MIME від клієнта не довіряємо.</p></div>
+    </div>
+    <div class="s15-item card">
+      <div class="n">02</div>
+      <div><h3>Ціна й склад</h3><p>Ціна береться з БД, quantity ≤ stock перевіряється в транзакції; нестача → 409 Conflict.</p></div>
+    </div>
+    <div class="s15-item card">
+      <div class="n">03</div>
+      <div><h3>SQL і XSS</h3><p>Параметризовані запити <span class="mono">?</span>, whitelist сортувань, автоекранування Jinja без <span class="mono">|safe</span>.</p></div>
+    </div>
+    <div class="s15-item card">
+      <div class="n">04</div>
+      <div><h3>Заголовки й кеш</h3><p>X-Frame-Options, nosniff, Referrer-Policy; ETag + immutable-кеш фото з версійним URL.</p></div>
+    </div>
+  </div>
+  <div class="s15-note">Секрети — через змінні середовища, <span class="mono">.env</span> у <span class="mono">.gitignore</span> · каскадне видалення фото · сервер не довіряє ціні й кількості з форми.</div>
+  <div class="s-footer"><b>ТЕПЛИЙ СЕЗОН</b><span>ІПЗ-22 &nbsp;·&nbsp; ЛР 09</span><span>15 / 19</span></div>
+</section>
+
+<!-- ======================= SLIDE 16 ======================= -->
+<section class="slide dark" data-n="16">
+  <div class="kicker">04 / Якість</div>
+  <div class="s-pad">
+    <h2 class="s-title">125 тестів. 77% покриття. 0 невдалих.</h2>
+    <p class="s-sub">GitHub Actions · успішний прогін 11.12.2026 · main <span class="mono">f93a269</span> + гілка <span class="mono">feature/lab09-infra</span></p>
+  </div>
+  <div class="s16-metrics">
+    <div class="s16-metric grad-card hot">
+      <div class="big">125</div>
+      <div class="cap">успішних тестів (pytest)</div>
+    </div>
+    <div class="s16-metric card">
+      <div class="big">77%</div>
+      <div class="cap">покриття Python (pytest --cov)</div>
+    </div>
+    <div class="s16-metric card">
+      <div class="big">0</div>
+      <div class="cap">невдалих тестів у CI</div>
+    </div>
+  </div>
+  <div class="s16-bars">
+    <div class="s16-bar"><span class="name">services/validation.py</span><div class="track"><div class="fill" style="width:98%"></div></div><span class="val">98%</span></div>
+    <div class="s16-bar"><span class="name">routes/api_v1.py</span><div class="track"><div class="fill" style="width:92%"></div></div><span class="val">92%</span></div>
+    <div class="s16-bar"><span class="name">routes/wishlist.py</span><div class="track"><div class="fill" style="width:92%"></div></div><span class="val">92%</span></div>
+    <div class="s16-bar"><span class="name">services/images.py</span><div class="track"><div class="fill" style="width:86%"></div></div><span class="val">86%</span></div>
+    <div class="s16-bar"><span class="name">models.py</span><div class="track"><div class="fill" style="width:84%"></div></div><span class="val">84%</span></div>
+  </div>
+  <div class="s16-note">64 unit-тести · 61 інтеграційний · 30 нових тестів для ЛР9 (фото, склад, обране, сортування, 409, 404, безпека).</div>
+  <div class="s-footer"><b>ТЕПЛИЙ СЕЗОН</b><span>ІПЗ-22 &nbsp;·&nbsp; ЛР 09</span><span>16 / 19</span></div>
+</section>
+
+<!-- ======================= SLIDE 17 ======================= -->
+<section class="slide" data-n="17">
+  <div class="kicker">05 / Інфраструктура</div>
+  <div class="s-pad">
+    <h2 class="s-title">Інфраструктура для публічного запуску</h2>
+    <p class="s-sub">Частина 2: Render Blueprint, CI/CD, безпека Nginx, Locust і backup/restore — у гілці <b>feature/lab09-infra</b>.</p>
+  </div>
+  <div class="s17-grid">
+    <div class="s17-card card">
+      <div class="tag">Render Blueprint</div>
+      <h3>render.yaml</h3>
+      <p>Web Service + persistent disk <b>/var/data</b>, Gunicorn 2×4, health-check <b>/health</b>.</p>
+    </div>
+    <div class="s17-card card">
+      <div class="tag">CI/CD</div>
+      <h3>GitHub Actions</h3>
+      <p>Job <b>test</b> (pytest + coverage) → job <b>docker</b>: build образу та smoke-test <b>/health</b>.</p>
+    </div>
+    <div class="s17-card card">
+      <div class="tag">Безпека Nginx</div>
+      <h3>security.conf</h3>
+      <p>Security-заголовки й <b>limit_req 10 r/m</b> на замовлення та адмінку (код 429).</p>
+    </div>
+    <div class="s17-card card">
+      <div class="tag">Backup / restore drill</div>
+      <h3>SQLite разом із фото</h3>
+      <p>Backup → тестове замовлення → restore: <b>20 товарів, 20 фото</b>, зайве замовлення зникло.</p>
+    </div>
+  </div>
+  <div class="s17-load grad-card">
+    <div class="lbl">LOCUST · 50 USERS · 20 S</div>
+    <div class="big">409</div>
+    <div class="sub">запитів · ramp-up 5/s · 0 % помилок</div>
+    <div class="line"><span>Throughput</span><b>20.83 RPS</b></div>
+    <div class="line"><span>Latency p95</span><b>19 мс</b></div>
+    <div class="line"><span>Маршрути</span><b>/shop · /product · API</b></div>
+    <div class="foot">Мета p95 &lt; 500 мс виконана з великим запасом.</div>
+  </div>
+  <div class="s17-note">Коміт <b>dec53f6</b> · CI <b>Tests &amp; Docker — success</b> · публічний Render-деплой активується підключенням акаунта до репозиторію.</div>
+  <div class="s-footer"><b>ТЕПЛИЙ СЕЗОН</b><span>ІПЗ-22 &nbsp;·&nbsp; ЛР 09</span><span>17 / 19</span></div>
+</section>
+
+<!-- ======================= SLIDE 18 ======================= -->
+<section class="slide" data-n="18">
+  <div class="kicker">05 / Розгортання</div>
+  <div class="s-pad">
+    <h2 class="s-title">Теплий Сезон доступний онлайн</h2>
+    <p class="s-sub">GitHub Pages · жива сторінка проєкту та веб-версія презентації (Flask-демо — локально або в Docker).</p>
+  </div>
+  <div class="s18-left card">
+    <div class="lbl">Публічна сторінка</div>
+    <div class="s18-flow">
+      <div class="s18-box"><b>GitHub main</b><span>тека docs/</span></div>
+      <div class="s18-arrow">→</div>
+      <div class="s18-box hot"><b>GitHub Pages</b><span>HTTPS · CDN</span></div>
+      <div class="s18-arrow">→</div>
+      <div class="s18-box"><b>Live page</b><span>deck · PDF · PPTX</span></div>
+    </div>
+    <div class="s18-term">
+      <div><span class="mint">GET https://icestormss.github.io/lab9/</span> <span class="dim">→ 200 OK</span></div>
+      <div><span class="dim">content-type:</span> text/html; charset=utf-8</div>
+      <div><span class="dim">pages:</span> branch main · folder /docs · <span class="amber">https enforced</span></div>
+      <div><span class="dim">local flask:</span> python app.py · docker compose up</div>
+    </div>
+    <div class="s18-stack">
+      <span><b>index.html</b> жива сторінка</span>
+      <span><b>presentation.html</b> слайди онлайн</span>
+      <span><b>PDF · PPTX</b> для звіту</span>
+    </div>
+  </div>
+  <div class="s18-qr grad-card">
+    <div class="s18-qrbox"><img src="presentation/assets/qr-pages.png" alt="QR-код на GitHub Pages"></div>
+    <h3>Відкрити сторінку</h3>
+    <div class="url">icestormss.github.io/lab9</div>
+    <div class="small">жива веб-презентація, PDF і матеріали проєкту на GitHub Pages</div>
+  </div>
+  <div class="s-footer"><b>ТЕПЛИЙ СЕЗОН</b><span>ІПЗ-22 &nbsp;·&nbsp; ЛР 09</span><span>18 / 19</span></div>
+</section>
+
+<!-- ======================= SLIDE 19 ======================= -->
+<section class="slide dark accent-strip" data-n="19">
+  <div class="s19-left">
+    <div class="kicker">05 / Підсумок</div>
+    <h1>Від ідеї<br>до <em>живого продукту.</em></h1>
+    <div class="s19-rows">
+      <div class="s19-row">
+        <div class="n">01</div>
+        <h3>Реалізовано</h3>
+        <p>Фото, склад, обране, каталог, адмінка, REST API v1/v2</p>
+      </div>
+      <div class="s19-row">
+        <div class="n">02</div>
+        <h3>Перевірено</h3>
+        <p>125 тестів · 77% покриття · CI success · p95 = 19 мс</p>
+      </div>
+      <div class="s19-row">
+        <div class="n">03</div>
+        <h3>Опубліковано</h3>
+        <p>GitHub Pages, Swagger UI, PDF/PPTX, Docker і Render-конфіг</p>
+      </div>
+    </div>
+  </div>
+  <div class="s19-qr grad-card">
+    <div class="lbl">LIVE DEMO</div>
+    <div class="s19-qrbox"><img src="presentation/assets/qr-pages.png" alt="QR-код на живу сторінку"></div>
+    <h2>Дякуємо<br>за увагу!</h2>
+    <div class="url">icestormss.github.io/lab9</div>
+    <div class="small">Теплий Сезон · ІПЗ-22 · 2026</div>
+  </div>
+  <div class="s19-next">Наступні кроки: активувати Render-деплой · авторизація адмінки · PostgreSQL і S3-сховище для масштабування.</div>
+</section>
+
+</div>
+
+<div class="nav-ui" id="navUi">
+  <button id="prevBtn" aria-label="Попередній слайд">‹</button>
+  <span class="count"><span id="cur">1</span> / <span id="total">19</span></span>
+  <button id="nextBtn" aria-label="Наступний слайд">›</button>
+  <button id="fsBtn" aria-label="На весь екран" title="На весь екран (F)">⤢</button>
+</div>
+<div class="hint" id="hint">← → гортати слайди · F — на весь екран</div>
+
+<script>
+(function(){
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var total = slides.length;
+  var current = 0;
+  var deck = document.getElementById('deck');
+  var curEl = document.getElementById('cur');
+  var totalEl = document.getElementById('total');
+  var progress = document.getElementById('progress');
+  var navUi = document.getElementById('navUi');
+  var hint = document.getElementById('hint');
+  totalEl.textContent = total;
+
+  function fit(){
+    if (document.body.classList.contains('exporting')) return;
+    var s = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+    slides.forEach(function(sl){ sl.style.transform = 'scale(' + s + ')'; });
+  }
+  function show(idx, push){
+    current = Math.max(0, Math.min(total - 1, idx));
+    slides.forEach(function(sl, i){ sl.classList.toggle('active', i === current); });
+    curEl.textContent = current + 1;
+    progress.style.width = ((current + 1) / total * 100) + '%';
+    if (push !== false) {
+      try { history.replaceState(null, '', '#' + (current + 1)); } catch(e) {}
+    }
+  }
+  function next(){ show(current + 1); }
+  function prev(){ show(current - 1); }
+
+  document.getElementById('nextBtn').addEventListener('click', next);
+  document.getElementById('prevBtn').addEventListener('click', prev);
+  document.getElementById('fsBtn').addEventListener('click', toggleFs);
+
+  function toggleFs(){
+    if (!document.fullscreenElement) {
+      (document.documentElement.requestFullscreen || function(){}).call(document.documentElement);
+    } else {
+      (document.exitFullscreen || function(){}).call(document);
+    }
+  }
+
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); next(); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); prev(); }
+    else if (e.key === 'Home') { e.preventDefault(); show(0); }
+    else if (e.key === 'End') { e.preventDefault(); show(total - 1); }
+    else if (e.key === 'f' || e.key === 'F' || e.key === 'а' || e.key === 'А') { e.preventDefault(); toggleFs(); }
+  });
+
+  var touchX = null;
+  document.addEventListener('touchstart', function(e){ touchX = e.touches[0].clientX; }, {passive:true});
+  document.addEventListener('touchend', function(e){
+    if (touchX === null) return;
+    var dx = e.changedTouches[0].clientX - touchX;
+    if (Math.abs(dx) > 45) { if (dx < 0) next(); else prev(); }
+    touchX = null;
+  }, {passive:true});
+
+  window.addEventListener('resize', fit);
+  window.addEventListener('hashchange', function(){
+    var n = parseInt((location.hash || '').replace('#',''), 10);
+    if (n >= 1 && n <= total) show(n - 1, false);
+  });
+
+  var params = new URLSearchParams(location.search);
+  if (params.get('export') === '1') {
+    document.body.classList.add('exporting');
+    slides.forEach(function(sl){ sl.classList.add('active'); });
+    return;
+  }
+
+  var start = parseInt((location.hash || '').replace('#',''), 10);
+  show((start >= 1 && start <= total) ? start - 1 : 0, false);
+  fit();
+
+  // hide hint + nav controls when idle (keeps slides clean on screenshots)
+  var idleTimer;
+  function wake(){
+    navUi.style.opacity = '1';
+    clearTimeout(idleTimer);
+    idleTimer = setTimeout(function(){ navUi.style.opacity = '0.18'; }, 2600);
+  }
+  ['mousemove','keydown','touchstart','click'].forEach(function(ev){ document.addEventListener(ev, wake, {passive:true}); });
+  setTimeout(function(){ if (hint) hint.style.display = 'none'; }, 6200);
+  wake();
+})();
+</script>
+</body>
+</html>
