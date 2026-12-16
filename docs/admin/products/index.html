@@ -1,0 +1,1724 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Керування товарами - Адмін-панель</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-gray-100 flex flex-col min-h-screen">
+    <!-- Верхня панель адмінки -->
+    <header class="bg-slate-900 text-white shadow-md">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <span class="text-xl font-black tracking-wider text-blue-400">⚙️ АДМІНКА</span>
+                <span class="text-xs bg-slate-800 text-gray-300 px-2 py-1 rounded">Теплий Сезон</span>
+            </div>
+            <div class="flex items-center gap-4 text-sm">
+                <a href="../../index.html" class="text-gray-300 hover:text-white flex items-center gap-1 transition">
+                    &larr; На сайт
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <div class="container mx-auto px-4 py-6 flex-grow flex flex-col md:flex-row gap-6">
+        <!-- Бокове меню -->
+        <aside class="w-full md:w-64 bg-white rounded-xl shadow-sm border border-gray-200 p-4 shrink-0 h-fit">
+            <h3 class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-3 px-3">Навігація</h3>
+            <nav class="space-y-1">
+                <a href="../../admin/index.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium hover:bg-blue-50 hover:text-blue-600 transition text-gray-700">
+                    <span>📊</span> Загальний огляд
+                </a>
+                <a href="../../admin/orders/index.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium hover:bg-blue-50 hover:text-blue-600 transition text-gray-700">
+                    <span>📦</span> Замовлення (Частина 2)
+                </a>
+                <a href="../../admin/coupons/index.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium hover:bg-blue-50 hover:text-blue-600 transition text-gray-700">
+                    <span>🏷️</span> Промокоди (Рівень 3)
+                </a>
+                <a href="../../admin/feedbacks/index.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium hover:bg-blue-50 hover:text-blue-600 transition text-gray-700">
+                    <span>💬</span> Відгуки (Feedback)
+                </a>
+                <a href="../../admin/products/index.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium hover:bg-blue-50 hover:text-blue-600 transition text-gray-700">
+                    <span>🧥</span> Товари магазину
+                </a>
+                <a href="../../admin/customers/index.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium hover:bg-blue-50 hover:text-blue-600 transition text-gray-700">
+                    <span>👥</span> Клієнти (Рівень 2)
+                </a>
+            </nav>
+
+            <div class="mt-6 pt-6 border-t border-gray-200">
+                <h3 class="text-xs font-bold text-green-600 uppercase tracking-wider mb-2 px-3">Статус модулів:</h3>
+                <div class="px-3 py-2 bg-green-50 rounded-lg text-xs text-green-800 space-y-1">
+                    <p class="font-bold">✔ Частина 1 (Олександр): OK</p>
+                    <p class="font-bold">✔ Частина 2 (Матвій): OK</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Основна робоча зона -->
+        <main class="flex-grow">
+            <!-- Flash-повідомлення -->
+            
+                
+            
+
+            
+<div class="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+    <div>
+        <h1 class="text-2xl font-bold text-gray-900">Товари магазину</h1>
+        <p class="text-gray-500 text-sm">Додавання, редагування, фото та залишки на складі</p>
+    </div>
+    <span class="text-sm font-semibold bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full self-start">Усього: 20</span>
+</div>
+
+<!-- Форма додавання нового товару -->
+<div class="bg-white rounded-xl border border-gray-200 shadow-sm p-6 mb-8">
+    <h2 class="text-lg font-bold text-gray-900 mb-1 flex items-center gap-2">
+        <span aria-hidden="true">➕</span> Додати новий товар
+    </h2>
+    <p class="text-xs text-gray-500 mb-4">Фото обробляється автоматично: обрізається до 1200 px, стискається у JPEG і зберігається в базі.</p>
+
+    <form method="POST" action="#" data-demo-action="1" enctype="multipart/form-data" class="grid grid-cols-1 md:grid-cols-12 gap-4">
+        <div class="md:col-span-4">
+            <label for="add-name" class="block text-xs font-semibold text-gray-700 mb-1">Назва товару *</label>
+            <input id="add-name" type="text" name="name" required placeholder="Наприклад: Зимовий пуховик Arctic"
+                   class="w-full px-4 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+        </div>
+        <div class="md:col-span-3">
+            <label for="add-category" class="block text-xs font-semibold text-gray-700 mb-1">Категорія *</label>
+            <input id="add-category" type="text" name="category" required list="category-options" placeholder="Куртки, Пальта, Жилети..."
+                   class="w-full px-4 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+            <datalist id="category-options">
+                <option value="Жилети"><option value="Зимовий одяг"><option value="Куртки"><option value="Легкий верхній одяг"><option value="Пальта"><option value="Парки"><option value="Спортивний одяг">
+            </datalist>
+        </div>
+        <div class="md:col-span-2">
+            <label for="add-price" class="block text-xs font-semibold text-gray-700 mb-1">Ціна (грн) *</label>
+            <input id="add-price" type="number" step="0.01" min="0.01" name="price" required placeholder="3500.00"
+                   class="w-full px-4 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+        </div>
+        <div class="md:col-span-3">
+            <label for="add-stock" class="block text-xs font-semibold text-gray-700 mb-1">Залишок (шт.)</label>
+            <input id="add-stock" type="number" min="0" name="stock" value="10"
+                   class="w-full px-4 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+        </div>
+        <div class="md:col-span-8">
+            <label for="add-description" class="block text-xs font-semibold text-gray-700 mb-1">Опис товару</label>
+            <textarea id="add-description" name="description" rows="2" placeholder="Короткий опис матеріалів, фасону, температурного режиму..."
+                      class="w-full px-4 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none"></textarea>
+        </div>
+        <div class="md:col-span-4">
+            <label for="add-image" class="block text-xs font-semibold text-gray-700 mb-1">Фото товару</label>
+            <input id="add-image" type="file" name="image" accept="image/jpeg,image/png,image/webp,image/gif,image/bmp"
+                   class="block w-full text-xs text-gray-600 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-emerald-50 file:text-emerald-700 file:font-semibold hover:file:bg-emerald-100">
+            <p class="text-[11px] text-gray-400 mt-1">JPEG, PNG, WebP, GIF або BMP · до 5 МБ</p>
+        </div>
+        <div class="md:col-span-12">
+            <button type="submit" class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2.5 px-6 rounded-lg text-sm transition">
+                Зберегти товар
+            </button>
+        </div>
+    </form>
+</div>
+
+<!-- Список товарів -->
+<div class="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
+    
+    <div class="divide-y divide-gray-100">
+        
+        <div class="p-4 sm:p-5">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+                <div class="w-20 h-20 rounded-xl overflow-hidden shrink-0 bg-gray-100 flex items-center justify-center">
+                    
+                        <img src="../../images/products/20.jpg?v=20261211173426" alt="Куртка гірськолижна" class="w-full h-full object-cover" loading="lazy">
+                    
+                </div>
+
+                <div class="flex-grow min-w-0">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="text-xs font-bold text-gray-400">#20</span>
+                        <h3 class="font-bold text-gray-900 truncate">Куртка гірськолижна</h3>
+                        <span class="bg-gray-100 text-gray-700 px-2 py-0.5 rounded-full text-[11px] font-medium">Спортивний одяг</span>
+                        
+                        <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">В наявності: 10 шт.</span>
+                        
+                    </div>
+                    <p class="text-xs text-gray-500 mt-1 line-clamp-1">Професійна гірськолижна куртка зі снігозахистом.</p>
+                    <p class="text-sm font-extrabold text-emerald-700 mt-1">5400.00 грн</p>
+                </div>
+
+                <div class="flex items-center gap-2 shrink-0">
+                    <a href="../../product/20/index.html" target="_blank" rel="noopener"
+                       class="text-xs bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold px-3 py-2 rounded-lg transition">На сайті</a>
+                    <form method="POST" action="#" data-demo-action="1" onsubmit="return confirm('Видалити цей товар разом із фото?');">
+                        <button type="submit" class="text-xs bg-red-50 hover:bg-red-100 text-red-600 font-semibold px-3 py-2 rounded-lg transition">Видалити</button>
+                    </form>
+                </div>
+            </div>
+
+            <details class="mt-3 group">
+                <summary class="cursor-pointer text-xs font-semibold text-blue-700 hover:text-blue-900 select-none">✏️ Редагувати товар або фото</summary>
+                <form method="POST" action="#" data-demo-action="1" enctype="multipart/form-data"
+                      class="grid grid-cols-1 md:grid-cols-12 gap-3 mt-3 p-4 bg-gray-50 rounded-xl border border-gray-200">
+                    <div class="md:col-span-4">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Назва *</label>
+                        <input type="text" name="name" value="Куртка гірськолижна" required
+                               class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    </div>
+                    <div class="md:col-span-3">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Категорія *</label>
+                        <input type="text" name="category" value="Спортивний одяг" required list="category-options"
+                               class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Ціна *</label>
+                        <input type="number" step="0.01" min="0.01" name="price" value="5400.0" required
+                               class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    </div>
+                    <div class="md:col-span-3">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Залишок (шт.)</label>
+                        <input type="number" min="0" name="stock" value="10"
+                               class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    </div>
+                    <div class="md:col-span-8">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Опис</label>
+                        <textarea name="description" rows="2"
+                                  class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">Професійна гірськолижна куртка зі снігозахистом.</textarea>
+                    </div>
+                    <div class="md:col-span-4">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Замінити фото</label>
+                        <input type="file" name="image" accept="image/jpeg,image/png,image/webp,image/gif,image/bmp"
+                               class="block w-full text-xs text-gray-600 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-blue-50 file:text-blue-700 file:font-semibold hover:file:bg-blue-100">
+                        
+                        <label class="inline-flex items-center gap-2 text-[11px] text-red-600 font-medium mt-2">
+                            <input type="checkbox" name="remove_image" value="1" class="rounded border-red-300 text-red-600 focus:ring-red-500">
+                            Видалити поточне фото
+                        </label>
+                        
+                    </div>
+                    <div class="md:col-span-12">
+                        <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-5 rounded-lg text-sm transition">
+                            Зберегти зміни
+                        </button>
+                    </div>
+                </form>
+            </details>
+        </div>
+        
+        <div class="p-4 sm:p-5">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+                <div class="w-20 h-20 rounded-xl overflow-hidden shrink-0 bg-gray-100 flex items-center justify-center">
+                    
+                        <img src="../../images/products/19.jpg?v=20261211171732" alt="Шуба штучна" class="w-full h-full object-cover" loading="lazy">
+                    
+                </div>
+
+                <div class="flex-grow min-w-0">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="text-xs font-bold text-gray-400">#19</span>
+                        <h3 class="font-bold text-gray-900 truncate">Шуба штучна</h3>
+                        <span class="bg-gray-100 text-gray-700 px-2 py-0.5 rounded-full text-[11px] font-medium">Зимовий одяг</span>
+                        
+                        <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">В наявності: 10 шт.</span>
+                        
+                    </div>
+                    <p class="text-xs text-gray-500 mt-1 line-clamp-1">Модна еко-шуба з м&#39;якого штучного хутра.</p>
+                    <p class="text-sm font-extrabold text-emerald-700 mt-1">6200.00 грн</p>
+                </div>
+
+                <div class="flex items-center gap-2 shrink-0">
+                    <a href="../../product/19/index.html" target="_blank" rel="noopener"
+                       class="text-xs bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold px-3 py-2 rounded-lg transition">На сайті</a>
+                    <form method="POST" action="#" data-demo-action="1" onsubmit="return confirm('Видалити цей товар разом із фото?');">
+                        <button type="submit" class="text-xs bg-red-50 hover:bg-red-100 text-red-600 font-semibold px-3 py-2 rounded-lg transition">Видалити</button>
+                    </form>
+                </div>
+            </div>
+
+            <details class="mt-3 group">
+                <summary class="cursor-pointer text-xs font-semibold text-blue-700 hover:text-blue-900 select-none">✏️ Редагувати товар або фото</summary>
+                <form method="POST" action="#" data-demo-action="1" enctype="multipart/form-data"
+                      class="grid grid-cols-1 md:grid-cols-12 gap-3 mt-3 p-4 bg-gray-50 rounded-xl border border-gray-200">
+                    <div class="md:col-span-4">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Назва *</label>
+                        <input type="text" name="name" value="Шуба штучна" required
+                               class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    </div>
+                    <div class="md:col-span-3">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Категорія *</label>
+                        <input type="text" name="category" value="Зимовий одяг" required list="category-options"
+                               class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Ціна *</label>
+                        <input type="number" step="0.01" min="0.01" name="price" value="6200.0" required
+                               class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    </div>
+                    <div class="md:col-span-3">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Залишок (шт.)</label>
+                        <input type="number" min="0" name="stock" value="10"
+                               class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    </div>
+                    <div class="md:col-span-8">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Опис</label>
+                        <textarea name="description" rows="2"
+                                  class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">Модна еко-шуба з м&#39;якого штучного хутра.</textarea>
+                    </div>
+                    <div class="md:col-span-4">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Замінити фото</label>
+                        <input type="file" name="image" accept="image/jpeg,image/png,image/webp,image/gif,image/bmp"
+                               class="block w-full text-xs text-gray-600 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-blue-50 file:text-blue-700 file:font-semibold hover:file:bg-blue-100">
+                        
+                        <label class="inline-flex items-center gap-2 text-[11px] text-red-600 font-medium mt-2">
+                            <input type="checkbox" name="remove_image" value="1" class="rounded border-red-300 text-red-600 focus:ring-red-500">
+                            Видалити поточне фото
+                        </label>
+                        
+                    </div>
+                    <div class="md:col-span-12">
+                        <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-5 rounded-lg text-sm transition">
+                            Зберегти зміни
+                        </button>
+                    </div>
+                </form>
+            </details>
+        </div>
+        
+        <div class="p-4 sm:p-5">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+                <div class="w-20 h-20 rounded-xl overflow-hidden shrink-0 bg-gray-100 flex items-center justify-center">
+                    
+                        <img src="../../images/products/18.jpg?v=20261211171732" alt="Дублянка" class="w-full h-full object-cover" loading="lazy">
+                    
+                </div>
+
+                <div class="flex-grow min-w-0">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="text-xs font-bold text-gray-400">#18</span>
+                        <h3 class="font-bold text-gray-900 truncate">Дублянка</h3>
+                        <span class="bg-gray-100 text-gray-700 px-2 py-0.5 rounded-full text-[11px] font-medium">Зимовий одяг</span>
+                        
+                        <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">В наявності: 10 шт.</span>
+                        
+                    </div>
+                    <p class="text-xs text-gray-500 mt-1 line-clamp-1">Тепла натуральна дублянка високої якості.</p>
+                    <p class="text-sm font-extrabold text-emerald-700 mt-1">7500.00 грн</p>
+                </div>
+
+                <div class="flex items-center gap-2 shrink-0">
+                    <a href="../../product/18/index.html" target="_blank" rel="noopener"
+                       class="text-xs bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold px-3 py-2 rounded-lg transition">На сайті</a>
+                    <form method="POST" action="#" data-demo-action="1" onsubmit="return confirm('Видалити цей товар разом із фото?');">
+                        <button type="submit" class="text-xs bg-red-50 hover:bg-red-100 text-red-600 font-semibold px-3 py-2 rounded-lg transition">Видалити</button>
+                    </form>
+                </div>
+            </div>
+
+            <details class="mt-3 group">
+                <summary class="cursor-pointer text-xs font-semibold text-blue-700 hover:text-blue-900 select-none">✏️ Редагувати товар або фото</summary>
+                <form method="POST" action="#" data-demo-action="1" enctype="multipart/form-data"
+                      class="grid grid-cols-1 md:grid-cols-12 gap-3 mt-3 p-4 bg-gray-50 rounded-xl border border-gray-200">
+                    <div class="md:col-span-4">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Назва *</label>
+                        <input type="text" name="name" value="Дублянка" required
+                               class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    </div>
+                    <div class="md:col-span-3">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Категорія *</label>
+                        <input type="text" name="category" value="Зимовий одяг" required list="category-options"
+                               class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Ціна *</label>
+                        <input type="number" step="0.01" min="0.01" name="price" value="7500.0" required
+                               class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    </div>
+                    <div class="md:col-span-3">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Залишок (шт.)</label>
+                        <input type="number" min="0" name="stock" value="10"
+                               class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    </div>
+                    <div class="md:col-span-8">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Опис</label>
+                        <textarea name="description" rows="2"
+                                  class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">Тепла натуральна дублянка високої якості.</textarea>
+                    </div>
+                    <div class="md:col-span-4">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Замінити фото</label>
+                        <input type="file" name="image" accept="image/jpeg,image/png,image/webp,image/gif,image/bmp"
+                               class="block w-full text-xs text-gray-600 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-blue-50 file:text-blue-700 file:font-semibold hover:file:bg-blue-100">
+                        
+                        <label class="inline-flex items-center gap-2 text-[11px] text-red-600 font-medium mt-2">
+                            <input type="checkbox" name="remove_image" value="1" class="rounded border-red-300 text-red-600 focus:ring-red-500">
+                            Видалити поточне фото
+                        </label>
+                        
+                    </div>
+                    <div class="md:col-span-12">
+                        <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-5 rounded-lg text-sm transition">
+                            Зберегти зміни
+                        </button>
+                    </div>
+                </form>
+            </details>
+        </div>
+        
+        <div class="p-4 sm:p-5">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+                <div class="w-20 h-20 rounded-xl overflow-hidden shrink-0 bg-gray-100 flex items-center justify-center">
+                    
+                        <img src="../../images/products/17.jpg?v=20261211171732" alt="Анорак" class="w-full h-full object-cover" loading="lazy">
+                    
+                </div>
+
+                <div class="flex-grow min-w-0">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="text-xs font-bold text-gray-400">#17</span>
+                        <h3 class="font-bold text-gray-900 truncate">Анорак</h3>
+                        <span class="bg-gray-100 text-gray-700 px-2 py-0.5 rounded-full text-[11px] font-medium">Парки</span>
+                        
+                        <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">В наявності: 10 шт.</span>
+                        
+                    </div>
+                    <p class="text-xs text-gray-500 mt-1 line-clamp-1">Куртка-анорак з великою кишенею-кенгуру.</p>
+                    <p class="text-sm font-extrabold text-emerald-700 mt-1">2600.00 грн</p>
+                </div>
+
+                <div class="flex items-center gap-2 shrink-0">
+                    <a href="../../product/17/index.html" target="_blank" rel="noopener"
+                       class="text-xs bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold px-3 py-2 rounded-lg transition">На сайті</a>
+                    <form method="POST" action="#" data-demo-action="1" onsubmit="return confirm('Видалити цей товар разом із фото?');">
+                        <button type="submit" class="text-xs bg-red-50 hover:bg-red-100 text-red-600 font-semibold px-3 py-2 rounded-lg transition">Видалити</button>
+                    </form>
+                </div>
+            </div>
+
+            <details class="mt-3 group">
+                <summary class="cursor-pointer text-xs font-semibold text-blue-700 hover:text-blue-900 select-none">✏️ Редагувати товар або фото</summary>
+                <form method="POST" action="#" data-demo-action="1" enctype="multipart/form-data"
+                      class="grid grid-cols-1 md:grid-cols-12 gap-3 mt-3 p-4 bg-gray-50 rounded-xl border border-gray-200">
+                    <div class="md:col-span-4">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Назва *</label>
+                        <input type="text" name="name" value="Анорак" required
+                               class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    </div>
+                    <div class="md:col-span-3">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Категорія *</label>
+                        <input type="text" name="category" value="Парки" required list="category-options"
+                               class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Ціна *</label>
+                        <input type="number" step="0.01" min="0.01" name="price" value="2600.0" required
+                               class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    </div>
+                    <div class="md:col-span-3">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Залишок (шт.)</label>
+                        <input type="number" min="0" name="stock" value="10"
+                               class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    </div>
+                    <div class="md:col-span-8">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Опис</label>
+                        <textarea name="description" rows="2"
+                                  class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">Куртка-анорак з великою кишенею-кенгуру.</textarea>
+                    </div>
+                    <div class="md:col-span-4">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Замінити фото</label>
+                        <input type="file" name="image" accept="image/jpeg,image/png,image/webp,image/gif,image/bmp"
+                               class="block w-full text-xs text-gray-600 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-blue-50 file:text-blue-700 file:font-semibold hover:file:bg-blue-100">
+                        
+                        <label class="inline-flex items-center gap-2 text-[11px] text-red-600 font-medium mt-2">
+                            <input type="checkbox" name="remove_image" value="1" class="rounded border-red-300 text-red-600 focus:ring-red-500">
+                            Видалити поточне фото
+                        </label>
+                        
+                    </div>
+                    <div class="md:col-span-12">
+                        <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-5 rounded-lg text-sm transition">
+                            Зберегти зміни
+                        </button>
+                    </div>
+                </form>
+            </details>
+        </div>
+        
+        <div class="p-4 sm:p-5">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+                <div class="w-20 h-20 rounded-xl overflow-hidden shrink-0 bg-gray-100 flex items-center justify-center">
+                    
+                        <img src="../../images/products/16.jpg?v=20261211171732" alt="Парка зимова з хутром" class="w-full h-full object-cover" loading="lazy">
+                    
+                </div>
+
+                <div class="flex-grow min-w-0">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="text-xs font-bold text-gray-400">#16</span>
+                        <h3 class="font-bold text-gray-900 truncate">Парка зимова з хутром</h3>
+                        <span class="bg-gray-100 text-gray-700 px-2 py-0.5 rounded-full text-[11px] font-medium">Парки</span>
+                        
+                        <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">В наявності: 10 шт.</span>
+                        
+                    </div>
+                    <p class="text-xs text-gray-500 mt-1 line-clamp-1">Зимова утеплена парка з натуральним хутром.</p>
+                    <p class="text-sm font-extrabold text-emerald-700 mt-1">4900.00 грн</p>
+                </div>
+
+                <div class="flex items-center gap-2 shrink-0">
+                    <a href="../../product/16/index.html" target="_blank" rel="noopener"
+                       class="text-xs bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold px-3 py-2 rounded-lg transition">На сайті</a>
+                    <form method="POST" action="#" data-demo-action="1" onsubmit="return confirm('Видалити цей товар разом із фото?');">
+                        <button type="submit" class="text-xs bg-red-50 hover:bg-red-100 text-red-600 font-semibold px-3 py-2 rounded-lg transition">Видалити</button>
+                    </form>
+                </div>
+            </div>
+
+            <details class="mt-3 group">
+                <summary class="cursor-pointer text-xs font-semibold text-blue-700 hover:text-blue-900 select-none">✏️ Редагувати товар або фото</summary>
+                <form method="POST" action="#" data-demo-action="1" enctype="multipart/form-data"
+                      class="grid grid-cols-1 md:grid-cols-12 gap-3 mt-3 p-4 bg-gray-50 rounded-xl border border-gray-200">
+                    <div class="md:col-span-4">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Назва *</label>
+                        <input type="text" name="name" value="Парка зимова з хутром" required
+                               class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    </div>
+                    <div class="md:col-span-3">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Категорія *</label>
+                        <input type="text" name="category" value="Парки" required list="category-options"
+                               class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Ціна *</label>
+                        <input type="number" step="0.01" min="0.01" name="price" value="4900.0" required
+                               class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    </div>
+                    <div class="md:col-span-3">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Залишок (шт.)</label>
+                        <input type="number" min="0" name="stock" value="10"
+                               class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    </div>
+                    <div class="md:col-span-8">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Опис</label>
+                        <textarea name="description" rows="2"
+                                  class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">Зимова утеплена парка з натуральним хутром.</textarea>
+                    </div>
+                    <div class="md:col-span-4">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Замінити фото</label>
+                        <input type="file" name="image" accept="image/jpeg,image/png,image/webp,image/gif,image/bmp"
+                               class="block w-full text-xs text-gray-600 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-blue-50 file:text-blue-700 file:font-semibold hover:file:bg-blue-100">
+                        
+                        <label class="inline-flex items-center gap-2 text-[11px] text-red-600 font-medium mt-2">
+                            <input type="checkbox" name="remove_image" value="1" class="rounded border-red-300 text-red-600 focus:ring-red-500">
+                            Видалити поточне фото
+                        </label>
+                        
+                    </div>
+                    <div class="md:col-span-12">
+                        <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-5 rounded-lg text-sm transition">
+                            Зберегти зміни
+                        </button>
+                    </div>
+                </form>
+            </details>
+        </div>
+        
+        <div class="p-4 sm:p-5">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+                <div class="w-20 h-20 rounded-xl overflow-hidden shrink-0 bg-gray-100 flex items-center justify-center">
+                    
+                        <img src="../../images/products/15.jpg?v=20261211171732" alt="Парка з капюшоном" class="w-full h-full object-cover" loading="lazy">
+                    
+                </div>
+
+                <div class="flex-grow min-w-0">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="text-xs font-bold text-gray-400">#15</span>
+                        <h3 class="font-bold text-gray-900 truncate">Парка з капюшоном</h3>
+                        <span class="bg-gray-100 text-gray-700 px-2 py-0.5 rounded-full text-[11px] font-medium">Парки</span>
+                        
+                        <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">В наявності: 10 шт.</span>
+                        
+                    </div>
+                    <p class="text-xs text-gray-500 mt-1 line-clamp-1">Подовжена куртка-парка з глибоким капюшоном.</p>
+                    <p class="text-sm font-extrabold text-emerald-700 mt-1">4100.00 грн</p>
+                </div>
+
+                <div class="flex items-center gap-2 shrink-0">
+                    <a href="../../product/15/index.html" target="_blank" rel="noopener"
+                       class="text-xs bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold px-3 py-2 rounded-lg transition">На сайті</a>
+                    <form method="POST" action="#" data-demo-action="1" onsubmit="return confirm('Видалити цей товар разом із фото?');">
+                        <button type="submit" class="text-xs bg-red-50 hover:bg-red-100 text-red-600 font-semibold px-3 py-2 rounded-lg transition">Видалити</button>
+                    </form>
+                </div>
+            </div>
+
+            <details class="mt-3 group">
+                <summary class="cursor-pointer text-xs font-semibold text-blue-700 hover:text-blue-900 select-none">✏️ Редагувати товар або фото</summary>
+                <form method="POST" action="#" data-demo-action="1" enctype="multipart/form-data"
+                      class="grid grid-cols-1 md:grid-cols-12 gap-3 mt-3 p-4 bg-gray-50 rounded-xl border border-gray-200">
+                    <div class="md:col-span-4">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Назва *</label>
+                        <input type="text" name="name" value="Парка з капюшоном" required
+                               class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    </div>
+                    <div class="md:col-span-3">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Категорія *</label>
+                        <input type="text" name="category" value="Парки" required list="category-options"
+                               class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Ціна *</label>
+                        <input type="number" step="0.01" min="0.01" name="price" value="4100.0" required
+                               class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    </div>
+                    <div class="md:col-span-3">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Залишок (шт.)</label>
+                        <input type="number" min="0" name="stock" value="10"
+                               class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    </div>
+                    <div class="md:col-span-8">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Опис</label>
+                        <textarea name="description" rows="2"
+                                  class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">Подовжена куртка-парка з глибоким капюшоном.</textarea>
+                    </div>
+                    <div class="md:col-span-4">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Замінити фото</label>
+                        <input type="file" name="image" accept="image/jpeg,image/png,image/webp,image/gif,image/bmp"
+                               class="block w-full text-xs text-gray-600 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-blue-50 file:text-blue-700 file:font-semibold hover:file:bg-blue-100">
+                        
+                        <label class="inline-flex items-center gap-2 text-[11px] text-red-600 font-medium mt-2">
+                            <input type="checkbox" name="remove_image" value="1" class="rounded border-red-300 text-red-600 focus:ring-red-500">
+                            Видалити поточне фото
+                        </label>
+                        
+                    </div>
+                    <div class="md:col-span-12">
+                        <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-5 rounded-lg text-sm transition">
+                            Зберегти зміни
+                        </button>
+                    </div>
+                </form>
+            </details>
+        </div>
+        
+        <div class="p-4 sm:p-5">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+                <div class="w-20 h-20 rounded-xl overflow-hidden shrink-0 bg-gray-100 flex items-center justify-center">
+                    
+                        <img src="../../images/products/14.jpg?v=20261211171732" alt="Жилет пуховий" class="w-full h-full object-cover" loading="lazy">
+                    
+                </div>
+
+                <div class="flex-grow min-w-0">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="text-xs font-bold text-gray-400">#14</span>
+                        <h3 class="font-bold text-gray-900 truncate">Жилет пуховий</h3>
+                        <span class="bg-gray-100 text-gray-700 px-2 py-0.5 rounded-full text-[11px] font-medium">Жилети</span>
+                        
+                        <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">В наявності: 10 шт.</span>
+                        
+                    </div>
+                    <p class="text-xs text-gray-500 mt-1 line-clamp-1">Легкий та теплий жилет з пуховим наповнювачем.</p>
+                    <p class="text-sm font-extrabold text-emerald-700 mt-1">2000.00 грн</p>
+                </div>
+
+                <div class="flex items-center gap-2 shrink-0">
+                    <a href="../../product/14/index.html" target="_blank" rel="noopener"
+                       class="text-xs bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold px-3 py-2 rounded-lg transition">На сайті</a>
+                    <form method="POST" action="#" data-demo-action="1" onsubmit="return confirm('Видалити цей товар разом із фото?');">
+                        <button type="submit" class="text-xs bg-red-50 hover:bg-red-100 text-red-600 font-semibold px-3 py-2 rounded-lg transition">Видалити</button>
+                    </form>
+                </div>
+            </div>
+
+            <details class="mt-3 group">
+                <summary class="cursor-pointer text-xs font-semibold text-blue-700 hover:text-blue-900 select-none">✏️ Редагувати товар або фото</summary>
+                <form method="POST" action="#" data-demo-action="1" enctype="multipart/form-data"
+                      class="grid grid-cols-1 md:grid-cols-12 gap-3 mt-3 p-4 bg-gray-50 rounded-xl border border-gray-200">
+                    <div class="md:col-span-4">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Назва *</label>
+                        <input type="text" name="name" value="Жилет пуховий" required
+                               class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    </div>
+                    <div class="md:col-span-3">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Категорія *</label>
+                        <input type="text" name="category" value="Жилети" required list="category-options"
+                               class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Ціна *</label>
+                        <input type="number" step="0.01" min="0.01" name="price" value="2000.0" required
+                               class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    </div>
+                    <div class="md:col-span-3">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Залишок (шт.)</label>
+                        <input type="number" min="0" name="stock" value="10"
+                               class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    </div>
+                    <div class="md:col-span-8">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Опис</label>
+                        <textarea name="description" rows="2"
+                                  class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">Легкий та теплий жилет з пуховим наповнювачем.</textarea>
+                    </div>
+                    <div class="md:col-span-4">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Замінити фото</label>
+                        <input type="file" name="image" accept="image/jpeg,image/png,image/webp,image/gif,image/bmp"
+                               class="block w-full text-xs text-gray-600 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-blue-50 file:text-blue-700 file:font-semibold hover:file:bg-blue-100">
+                        
+                        <label class="inline-flex items-center gap-2 text-[11px] text-red-600 font-medium mt-2">
+                            <input type="checkbox" name="remove_image" value="1" class="rounded border-red-300 text-red-600 focus:ring-red-500">
+                            Видалити поточне фото
+                        </label>
+                        
+                    </div>
+                    <div class="md:col-span-12">
+                        <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-5 rounded-lg text-sm transition">
+                            Зберегти зміни
+                        </button>
+                    </div>
+                </form>
+            </details>
+        </div>
+        
+        <div class="p-4 sm:p-5">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+                <div class="w-20 h-20 rounded-xl overflow-hidden shrink-0 bg-gray-100 flex items-center justify-center">
+                    
+                        <img src="../../images/products/13.jpg?v=20261211171732" alt="Жилет утеплений" class="w-full h-full object-cover" loading="lazy">
+                    
+                </div>
+
+                <div class="flex-grow min-w-0">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="text-xs font-bold text-gray-400">#13</span>
+                        <h3 class="font-bold text-gray-900 truncate">Жилет утеплений</h3>
+                        <span class="bg-gray-100 text-gray-700 px-2 py-0.5 rounded-full text-[11px] font-medium">Жилети</span>
+                        
+                        <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">В наявності: 10 шт.</span>
+                        
+                    </div>
+                    <p class="text-xs text-gray-500 mt-1 line-clamp-1">Зручний жилет на синтепоні для прохолодних днів.</p>
+                    <p class="text-sm font-extrabold text-emerald-700 mt-1">1700.00 грн</p>
+                </div>
+
+                <div class="flex items-center gap-2 shrink-0">
+                    <a href="../../product/13/index.html" target="_blank" rel="noopener"
+                       class="text-xs bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold px-3 py-2 rounded-lg transition">На сайті</a>
+                    <form method="POST" action="#" data-demo-action="1" onsubmit="return confirm('Видалити цей товар разом із фото?');">
+                        <button type="submit" class="text-xs bg-red-50 hover:bg-red-100 text-red-600 font-semibold px-3 py-2 rounded-lg transition">Видалити</button>
+                    </form>
+                </div>
+            </div>
+
+            <details class="mt-3 group">
+                <summary class="cursor-pointer text-xs font-semibold text-blue-700 hover:text-blue-900 select-none">✏️ Редагувати товар або фото</summary>
+                <form method="POST" action="#" data-demo-action="1" enctype="multipart/form-data"
+                      class="grid grid-cols-1 md:grid-cols-12 gap-3 mt-3 p-4 bg-gray-50 rounded-xl border border-gray-200">
+                    <div class="md:col-span-4">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Назва *</label>
+                        <input type="text" name="name" value="Жилет утеплений" required
+                               class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    </div>
+                    <div class="md:col-span-3">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Категорія *</label>
+                        <input type="text" name="category" value="Жилети" required list="category-options"
+                               class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Ціна *</label>
+                        <input type="number" step="0.01" min="0.01" name="price" value="1700.0" required
+                               class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    </div>
+                    <div class="md:col-span-3">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Залишок (шт.)</label>
+                        <input type="number" min="0" name="stock" value="10"
+                               class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    </div>
+                    <div class="md:col-span-8">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Опис</label>
+                        <textarea name="description" rows="2"
+                                  class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">Зручний жилет на синтепоні для прохолодних днів.</textarea>
+                    </div>
+                    <div class="md:col-span-4">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Замінити фото</label>
+                        <input type="file" name="image" accept="image/jpeg,image/png,image/webp,image/gif,image/bmp"
+                               class="block w-full text-xs text-gray-600 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-blue-50 file:text-blue-700 file:font-semibold hover:file:bg-blue-100">
+                        
+                        <label class="inline-flex items-center gap-2 text-[11px] text-red-600 font-medium mt-2">
+                            <input type="checkbox" name="remove_image" value="1" class="rounded border-red-300 text-red-600 focus:ring-red-500">
+                            Видалити поточне фото
+                        </label>
+                        
+                    </div>
+                    <div class="md:col-span-12">
+                        <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-5 rounded-lg text-sm transition">
+                            Зберегти зміни
+                        </button>
+                    </div>
+                </form>
+            </details>
+        </div>
+        
+        <div class="p-4 sm:p-5">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+                <div class="w-20 h-20 rounded-xl overflow-hidden shrink-0 bg-gray-100 flex items-center justify-center">
+                    
+                        <img src="../../images/products/12.jpg?v=20261211171732" alt="Софтшелл" class="w-full h-full object-cover" loading="lazy">
+                    
+                </div>
+
+                <div class="flex-grow min-w-0">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="text-xs font-bold text-gray-400">#12</span>
+                        <h3 class="font-bold text-gray-900 truncate">Софтшелл</h3>
+                        <span class="bg-gray-100 text-gray-700 px-2 py-0.5 rounded-full text-[11px] font-medium">Легкий верхній одяг</span>
+                        
+                        <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">В наявності: 10 шт.</span>
+                        
+                    </div>
+                    <p class="text-xs text-gray-500 mt-1 line-clamp-1">Функціональна мембранна куртка.</p>
+                    <p class="text-sm font-extrabold text-emerald-700 mt-1">2300.00 грн</p>
+                </div>
+
+                <div class="flex items-center gap-2 shrink-0">
+                    <a href="../../product/12/index.html" target="_blank" rel="noopener"
+                       class="text-xs bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold px-3 py-2 rounded-lg transition">На сайті</a>
+                    <form method="POST" action="#" data-demo-action="1" onsubmit="return confirm('Видалити цей товар разом із фото?');">
+                        <button type="submit" class="text-xs bg-red-50 hover:bg-red-100 text-red-600 font-semibold px-3 py-2 rounded-lg transition">Видалити</button>
+                    </form>
+                </div>
+            </div>
+
+            <details class="mt-3 group">
+                <summary class="cursor-pointer text-xs font-semibold text-blue-700 hover:text-blue-900 select-none">✏️ Редагувати товар або фото</summary>
+                <form method="POST" action="#" data-demo-action="1" enctype="multipart/form-data"
+                      class="grid grid-cols-1 md:grid-cols-12 gap-3 mt-3 p-4 bg-gray-50 rounded-xl border border-gray-200">
+                    <div class="md:col-span-4">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Назва *</label>
+                        <input type="text" name="name" value="Софтшелл" required
+                               class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    </div>
+                    <div class="md:col-span-3">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Категорія *</label>
+                        <input type="text" name="category" value="Легкий верхній одяг" required list="category-options"
+                               class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Ціна *</label>
+                        <input type="number" step="0.01" min="0.01" name="price" value="2300.0" required
+                               class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    </div>
+                    <div class="md:col-span-3">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Залишок (шт.)</label>
+                        <input type="number" min="0" name="stock" value="10"
+                               class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    </div>
+                    <div class="md:col-span-8">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Опис</label>
+                        <textarea name="description" rows="2"
+                                  class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">Функціональна мембранна куртка.</textarea>
+                    </div>
+                    <div class="md:col-span-4">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Замінити фото</label>
+                        <input type="file" name="image" accept="image/jpeg,image/png,image/webp,image/gif,image/bmp"
+                               class="block w-full text-xs text-gray-600 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-blue-50 file:text-blue-700 file:font-semibold hover:file:bg-blue-100">
+                        
+                        <label class="inline-flex items-center gap-2 text-[11px] text-red-600 font-medium mt-2">
+                            <input type="checkbox" name="remove_image" value="1" class="rounded border-red-300 text-red-600 focus:ring-red-500">
+                            Видалити поточне фото
+                        </label>
+                        
+                    </div>
+                    <div class="md:col-span-12">
+                        <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-5 rounded-lg text-sm transition">
+                            Зберегти зміни
+                        </button>
+                    </div>
+                </form>
+            </details>
+        </div>
+        
+        <div class="p-4 sm:p-5">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+                <div class="w-20 h-20 rounded-xl overflow-hidden shrink-0 bg-gray-100 flex items-center justify-center">
+                    
+                        <img src="../../images/products/11.jpg?v=20261211171732" alt="Дощовик" class="w-full h-full object-cover" loading="lazy">
+                    
+                </div>
+
+                <div class="flex-grow min-w-0">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="text-xs font-bold text-gray-400">#11</span>
+                        <h3 class="font-bold text-gray-900 truncate">Дощовик</h3>
+                        <span class="bg-gray-100 text-gray-700 px-2 py-0.5 rounded-full text-[11px] font-medium">Легкий верхній одяг</span>
+                        
+                        <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">В наявності: 10 шт.</span>
+                        
+                    </div>
+                    <p class="text-xs text-gray-500 mt-1 line-clamp-1">Непромокальний стильний плащ-дощовик.</p>
+                    <p class="text-sm font-extrabold text-emerald-700 mt-1">1500.00 грн</p>
+                </div>
+
+                <div class="flex items-center gap-2 shrink-0">
+                    <a href="../../product/11/index.html" target="_blank" rel="noopener"
+                       class="text-xs bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold px-3 py-2 rounded-lg transition">На сайті</a>
+                    <form method="POST" action="#" data-demo-action="1" onsubmit="return confirm('Видалити цей товар разом із фото?');">
+                        <button type="submit" class="text-xs bg-red-50 hover:bg-red-100 text-red-600 font-semibold px-3 py-2 rounded-lg transition">Видалити</button>
+                    </form>
+                </div>
+            </div>
+
+            <details class="mt-3 group">
+                <summary class="cursor-pointer text-xs font-semibold text-blue-700 hover:text-blue-900 select-none">✏️ Редагувати товар або фото</summary>
+                <form method="POST" action="#" data-demo-action="1" enctype="multipart/form-data"
+                      class="grid grid-cols-1 md:grid-cols-12 gap-3 mt-3 p-4 bg-gray-50 rounded-xl border border-gray-200">
+                    <div class="md:col-span-4">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Назва *</label>
+                        <input type="text" name="name" value="Дощовик" required
+                               class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    </div>
+                    <div class="md:col-span-3">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Категорія *</label>
+                        <input type="text" name="category" value="Легкий верхній одяг" required list="category-options"
+                               class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Ціна *</label>
+                        <input type="number" step="0.01" min="0.01" name="price" value="1500.0" required
+                               class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    </div>
+                    <div class="md:col-span-3">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Залишок (шт.)</label>
+                        <input type="number" min="0" name="stock" value="10"
+                               class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    </div>
+                    <div class="md:col-span-8">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Опис</label>
+                        <textarea name="description" rows="2"
+                                  class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">Непромокальний стильний плащ-дощовик.</textarea>
+                    </div>
+                    <div class="md:col-span-4">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Замінити фото</label>
+                        <input type="file" name="image" accept="image/jpeg,image/png,image/webp,image/gif,image/bmp"
+                               class="block w-full text-xs text-gray-600 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-blue-50 file:text-blue-700 file:font-semibold hover:file:bg-blue-100">
+                        
+                        <label class="inline-flex items-center gap-2 text-[11px] text-red-600 font-medium mt-2">
+                            <input type="checkbox" name="remove_image" value="1" class="rounded border-red-300 text-red-600 focus:ring-red-500">
+                            Видалити поточне фото
+                        </label>
+                        
+                    </div>
+                    <div class="md:col-span-12">
+                        <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-5 rounded-lg text-sm transition">
+                            Зберегти зміни
+                        </button>
+                    </div>
+                </form>
+            </details>
+        </div>
+        
+        <div class="p-4 sm:p-5">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+                <div class="w-20 h-20 rounded-xl overflow-hidden shrink-0 bg-gray-100 flex items-center justify-center">
+                    
+                        <img src="../../images/products/10.jpg?v=20261211171732" alt="Вітровка" class="w-full h-full object-cover" loading="lazy">
+                    
+                </div>
+
+                <div class="flex-grow min-w-0">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="text-xs font-bold text-gray-400">#10</span>
+                        <h3 class="font-bold text-gray-900 truncate">Вітровка</h3>
+                        <span class="bg-gray-100 text-gray-700 px-2 py-0.5 rounded-full text-[11px] font-medium">Легкий верхній одяг</span>
+                        
+                        <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">В наявності: 10 шт.</span>
+                        
+                    </div>
+                    <p class="text-xs text-gray-500 mt-1 line-clamp-1">Ультралегка вітровка для пробіжок та прогулянок.</p>
+                    <p class="text-sm font-extrabold text-emerald-700 mt-1">1800.00 грн</p>
+                </div>
+
+                <div class="flex items-center gap-2 shrink-0">
+                    <a href="../../product/10/index.html" target="_blank" rel="noopener"
+                       class="text-xs bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold px-3 py-2 rounded-lg transition">На сайті</a>
+                    <form method="POST" action="#" data-demo-action="1" onsubmit="return confirm('Видалити цей товар разом із фото?');">
+                        <button type="submit" class="text-xs bg-red-50 hover:bg-red-100 text-red-600 font-semibold px-3 py-2 rounded-lg transition">Видалити</button>
+                    </form>
+                </div>
+            </div>
+
+            <details class="mt-3 group">
+                <summary class="cursor-pointer text-xs font-semibold text-blue-700 hover:text-blue-900 select-none">✏️ Редагувати товар або фото</summary>
+                <form method="POST" action="#" data-demo-action="1" enctype="multipart/form-data"
+                      class="grid grid-cols-1 md:grid-cols-12 gap-3 mt-3 p-4 bg-gray-50 rounded-xl border border-gray-200">
+                    <div class="md:col-span-4">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Назва *</label>
+                        <input type="text" name="name" value="Вітровка" required
+                               class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    </div>
+                    <div class="md:col-span-3">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Категорія *</label>
+                        <input type="text" name="category" value="Легкий верхній одяг" required list="category-options"
+                               class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Ціна *</label>
+                        <input type="number" step="0.01" min="0.01" name="price" value="1800.0" required
+                               class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    </div>
+                    <div class="md:col-span-3">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Залишок (шт.)</label>
+                        <input type="number" min="0" name="stock" value="10"
+                               class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    </div>
+                    <div class="md:col-span-8">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Опис</label>
+                        <textarea name="description" rows="2"
+                                  class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">Ультралегка вітровка для пробіжок та прогулянок.</textarea>
+                    </div>
+                    <div class="md:col-span-4">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Замінити фото</label>
+                        <input type="file" name="image" accept="image/jpeg,image/png,image/webp,image/gif,image/bmp"
+                               class="block w-full text-xs text-gray-600 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-blue-50 file:text-blue-700 file:font-semibold hover:file:bg-blue-100">
+                        
+                        <label class="inline-flex items-center gap-2 text-[11px] text-red-600 font-medium mt-2">
+                            <input type="checkbox" name="remove_image" value="1" class="rounded border-red-300 text-red-600 focus:ring-red-500">
+                            Видалити поточне фото
+                        </label>
+                        
+                    </div>
+                    <div class="md:col-span-12">
+                        <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-5 rounded-lg text-sm transition">
+                            Зберегти зміни
+                        </button>
+                    </div>
+                </form>
+            </details>
+        </div>
+        
+        <div class="p-4 sm:p-5">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+                <div class="w-20 h-20 rounded-xl overflow-hidden shrink-0 bg-gray-100 flex items-center justify-center">
+                    
+                        <img src="../../images/products/9.jpg?v=20261211171732" alt="Пальто-кокон" class="w-full h-full object-cover" loading="lazy">
+                    
+                </div>
+
+                <div class="flex-grow min-w-0">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="text-xs font-bold text-gray-400">#9</span>
+                        <h3 class="font-bold text-gray-900 truncate">Пальто-кокон</h3>
+                        <span class="bg-gray-100 text-gray-700 px-2 py-0.5 rounded-full text-[11px] font-medium">Пальта</span>
+                        
+                        <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">В наявності: 10 шт.</span>
+                        
+                    </div>
+                    <p class="text-xs text-gray-500 mt-1 line-clamp-1">Об&#39;ємне пальто вільного силуету.</p>
+                    <p class="text-sm font-extrabold text-emerald-700 mt-1">4800.00 грн</p>
+                </div>
+
+                <div class="flex items-center gap-2 shrink-0">
+                    <a href="../../product/9/index.html" target="_blank" rel="noopener"
+                       class="text-xs bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold px-3 py-2 rounded-lg transition">На сайті</a>
+                    <form method="POST" action="#" data-demo-action="1" onsubmit="return confirm('Видалити цей товар разом із фото?');">
+                        <button type="submit" class="text-xs bg-red-50 hover:bg-red-100 text-red-600 font-semibold px-3 py-2 rounded-lg transition">Видалити</button>
+                    </form>
+                </div>
+            </div>
+
+            <details class="mt-3 group">
+                <summary class="cursor-pointer text-xs font-semibold text-blue-700 hover:text-blue-900 select-none">✏️ Редагувати товар або фото</summary>
+                <form method="POST" action="#" data-demo-action="1" enctype="multipart/form-data"
+                      class="grid grid-cols-1 md:grid-cols-12 gap-3 mt-3 p-4 bg-gray-50 rounded-xl border border-gray-200">
+                    <div class="md:col-span-4">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Назва *</label>
+                        <input type="text" name="name" value="Пальто-кокон" required
+                               class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    </div>
+                    <div class="md:col-span-3">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Категорія *</label>
+                        <input type="text" name="category" value="Пальта" required list="category-options"
+                               class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Ціна *</label>
+                        <input type="number" step="0.01" min="0.01" name="price" value="4800.0" required
+                               class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    </div>
+                    <div class="md:col-span-3">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Залишок (шт.)</label>
+                        <input type="number" min="0" name="stock" value="10"
+                               class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    </div>
+                    <div class="md:col-span-8">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Опис</label>
+                        <textarea name="description" rows="2"
+                                  class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">Об&#39;ємне пальто вільного силуету.</textarea>
+                    </div>
+                    <div class="md:col-span-4">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Замінити фото</label>
+                        <input type="file" name="image" accept="image/jpeg,image/png,image/webp,image/gif,image/bmp"
+                               class="block w-full text-xs text-gray-600 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-blue-50 file:text-blue-700 file:font-semibold hover:file:bg-blue-100">
+                        
+                        <label class="inline-flex items-center gap-2 text-[11px] text-red-600 font-medium mt-2">
+                            <input type="checkbox" name="remove_image" value="1" class="rounded border-red-300 text-red-600 focus:ring-red-500">
+                            Видалити поточне фото
+                        </label>
+                        
+                    </div>
+                    <div class="md:col-span-12">
+                        <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-5 rounded-lg text-sm transition">
+                            Зберегти зміни
+                        </button>
+                    </div>
+                </form>
+            </details>
+        </div>
+        
+        <div class="p-4 sm:p-5">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+                <div class="w-20 h-20 rounded-xl overflow-hidden shrink-0 bg-gray-100 flex items-center justify-center">
+                    
+                        <img src="../../images/products/8.jpg?v=20261211171732" alt="Тренч" class="w-full h-full object-cover" loading="lazy">
+                    
+                </div>
+
+                <div class="flex-grow min-w-0">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="text-xs font-bold text-gray-400">#8</span>
+                        <h3 class="font-bold text-gray-900 truncate">Тренч</h3>
+                        <span class="bg-gray-100 text-gray-700 px-2 py-0.5 rounded-full text-[11px] font-medium">Пальта</span>
+                        
+                        <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">В наявності: 10 шт.</span>
+                        
+                    </div>
+                    <p class="text-xs text-gray-500 mt-1 line-clamp-1">Класичний бежевий тренчкот.</p>
+                    <p class="text-sm font-extrabold text-emerald-700 mt-1">3900.00 грн</p>
+                </div>
+
+                <div class="flex items-center gap-2 shrink-0">
+                    <a href="../../product/8/index.html" target="_blank" rel="noopener"
+                       class="text-xs bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold px-3 py-2 rounded-lg transition">На сайті</a>
+                    <form method="POST" action="#" data-demo-action="1" onsubmit="return confirm('Видалити цей товар разом із фото?');">
+                        <button type="submit" class="text-xs bg-red-50 hover:bg-red-100 text-red-600 font-semibold px-3 py-2 rounded-lg transition">Видалити</button>
+                    </form>
+                </div>
+            </div>
+
+            <details class="mt-3 group">
+                <summary class="cursor-pointer text-xs font-semibold text-blue-700 hover:text-blue-900 select-none">✏️ Редагувати товар або фото</summary>
+                <form method="POST" action="#" data-demo-action="1" enctype="multipart/form-data"
+                      class="grid grid-cols-1 md:grid-cols-12 gap-3 mt-3 p-4 bg-gray-50 rounded-xl border border-gray-200">
+                    <div class="md:col-span-4">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Назва *</label>
+                        <input type="text" name="name" value="Тренч" required
+                               class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    </div>
+                    <div class="md:col-span-3">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Категорія *</label>
+                        <input type="text" name="category" value="Пальта" required list="category-options"
+                               class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Ціна *</label>
+                        <input type="number" step="0.01" min="0.01" name="price" value="3900.0" required
+                               class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    </div>
+                    <div class="md:col-span-3">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Залишок (шт.)</label>
+                        <input type="number" min="0" name="stock" value="10"
+                               class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    </div>
+                    <div class="md:col-span-8">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Опис</label>
+                        <textarea name="description" rows="2"
+                                  class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">Класичний бежевий тренчкот.</textarea>
+                    </div>
+                    <div class="md:col-span-4">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Замінити фото</label>
+                        <input type="file" name="image" accept="image/jpeg,image/png,image/webp,image/gif,image/bmp"
+                               class="block w-full text-xs text-gray-600 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-blue-50 file:text-blue-700 file:font-semibold hover:file:bg-blue-100">
+                        
+                        <label class="inline-flex items-center gap-2 text-[11px] text-red-600 font-medium mt-2">
+                            <input type="checkbox" name="remove_image" value="1" class="rounded border-red-300 text-red-600 focus:ring-red-500">
+                            Видалити поточне фото
+                        </label>
+                        
+                    </div>
+                    <div class="md:col-span-12">
+                        <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-5 rounded-lg text-sm transition">
+                            Зберегти зміни
+                        </button>
+                    </div>
+                </form>
+            </details>
+        </div>
+        
+        <div class="p-4 sm:p-5">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+                <div class="w-20 h-20 rounded-xl overflow-hidden shrink-0 bg-gray-100 flex items-center justify-center">
+                    
+                        <img src="../../images/products/7.jpg?v=20261211171732" alt="Вовняне пальто оверсайз" class="w-full h-full object-cover" loading="lazy">
+                    
+                </div>
+
+                <div class="flex-grow min-w-0">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="text-xs font-bold text-gray-400">#7</span>
+                        <h3 class="font-bold text-gray-900 truncate">Вовняне пальто оверсайз</h3>
+                        <span class="bg-gray-100 text-gray-700 px-2 py-0.5 rounded-full text-[11px] font-medium">Пальта</span>
+                        
+                        <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">В наявності: 10 шт.</span>
+                        
+                    </div>
+                    <p class="text-xs text-gray-500 mt-1 line-clamp-1">Тепле затишне пальто з натуральної вовни.</p>
+                    <p class="text-sm font-extrabold text-emerald-700 mt-1">5200.00 грн</p>
+                </div>
+
+                <div class="flex items-center gap-2 shrink-0">
+                    <a href="../../product/7/index.html" target="_blank" rel="noopener"
+                       class="text-xs bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold px-3 py-2 rounded-lg transition">На сайті</a>
+                    <form method="POST" action="#" data-demo-action="1" onsubmit="return confirm('Видалити цей товар разом із фото?');">
+                        <button type="submit" class="text-xs bg-red-50 hover:bg-red-100 text-red-600 font-semibold px-3 py-2 rounded-lg transition">Видалити</button>
+                    </form>
+                </div>
+            </div>
+
+            <details class="mt-3 group">
+                <summary class="cursor-pointer text-xs font-semibold text-blue-700 hover:text-blue-900 select-none">✏️ Редагувати товар або фото</summary>
+                <form method="POST" action="#" data-demo-action="1" enctype="multipart/form-data"
+                      class="grid grid-cols-1 md:grid-cols-12 gap-3 mt-3 p-4 bg-gray-50 rounded-xl border border-gray-200">
+                    <div class="md:col-span-4">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Назва *</label>
+                        <input type="text" name="name" value="Вовняне пальто оверсайз" required
+                               class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    </div>
+                    <div class="md:col-span-3">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Категорія *</label>
+                        <input type="text" name="category" value="Пальта" required list="category-options"
+                               class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Ціна *</label>
+                        <input type="number" step="0.01" min="0.01" name="price" value="5200.0" required
+                               class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    </div>
+                    <div class="md:col-span-3">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Залишок (шт.)</label>
+                        <input type="number" min="0" name="stock" value="10"
+                               class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    </div>
+                    <div class="md:col-span-8">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Опис</label>
+                        <textarea name="description" rows="2"
+                                  class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">Тепле затишне пальто з натуральної вовни.</textarea>
+                    </div>
+                    <div class="md:col-span-4">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Замінити фото</label>
+                        <input type="file" name="image" accept="image/jpeg,image/png,image/webp,image/gif,image/bmp"
+                               class="block w-full text-xs text-gray-600 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-blue-50 file:text-blue-700 file:font-semibold hover:file:bg-blue-100">
+                        
+                        <label class="inline-flex items-center gap-2 text-[11px] text-red-600 font-medium mt-2">
+                            <input type="checkbox" name="remove_image" value="1" class="rounded border-red-300 text-red-600 focus:ring-red-500">
+                            Видалити поточне фото
+                        </label>
+                        
+                    </div>
+                    <div class="md:col-span-12">
+                        <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-5 rounded-lg text-sm transition">
+                            Зберегти зміни
+                        </button>
+                    </div>
+                </form>
+            </details>
+        </div>
+        
+        <div class="p-4 sm:p-5">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+                <div class="w-20 h-20 rounded-xl overflow-hidden shrink-0 bg-gray-100 flex items-center justify-center">
+                    
+                        <img src="../../images/products/6.jpg?v=20261211171732" alt="Класичне пальто" class="w-full h-full object-cover" loading="lazy">
+                    
+                </div>
+
+                <div class="flex-grow min-w-0">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="text-xs font-bold text-gray-400">#6</span>
+                        <h3 class="font-bold text-gray-900 truncate">Класичне пальто</h3>
+                        <span class="bg-gray-100 text-gray-700 px-2 py-0.5 rounded-full text-[11px] font-medium">Пальта</span>
+                        
+                        <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">В наявності: 10 шт.</span>
+                        
+                    </div>
+                    <p class="text-xs text-gray-500 mt-1 line-clamp-1">Елегантне двобортне пальто прямого крою.</p>
+                    <p class="text-sm font-extrabold text-emerald-700 mt-1">4500.00 грн</p>
+                </div>
+
+                <div class="flex items-center gap-2 shrink-0">
+                    <a href="../../product/6/index.html" target="_blank" rel="noopener"
+                       class="text-xs bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold px-3 py-2 rounded-lg transition">На сайті</a>
+                    <form method="POST" action="#" data-demo-action="1" onsubmit="return confirm('Видалити цей товар разом із фото?');">
+                        <button type="submit" class="text-xs bg-red-50 hover:bg-red-100 text-red-600 font-semibold px-3 py-2 rounded-lg transition">Видалити</button>
+                    </form>
+                </div>
+            </div>
+
+            <details class="mt-3 group">
+                <summary class="cursor-pointer text-xs font-semibold text-blue-700 hover:text-blue-900 select-none">✏️ Редагувати товар або фото</summary>
+                <form method="POST" action="#" data-demo-action="1" enctype="multipart/form-data"
+                      class="grid grid-cols-1 md:grid-cols-12 gap-3 mt-3 p-4 bg-gray-50 rounded-xl border border-gray-200">
+                    <div class="md:col-span-4">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Назва *</label>
+                        <input type="text" name="name" value="Класичне пальто" required
+                               class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    </div>
+                    <div class="md:col-span-3">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Категорія *</label>
+                        <input type="text" name="category" value="Пальта" required list="category-options"
+                               class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Ціна *</label>
+                        <input type="number" step="0.01" min="0.01" name="price" value="4500.0" required
+                               class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    </div>
+                    <div class="md:col-span-3">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Залишок (шт.)</label>
+                        <input type="number" min="0" name="stock" value="10"
+                               class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    </div>
+                    <div class="md:col-span-8">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Опис</label>
+                        <textarea name="description" rows="2"
+                                  class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">Елегантне двобортне пальто прямого крою.</textarea>
+                    </div>
+                    <div class="md:col-span-4">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Замінити фото</label>
+                        <input type="file" name="image" accept="image/jpeg,image/png,image/webp,image/gif,image/bmp"
+                               class="block w-full text-xs text-gray-600 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-blue-50 file:text-blue-700 file:font-semibold hover:file:bg-blue-100">
+                        
+                        <label class="inline-flex items-center gap-2 text-[11px] text-red-600 font-medium mt-2">
+                            <input type="checkbox" name="remove_image" value="1" class="rounded border-red-300 text-red-600 focus:ring-red-500">
+                            Видалити поточне фото
+                        </label>
+                        
+                    </div>
+                    <div class="md:col-span-12">
+                        <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-5 rounded-lg text-sm transition">
+                            Зберегти зміни
+                        </button>
+                    </div>
+                </form>
+            </details>
+        </div>
+        
+        <div class="p-4 sm:p-5">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+                <div class="w-20 h-20 rounded-xl overflow-hidden shrink-0 bg-gray-100 flex items-center justify-center">
+                    
+                        <img src="../../images/products/5.jpg?v=20261211171732" alt="Бомбер" class="w-full h-full object-cover" loading="lazy">
+                    
+                </div>
+
+                <div class="flex-grow min-w-0">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="text-xs font-bold text-gray-400">#5</span>
+                        <h3 class="font-bold text-gray-900 truncate">Бомбер</h3>
+                        <span class="bg-gray-100 text-gray-700 px-2 py-0.5 rounded-full text-[11px] font-medium">Куртки</span>
+                        
+                        <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">В наявності: 10 шт.</span>
+                        
+                    </div>
+                    <p class="text-xs text-gray-500 mt-1 line-clamp-1">Молодіжний легкий бомбер на блискавці.</p>
+                    <p class="text-sm font-extrabold text-emerald-700 mt-1">2100.00 грн</p>
+                </div>
+
+                <div class="flex items-center gap-2 shrink-0">
+                    <a href="../../product/5/index.html" target="_blank" rel="noopener"
+                       class="text-xs bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold px-3 py-2 rounded-lg transition">На сайті</a>
+                    <form method="POST" action="#" data-demo-action="1" onsubmit="return confirm('Видалити цей товар разом із фото?');">
+                        <button type="submit" class="text-xs bg-red-50 hover:bg-red-100 text-red-600 font-semibold px-3 py-2 rounded-lg transition">Видалити</button>
+                    </form>
+                </div>
+            </div>
+
+            <details class="mt-3 group">
+                <summary class="cursor-pointer text-xs font-semibold text-blue-700 hover:text-blue-900 select-none">✏️ Редагувати товар або фото</summary>
+                <form method="POST" action="#" data-demo-action="1" enctype="multipart/form-data"
+                      class="grid grid-cols-1 md:grid-cols-12 gap-3 mt-3 p-4 bg-gray-50 rounded-xl border border-gray-200">
+                    <div class="md:col-span-4">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Назва *</label>
+                        <input type="text" name="name" value="Бомбер" required
+                               class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    </div>
+                    <div class="md:col-span-3">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Категорія *</label>
+                        <input type="text" name="category" value="Куртки" required list="category-options"
+                               class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Ціна *</label>
+                        <input type="number" step="0.01" min="0.01" name="price" value="2100.0" required
+                               class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    </div>
+                    <div class="md:col-span-3">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Залишок (шт.)</label>
+                        <input type="number" min="0" name="stock" value="10"
+                               class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    </div>
+                    <div class="md:col-span-8">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Опис</label>
+                        <textarea name="description" rows="2"
+                                  class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">Молодіжний легкий бомбер на блискавці.</textarea>
+                    </div>
+                    <div class="md:col-span-4">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Замінити фото</label>
+                        <input type="file" name="image" accept="image/jpeg,image/png,image/webp,image/gif,image/bmp"
+                               class="block w-full text-xs text-gray-600 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-blue-50 file:text-blue-700 file:font-semibold hover:file:bg-blue-100">
+                        
+                        <label class="inline-flex items-center gap-2 text-[11px] text-red-600 font-medium mt-2">
+                            <input type="checkbox" name="remove_image" value="1" class="rounded border-red-300 text-red-600 focus:ring-red-500">
+                            Видалити поточне фото
+                        </label>
+                        
+                    </div>
+                    <div class="md:col-span-12">
+                        <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-5 rounded-lg text-sm transition">
+                            Зберегти зміни
+                        </button>
+                    </div>
+                </form>
+            </details>
+        </div>
+        
+        <div class="p-4 sm:p-5">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+                <div class="w-20 h-20 rounded-xl overflow-hidden shrink-0 bg-gray-100 flex items-center justify-center">
+                    
+                        <img src="../../images/products/4.jpg?v=20261211171732" alt="Джинсова куртка" class="w-full h-full object-cover" loading="lazy">
+                    
+                </div>
+
+                <div class="flex-grow min-w-0">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="text-xs font-bold text-gray-400">#4</span>
+                        <h3 class="font-bold text-gray-900 truncate">Джинсова куртка</h3>
+                        <span class="bg-gray-100 text-gray-700 px-2 py-0.5 rounded-full text-[11px] font-medium">Куртки</span>
+                        
+                        <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">В наявності: 10 шт.</span>
+                        
+                    </div>
+                    <p class="text-xs text-gray-500 mt-1 line-clamp-1">Класична джинсовка з міцного деніму.</p>
+                    <p class="text-sm font-extrabold text-emerald-700 mt-1">1900.00 грн</p>
+                </div>
+
+                <div class="flex items-center gap-2 shrink-0">
+                    <a href="../../product/4/index.html" target="_blank" rel="noopener"
+                       class="text-xs bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold px-3 py-2 rounded-lg transition">На сайті</a>
+                    <form method="POST" action="#" data-demo-action="1" onsubmit="return confirm('Видалити цей товар разом із фото?');">
+                        <button type="submit" class="text-xs bg-red-50 hover:bg-red-100 text-red-600 font-semibold px-3 py-2 rounded-lg transition">Видалити</button>
+                    </form>
+                </div>
+            </div>
+
+            <details class="mt-3 group">
+                <summary class="cursor-pointer text-xs font-semibold text-blue-700 hover:text-blue-900 select-none">✏️ Редагувати товар або фото</summary>
+                <form method="POST" action="#" data-demo-action="1" enctype="multipart/form-data"
+                      class="grid grid-cols-1 md:grid-cols-12 gap-3 mt-3 p-4 bg-gray-50 rounded-xl border border-gray-200">
+                    <div class="md:col-span-4">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Назва *</label>
+                        <input type="text" name="name" value="Джинсова куртка" required
+                               class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    </div>
+                    <div class="md:col-span-3">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Категорія *</label>
+                        <input type="text" name="category" value="Куртки" required list="category-options"
+                               class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Ціна *</label>
+                        <input type="number" step="0.01" min="0.01" name="price" value="1900.0" required
+                               class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    </div>
+                    <div class="md:col-span-3">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Залишок (шт.)</label>
+                        <input type="number" min="0" name="stock" value="10"
+                               class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    </div>
+                    <div class="md:col-span-8">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Опис</label>
+                        <textarea name="description" rows="2"
+                                  class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">Класична джинсовка з міцного деніму.</textarea>
+                    </div>
+                    <div class="md:col-span-4">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Замінити фото</label>
+                        <input type="file" name="image" accept="image/jpeg,image/png,image/webp,image/gif,image/bmp"
+                               class="block w-full text-xs text-gray-600 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-blue-50 file:text-blue-700 file:font-semibold hover:file:bg-blue-100">
+                        
+                        <label class="inline-flex items-center gap-2 text-[11px] text-red-600 font-medium mt-2">
+                            <input type="checkbox" name="remove_image" value="1" class="rounded border-red-300 text-red-600 focus:ring-red-500">
+                            Видалити поточне фото
+                        </label>
+                        
+                    </div>
+                    <div class="md:col-span-12">
+                        <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-5 rounded-lg text-sm transition">
+                            Зберегти зміни
+                        </button>
+                    </div>
+                </form>
+            </details>
+        </div>
+        
+        <div class="p-4 sm:p-5">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+                <div class="w-20 h-20 rounded-xl overflow-hidden shrink-0 bg-gray-100 flex items-center justify-center">
+                    
+                        <img src="../../images/products/3.jpg?v=20261211171732" alt="Шкіряна куртка" class="w-full h-full object-cover" loading="lazy">
+                    
+                </div>
+
+                <div class="flex-grow min-w-0">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="text-xs font-bold text-gray-400">#3</span>
+                        <h3 class="font-bold text-gray-900 truncate">Шкіряна куртка</h3>
+                        <span class="bg-gray-100 text-gray-700 px-2 py-0.5 rounded-full text-[11px] font-medium">Куртки</span>
+                        
+                        <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">В наявності: 10 шт.</span>
+                        
+                    </div>
+                    <p class="text-xs text-gray-500 mt-1 line-clamp-1">Стильна куртка з натуральної шкіри.</p>
+                    <p class="text-sm font-extrabold text-emerald-700 mt-1">5800.00 грн</p>
+                </div>
+
+                <div class="flex items-center gap-2 shrink-0">
+                    <a href="../../product/3/index.html" target="_blank" rel="noopener"
+                       class="text-xs bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold px-3 py-2 rounded-lg transition">На сайті</a>
+                    <form method="POST" action="#" data-demo-action="1" onsubmit="return confirm('Видалити цей товар разом із фото?');">
+                        <button type="submit" class="text-xs bg-red-50 hover:bg-red-100 text-red-600 font-semibold px-3 py-2 rounded-lg transition">Видалити</button>
+                    </form>
+                </div>
+            </div>
+
+            <details class="mt-3 group">
+                <summary class="cursor-pointer text-xs font-semibold text-blue-700 hover:text-blue-900 select-none">✏️ Редагувати товар або фото</summary>
+                <form method="POST" action="#" data-demo-action="1" enctype="multipart/form-data"
+                      class="grid grid-cols-1 md:grid-cols-12 gap-3 mt-3 p-4 bg-gray-50 rounded-xl border border-gray-200">
+                    <div class="md:col-span-4">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Назва *</label>
+                        <input type="text" name="name" value="Шкіряна куртка" required
+                               class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    </div>
+                    <div class="md:col-span-3">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Категорія *</label>
+                        <input type="text" name="category" value="Куртки" required list="category-options"
+                               class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Ціна *</label>
+                        <input type="number" step="0.01" min="0.01" name="price" value="5800.0" required
+                               class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    </div>
+                    <div class="md:col-span-3">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Залишок (шт.)</label>
+                        <input type="number" min="0" name="stock" value="10"
+                               class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    </div>
+                    <div class="md:col-span-8">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Опис</label>
+                        <textarea name="description" rows="2"
+                                  class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">Стильна куртка з натуральної шкіри.</textarea>
+                    </div>
+                    <div class="md:col-span-4">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Замінити фото</label>
+                        <input type="file" name="image" accept="image/jpeg,image/png,image/webp,image/gif,image/bmp"
+                               class="block w-full text-xs text-gray-600 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-blue-50 file:text-blue-700 file:font-semibold hover:file:bg-blue-100">
+                        
+                        <label class="inline-flex items-center gap-2 text-[11px] text-red-600 font-medium mt-2">
+                            <input type="checkbox" name="remove_image" value="1" class="rounded border-red-300 text-red-600 focus:ring-red-500">
+                            Видалити поточне фото
+                        </label>
+                        
+                    </div>
+                    <div class="md:col-span-12">
+                        <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-5 rounded-lg text-sm transition">
+                            Зберегти зміни
+                        </button>
+                    </div>
+                </form>
+            </details>
+        </div>
+        
+        <div class="p-4 sm:p-5">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+                <div class="w-20 h-20 rounded-xl overflow-hidden shrink-0 bg-gray-100 flex items-center justify-center">
+                    
+                        <img src="../../images/products/2.jpg?v=20261211171732" alt="Демісезонна куртка" class="w-full h-full object-cover" loading="lazy">
+                    
+                </div>
+
+                <div class="flex-grow min-w-0">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="text-xs font-bold text-gray-400">#2</span>
+                        <h3 class="font-bold text-gray-900 truncate">Демісезонна куртка</h3>
+                        <span class="bg-gray-100 text-gray-700 px-2 py-0.5 rounded-full text-[11px] font-medium">Куртки</span>
+                        
+                        <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">В наявності: 10 шт.</span>
+                        
+                    </div>
+                    <p class="text-xs text-gray-500 mt-1 line-clamp-1">Зручна вітрозахисна куртка на весну та осінь.</p>
+                    <p class="text-sm font-extrabold text-emerald-700 mt-1">2400.00 грн</p>
+                </div>
+
+                <div class="flex items-center gap-2 shrink-0">
+                    <a href="../../product/2/index.html" target="_blank" rel="noopener"
+                       class="text-xs bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold px-3 py-2 rounded-lg transition">На сайті</a>
+                    <form method="POST" action="#" data-demo-action="1" onsubmit="return confirm('Видалити цей товар разом із фото?');">
+                        <button type="submit" class="text-xs bg-red-50 hover:bg-red-100 text-red-600 font-semibold px-3 py-2 rounded-lg transition">Видалити</button>
+                    </form>
+                </div>
+            </div>
+
+            <details class="mt-3 group">
+                <summary class="cursor-pointer text-xs font-semibold text-blue-700 hover:text-blue-900 select-none">✏️ Редагувати товар або фото</summary>
+                <form method="POST" action="#" data-demo-action="1" enctype="multipart/form-data"
+                      class="grid grid-cols-1 md:grid-cols-12 gap-3 mt-3 p-4 bg-gray-50 rounded-xl border border-gray-200">
+                    <div class="md:col-span-4">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Назва *</label>
+                        <input type="text" name="name" value="Демісезонна куртка" required
+                               class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    </div>
+                    <div class="md:col-span-3">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Категорія *</label>
+                        <input type="text" name="category" value="Куртки" required list="category-options"
+                               class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Ціна *</label>
+                        <input type="number" step="0.01" min="0.01" name="price" value="2400.0" required
+                               class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    </div>
+                    <div class="md:col-span-3">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Залишок (шт.)</label>
+                        <input type="number" min="0" name="stock" value="10"
+                               class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    </div>
+                    <div class="md:col-span-8">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Опис</label>
+                        <textarea name="description" rows="2"
+                                  class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">Зручна вітрозахисна куртка на весну та осінь.</textarea>
+                    </div>
+                    <div class="md:col-span-4">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Замінити фото</label>
+                        <input type="file" name="image" accept="image/jpeg,image/png,image/webp,image/gif,image/bmp"
+                               class="block w-full text-xs text-gray-600 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-blue-50 file:text-blue-700 file:font-semibold hover:file:bg-blue-100">
+                        
+                        <label class="inline-flex items-center gap-2 text-[11px] text-red-600 font-medium mt-2">
+                            <input type="checkbox" name="remove_image" value="1" class="rounded border-red-300 text-red-600 focus:ring-red-500">
+                            Видалити поточне фото
+                        </label>
+                        
+                    </div>
+                    <div class="md:col-span-12">
+                        <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-5 rounded-lg text-sm transition">
+                            Зберегти зміни
+                        </button>
+                    </div>
+                </form>
+            </details>
+        </div>
+        
+        <div class="p-4 sm:p-5">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+                <div class="w-20 h-20 rounded-xl overflow-hidden shrink-0 bg-gray-100 flex items-center justify-center">
+                    
+                        <img src="../../images/products/1.jpg?v=20261211171732" alt="Зимова куртка-пуховик" class="w-full h-full object-cover" loading="lazy">
+                    
+                </div>
+
+                <div class="flex-grow min-w-0">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="text-xs font-bold text-gray-400">#1</span>
+                        <h3 class="font-bold text-gray-900 truncate">Зимова куртка-пуховик</h3>
+                        <span class="bg-gray-100 text-gray-700 px-2 py-0.5 rounded-full text-[11px] font-medium">Куртки</span>
+                        
+                        <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">В наявності: 10 шт.</span>
+                        
+                    </div>
+                    <p class="text-xs text-gray-500 mt-1 line-clamp-1">Теплий пуховик з водовідштовхувальної тканини.</p>
+                    <p class="text-sm font-extrabold text-emerald-700 mt-1">3200.00 грн</p>
+                </div>
+
+                <div class="flex items-center gap-2 shrink-0">
+                    <a href="../../product/1/index.html" target="_blank" rel="noopener"
+                       class="text-xs bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold px-3 py-2 rounded-lg transition">На сайті</a>
+                    <form method="POST" action="#" data-demo-action="1" onsubmit="return confirm('Видалити цей товар разом із фото?');">
+                        <button type="submit" class="text-xs bg-red-50 hover:bg-red-100 text-red-600 font-semibold px-3 py-2 rounded-lg transition">Видалити</button>
+                    </form>
+                </div>
+            </div>
+
+            <details class="mt-3 group">
+                <summary class="cursor-pointer text-xs font-semibold text-blue-700 hover:text-blue-900 select-none">✏️ Редагувати товар або фото</summary>
+                <form method="POST" action="#" data-demo-action="1" enctype="multipart/form-data"
+                      class="grid grid-cols-1 md:grid-cols-12 gap-3 mt-3 p-4 bg-gray-50 rounded-xl border border-gray-200">
+                    <div class="md:col-span-4">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Назва *</label>
+                        <input type="text" name="name" value="Зимова куртка-пуховик" required
+                               class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    </div>
+                    <div class="md:col-span-3">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Категорія *</label>
+                        <input type="text" name="category" value="Куртки" required list="category-options"
+                               class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Ціна *</label>
+                        <input type="number" step="0.01" min="0.01" name="price" value="3200.0" required
+                               class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    </div>
+                    <div class="md:col-span-3">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Залишок (шт.)</label>
+                        <input type="number" min="0" name="stock" value="10"
+                               class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    </div>
+                    <div class="md:col-span-8">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Опис</label>
+                        <textarea name="description" rows="2"
+                                  class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">Теплий пуховик з водовідштовхувальної тканини.</textarea>
+                    </div>
+                    <div class="md:col-span-4">
+                        <label class="block text-[11px] font-semibold text-gray-600 mb-1">Замінити фото</label>
+                        <input type="file" name="image" accept="image/jpeg,image/png,image/webp,image/gif,image/bmp"
+                               class="block w-full text-xs text-gray-600 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-blue-50 file:text-blue-700 file:font-semibold hover:file:bg-blue-100">
+                        
+                        <label class="inline-flex items-center gap-2 text-[11px] text-red-600 font-medium mt-2">
+                            <input type="checkbox" name="remove_image" value="1" class="rounded border-red-300 text-red-600 focus:ring-red-500">
+                            Видалити поточне фото
+                        </label>
+                        
+                    </div>
+                    <div class="md:col-span-12">
+                        <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-5 rounded-lg text-sm transition">
+                            Зберегти зміни
+                        </button>
+                    </div>
+                </form>
+            </details>
+        </div>
+        
+    </div>
+    
+</div>
+
+        </main>
+    </div>
+<script>
+window.SITE_BASE = "../../";
+window.SITE_PAGE = "admin";
+window.SITE_ORDER_ID = null;
+window.SITE_DATA = {"products":[{"id":1,"name":"Зимова куртка-пуховик","category":"Куртки","price":3200.0,"description":"Теплий пуховик з водовідштовхувальної тканини.","stock":10,"has_image":true,"image":"images/products/1.jpg","icon":"🧥","gradient":"from-blue-600 to-sky-500","stock_label":"В наявності: 10 шт.","stock_classes":"bg-emerald-100 text-emerald-800"},{"id":2,"name":"Демісезонна куртка","category":"Куртки","price":2400.0,"description":"Зручна вітрозахисна куртка на весну та осінь.","stock":10,"has_image":true,"image":"images/products/2.jpg","icon":"🧥","gradient":"from-blue-600 to-sky-500","stock_label":"В наявності: 10 шт.","stock_classes":"bg-emerald-100 text-emerald-800"},{"id":3,"name":"Шкіряна куртка","category":"Куртки","price":5800.0,"description":"Стильна куртка з натуральної шкіри.","stock":10,"has_image":true,"image":"images/products/3.jpg","icon":"🧥","gradient":"from-blue-600 to-sky-500","stock_label":"В наявності: 10 шт.","stock_classes":"bg-emerald-100 text-emerald-800"},{"id":4,"name":"Джинсова куртка","category":"Куртки","price":1900.0,"description":"Класична джинсовка з міцного деніму.","stock":10,"has_image":true,"image":"images/products/4.jpg","icon":"🧥","gradient":"from-blue-600 to-sky-500","stock_label":"В наявності: 10 шт.","stock_classes":"bg-emerald-100 text-emerald-800"},{"id":5,"name":"Бомбер","category":"Куртки","price":2100.0,"description":"Молодіжний легкий бомбер на блискавці.","stock":10,"has_image":true,"image":"images/products/5.jpg","icon":"🧥","gradient":"from-blue-600 to-sky-500","stock_label":"В наявності: 10 шт.","stock_classes":"bg-emerald-100 text-emerald-800"},{"id":6,"name":"Класичне пальто","category":"Пальта","price":4500.0,"description":"Елегантне двобортне пальто прямого крою.","stock":10,"has_image":true,"image":"images/products/6.jpg","icon":"🧥","gradient":"from-amber-600 to-orange-400","stock_label":"В наявності: 10 шт.","stock_classes":"bg-emerald-100 text-emerald-800"},{"id":7,"name":"Вовняне пальто оверсайз","category":"Пальта","price":5200.0,"description":"Тепле затишне пальто з натуральної вовни.","stock":10,"has_image":true,"image":"images/products/7.jpg","icon":"🧥","gradient":"from-amber-600 to-orange-400","stock_label":"В наявності: 10 шт.","stock_classes":"bg-emerald-100 text-emerald-800"},{"id":8,"name":"Тренч","category":"Пальта","price":3900.0,"description":"Класичний бежевий тренчкот.","stock":10,"has_image":true,"image":"images/products/8.jpg","icon":"🧥","gradient":"from-amber-600 to-orange-400","stock_label":"В наявності: 10 шт.","stock_classes":"bg-emerald-100 text-emerald-800"},{"id":9,"name":"Пальто-кокон","category":"Пальта","price":4800.0,"description":"Об'ємне пальто вільного силуету.","stock":10,"has_image":true,"image":"images/products/9.jpg","icon":"🧥","gradient":"from-amber-600 to-orange-400","stock_label":"В наявності: 10 шт.","stock_classes":"bg-emerald-100 text-emerald-800"},{"id":10,"name":"Вітровка","category":"Легкий верхній одяг","price":1800.0,"description":"Ультралегка вітровка для пробіжок та прогулянок.","stock":10,"has_image":true,"image":"images/products/10.jpg","icon":"🧢","gradient":"from-teal-600 to-emerald-400","stock_label":"В наявності: 10 шт.","stock_classes":"bg-emerald-100 text-emerald-800"},{"id":11,"name":"Дощовик","category":"Легкий верхній одяг","price":1500.0,"description":"Непромокальний стильний плащ-дощовик.","stock":10,"has_image":true,"image":"images/products/11.jpg","icon":"🧢","gradient":"from-teal-600 to-emerald-400","stock_label":"В наявності: 10 шт.","stock_classes":"bg-emerald-100 text-emerald-800"},{"id":12,"name":"Софтшелл","category":"Легкий верхній одяг","price":2300.0,"description":"Функціональна мембранна куртка.","stock":10,"has_image":true,"image":"images/products/12.jpg","icon":"🧢","gradient":"from-teal-600 to-emerald-400","stock_label":"В наявності: 10 шт.","stock_classes":"bg-emerald-100 text-emerald-800"},{"id":13,"name":"Жилет утеплений","category":"Жилети","price":1700.0,"description":"Зручний жилет на синтепоні для прохолодних днів.","stock":10,"has_image":true,"image":"images/products/13.jpg","icon":"🦺","gradient":"from-violet-600 to-purple-400","stock_label":"В наявності: 10 шт.","stock_classes":"bg-emerald-100 text-emerald-800"},{"id":14,"name":"Жилет пуховий","category":"Жилети","price":2000.0,"description":"Легкий та теплий жилет з пуховим наповнювачем.","stock":10,"has_image":true,"image":"images/products/14.jpg","icon":"🦺","gradient":"from-violet-600 to-purple-400","stock_label":"В наявності: 10 шт.","stock_classes":"bg-emerald-100 text-emerald-800"},{"id":15,"name":"Парка з капюшоном","category":"Парки","price":4100.0,"description":"Подовжена куртка-парка з глибоким капюшоном.","stock":10,"has_image":true,"image":"images/products/15.jpg","icon":"🧥","gradient":"from-green-700 to-lime-500","stock_label":"В наявності: 10 шт.","stock_classes":"bg-emerald-100 text-emerald-800"},{"id":16,"name":"Парка зимова з хутром","category":"Парки","price":4900.0,"description":"Зимова утеплена парка з натуральним хутром.","stock":10,"has_image":true,"image":"images/products/16.jpg","icon":"🧥","gradient":"from-green-700 to-lime-500","stock_label":"В наявності: 10 шт.","stock_classes":"bg-emerald-100 text-emerald-800"},{"id":17,"name":"Анорак","category":"Парки","price":2600.0,"description":"Куртка-анорак з великою кишенею-кенгуру.","stock":10,"has_image":true,"image":"images/products/17.jpg","icon":"🧥","gradient":"from-green-700 to-lime-500","stock_label":"В наявності: 10 шт.","stock_classes":"bg-emerald-100 text-emerald-800"},{"id":18,"name":"Дублянка","category":"Зимовий одяг","price":7500.0,"description":"Тепла натуральна дублянка високої якості.","stock":10,"has_image":true,"image":"images/products/18.jpg","icon":"❄️","gradient":"from-indigo-700 to-blue-400","stock_label":"В наявності: 10 шт.","stock_classes":"bg-emerald-100 text-emerald-800"},{"id":19,"name":"Шуба штучна","category":"Зимовий одяг","price":6200.0,"description":"Модна еко-шуба з м'якого штучного хутра.","stock":10,"has_image":true,"image":"images/products/19.jpg","icon":"❄️","gradient":"from-indigo-700 to-blue-400","stock_label":"В наявності: 10 шт.","stock_classes":"bg-emerald-100 text-emerald-800"},{"id":20,"name":"Куртка гірськолижна","category":"Спортивний одяг","price":5400.0,"description":"Професійна гірськолижна куртка зі снігозахистом.","stock":10,"has_image":true,"image":"images/products/20.jpg","icon":"🎿","gradient":"from-red-600 to-orange-500","stock_label":"В наявності: 10 шт.","stock_classes":"bg-emerald-100 text-emerald-800"}],"coupons":{"SALE10":10,"WARM20":20,"WINTER15":15,"VIP30":30},"orders":[{"id":1,"customer_name":"Олександр Коваленко","customer_phone":"+380501234567","customer_address":"м. Київ, вул. Хрещатик, 1","status":"В обробці","total_price":3200.0,"coupon_code":null,"discount_amount":0,"created_at":"2026-12-11 17:17:32","items":[{"product_id":1,"product_name":"Зимова куртка-пуховик","product_category":"Куртки","quantity":1,"price":3200.0}]},{"id":2,"customer_name":"Марія Шевченко","customer_phone":"+380679876543","customer_address":"м. Львів, вул. Городоцька, 15","status":"Нове","total_price":4680.0,"coupon_code":"SALE10","discount_amount":520.0,"created_at":"2026-12-11 17:17:32","items":[{"product_id":7,"product_name":"Вовняне пальто оверсайз","product_category":"Пальта","quantity":1,"price":5200.0}]}]};
+</script>
+<script src="../../static/site.js" defer></script>
+</body>
+</html>

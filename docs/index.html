@@ -1,812 +1,582 @@
 <!DOCTYPE html>
 <html lang="uk">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Теплий Сезон — інтернет-магазин верхнього одягу · ЛР9</title>
-<meta name="description" content="Теплий Сезон — навчальний інтернет-магазин верхнього одягу на Flask + SQLite. Лабораторна робота №9: фото товарів, облік складу, обране, каталог, REST API v1/v2, тести, CI/CD та презентація.">
-<meta name="theme-color" content="#12131A">
-<script>document.documentElement.classList.add('js');</script>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23E8622C'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Arial' font-weight='900' font-size='34' fill='white'%3E%D0%A2%3C/text%3E%3C/svg%3E">
-<style>
-@font-face{
-  font-family:'Inter';
-  src:url('presentation/assets/fonts/InterVariable.woff2') format('woff2');
-  font-weight:100 900;font-style:normal;font-display:swap;
-}
-:root{
-  --ink:#12131A;--ink2:#191C29;--card-d:#1D2131;--line-d:rgba(255,255,255,.09);
-  --cream:#F7F3ED;--paper:#FFFFFF;--line:#E7DFD4;
-  --text:#15171F;--muted:#5E6476;--mlight:#A9AFC2;
-  --orange:#E8622C;--orange-d:#C94A18;--amber:#F5A623;--amber-2:#FFC65C;--amber-soft:#FFF1DC;
-  --blue:#2563EB;--green:#16A34A;--mint:#7EE2B8;
-  --grad:linear-gradient(135deg,#F7B13E 0%,#EE7A2E 48%,#DD4F22 100%);
-  --shadow:0 24px 60px rgba(40,25,10,.12);--shadow-d:0 30px 80px rgba(0,0,0,.45);
-  --mono:ui-monospace,'Cascadia Code',Consolas,'SFMono-Regular',Menlo,monospace;
-  --radius:22px;--maxw:1180px;
-}
-*{box-sizing:border-box;}
-html{scroll-behavior:smooth;}
-body{
-  margin:0;font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
-  background:var(--cream);color:var(--text);-webkit-font-smoothing:antialiased;
-  line-height:1.55;overflow-x:hidden;
-}
-img{max-width:100%;display:block;}
-a{color:inherit;text-decoration:none;}
-button{font:inherit;}
-.wrap{width:min(var(--maxw),calc(100% - 40px));margin:0 auto;}
-.mono{font-family:var(--mono);}
-.eyebrow{
-  display:inline-flex;align-items:center;gap:10px;font-size:12.5px;font-weight:800;
-  letter-spacing:.14em;text-transform:uppercase;color:var(--orange);
-}
-.eyebrow::before{content:"";width:26px;height:3px;border-radius:2px;background:var(--orange);}
-.dark .eyebrow{color:var(--amber);}
-.dark .eyebrow::before{background:var(--amber);}
-h1,h2,h3{letter-spacing:-.025em;line-height:1.08;margin:0;}
-
-/* ---------- header ---------- */
-.top{
-  position:sticky;top:0;z-index:60;background:rgba(18,19,26,.86);
-  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-  border-bottom:1px solid rgba(255,255,255,.08);color:#fff;
-}
-.top-in{height:68px;display:flex;align-items:center;justify-content:space-between;gap:20px;}
-.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:-.01em;font-size:17px;white-space:nowrap;flex:none;}
-.brand-mark{
-  width:34px;height:34px;border-radius:10px;background:var(--grad);display:flex;align-items:center;
-  justify-content:center;font-size:17px;font-weight:900;color:#fff;box-shadow:0 6px 18px rgba(232,98,44,.35);
-}
-.brand small{font-weight:600;color:var(--mlight);font-size:12px;letter-spacing:.02em;display:block;margin-top:1px;}
-.top-nav{display:flex;align-items:center;gap:6px;}
-.top-nav a{
-  padding:9px 13px;border-radius:9px;font-size:13.5px;font-weight:600;color:#C9CEDD;transition:.18s;
-}
-.top-nav a:hover{color:#fff;background:rgba(255,255,255,.08);}
-.top-cta{
-  display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:10px;
-  background:var(--grad);color:#fff;font-size:13.5px;font-weight:800;margin-left:8px;
-  box-shadow:0 8px 20px rgba(232,98,44,.3);transition:.18s;
-}
-.top-cta:hover{transform:translateY(-1px);filter:brightness(1.05);}
-.burger{display:none;width:42px;height:42px;border-radius:10px;border:1px solid rgba(255,255,255,.16);background:transparent;color:#fff;font-size:20px;cursor:pointer;}
-
-/* ---------- hero ---------- */
-.hero{
-  position:relative;background:var(--ink);color:#fff;overflow:hidden;
-  padding:82px 0 104px;
-}
-.hero::before{
-  content:"";position:absolute;right:-220px;top:-160px;width:780px;height:780px;border-radius:50%;
-  background:radial-gradient(circle at 40% 40%,rgba(247,177,62,.38),rgba(238,122,46,.18) 42%,transparent 68%);
-  pointer-events:none;
-}
-.hero::after{
-  content:"";position:absolute;left:-200px;bottom:-300px;width:640px;height:640px;border-radius:50%;
-  background:radial-gradient(circle,rgba(37,99,235,.20),transparent 66%);pointer-events:none;
-}
-.hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.02fr .98fr;gap:54px;align-items:center;}
-.hero h1{font-size:clamp(54px,7.2vw,96px);font-weight:900;letter-spacing:-.045em;line-height:.94;margin-top:26px;}
-.hero h1 em{
-  display:block;font-style:normal;
-  background:linear-gradient(90deg,#FFD27A 0%,#F58A3C 100%);
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-}
-.hero-sub{margin:26px 0 0;font-size:21px;font-weight:700;letter-spacing:-.01em;color:#fff;}
-.hero-lead{margin:14px 0 0;font-size:17.5px;line-height:1.6;color:var(--mlight);max-width:560px;}
-.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px;}
-.btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:9px;height:50px;padding:0 23px;
-  border-radius:12px;font-size:15px;font-weight:800;letter-spacing:-.005em;transition:.2s;cursor:pointer;
-  border:1px solid transparent;
-}
-.btn-grad{background:var(--grad);color:#fff;box-shadow:0 14px 34px rgba(232,98,44,.36);}
-.btn-grad:hover{transform:translateY(-2px);filter:brightness(1.05);}
-.btn-ghost{border-color:rgba(255,255,255,.22);color:#fff;background:rgba(255,255,255,.04);}
-.btn-ghost:hover{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.36);}
-.btn-dark{background:var(--ink);color:#fff;}
-.btn-dark:hover{transform:translateY(-2px);background:#1D2131;}
-.btn-line{border-color:var(--line);background:#fff;color:var(--text);}
-.btn-line:hover{border-color:#D6C8B6;transform:translateY(-2px);}
-.hero-stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:36px;}
-.hero-stat{
-  padding:10px 15px;border-radius:12px;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.1);
-  font-size:13px;color:#C9CEDD;display:flex;align-items:baseline;gap:7px;
-}
-.hero-stat b{font-size:18px;font-weight:800;color:var(--amber);letter-spacing:-.02em;}
-.hero-visual{position:relative;}
-.hero-visual::before{
-  content:"";position:absolute;inset:34px -20px -24px 28px;border-radius:30px;background:var(--grad);
-  transform:rotate(4deg);opacity:.95;box-shadow:0 30px 80px rgba(180,60,10,.4);
-}
-.hero-browser{
-  position:relative;z-index:2;background:#fff;border-radius:18px;overflow:hidden;
-  border:1px solid rgba(255,255,255,.25);box-shadow:var(--shadow-d);transform:rotate(-1.4deg);
-}
-.browser-bar{height:38px;background:#F2EFEA;display:flex;align-items:center;padding:0 14px;gap:6px;position:relative;border-bottom:1px solid rgba(0,0,0,.06);}
-.bdot{width:9px;height:9px;border-radius:50%;display:block;}
-.browser-url{
-  position:absolute;left:86px;right:86px;text-align:center;font-size:11.5px;font-weight:600;color:#6A6F7D;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-}
-.hero-browser img{width:100%;height:auto;aspect-ratio:16/10.4;object-fit:cover;object-position:top center;}
-.hero-badge{
-  position:absolute;z-index:3;right:-10px;bottom:-22px;background:var(--ink);border:1px solid rgba(255,255,255,.14);
-  border-radius:15px;padding:13px 17px;display:flex;align-items:center;gap:12px;box-shadow:var(--shadow-d);
-}
-.hero-badge .ic{width:38px;height:38px;border-radius:11px;background:rgba(126,226,184,.14);color:var(--mint);display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:800;}
-.hero-badge b{display:block;font-size:13.5px;color:#fff;}
-.hero-badge span{display:block;font-size:11.5px;color:var(--mlight);margin-top:1px;}
-
-/* ---------- ticker strip ---------- */
-.strip{background:var(--grad);color:#fff;padding:15px 0;overflow:hidden;}
-.strip-in{display:flex;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:11.5px;font-weight:800;letter-spacing:.085em;text-transform:uppercase;}
-.strip-in span{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;}
-.strip-in span::before{content:"";width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.8);}
-
-/* ---------- sections ---------- */
-section{position:relative;}
-.sec{padding:92px 0;}
-.sec-cream{background:var(--cream);}
-.sec-white{background:#FCFAF7;}
-.sec-dark{background:var(--ink);color:#fff;}
-.sec-head{max-width:760px;margin-bottom:44px;}
-.sec-head h2{font-size:clamp(34px,4.3vw,52px);font-weight:800;margin-top:16px;letter-spacing:-.035em;}
-.sec-head p{margin:16px 0 0;font-size:18px;line-height:1.6;color:var(--muted);}
-.sec-dark .sec-head p{color:var(--mlight);}
-.sec-head.center{margin-left:auto;margin-right:auto;text-align:center;}
-.sec-head.center .eyebrow{justify-content:center;}
-
-/* features */
-.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
-.feat{
-  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px 26px 24px;
-  position:relative;overflow:hidden;transition:.22s;display:flex;flex-direction:column;min-height:216px;
-}
-.feat:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#DBD0C1;}
-.feat .num{font-size:12px;font-weight:800;letter-spacing:.13em;color:var(--orange);}
-.feat .ico{
-  width:46px;height:46px;border-radius:13px;background:var(--amber-soft);color:var(--orange-d);
-  display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:18px;
-}
-.feat h3{font-size:21px;font-weight:800;letter-spacing:-.02em;}
-.feat p{margin:9px 0 0;font-size:15px;line-height:1.55;color:var(--muted);}
-.feat code{font-family:var(--mono);font-size:13px;background:#F4EFE7;padding:1px 5px;border-radius:5px;color:#4A3A2C;}
-.feat.wide{grid-column:span 2;background:var(--ink);color:#fff;border-color:var(--ink);}
-.feat.wide .num{color:var(--amber);}
-.feat.wide .ico{background:rgba(245,166,35,.16);color:var(--amber);}
-.feat.wide p{color:var(--mlight);}
-.feat.wide code{background:rgba(255,255,255,.1);color:#F4D3AE;}
-.feat.grad{background:var(--grad);border:none;color:#fff;}
-.feat.grad .num{color:rgba(255,255,255,.75);}
-.feat.grad .ico{background:rgba(255,255,255,.18);color:#fff;}
-.feat.grad p{color:rgba(255,255,255,.92);}
-.feat.grad code{background:rgba(255,255,255,.2);color:#fff;}
-.feat.grad:hover{box-shadow:0 24px 50px rgba(220,90,30,.32);}
-.feat-foot{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:18px;}
-.pill{
-  display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;font-size:11.5px;font-weight:700;
-  background:#F4EFE7;color:#5B4A3A;border:1px solid #EBE2D6;
-}
-.feat.wide .pill{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.12);color:#DDE1EE;}
-.feat.grad .pill{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.24);color:#fff;}
-
-/* gallery */
-.gal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
-.shot{
-  background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;
-  box-shadow:0 12px 34px rgba(40,25,10,.06);transition:.24s;display:flex;flex-direction:column;
-}
-.shot:hover{transform:translateY(-4px);box-shadow:var(--shadow);}
-.shot .browser-bar{height:34px;}
-.shot-img{aspect-ratio:16/11;overflow:hidden;background:#EEF0F6;border-bottom:1px solid var(--line);}
-.shot-img img{width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .5s ease;}
-.shot:hover .shot-img img{transform:scale(1.035);}
-.shot-cap{padding:17px 20px 19px;}
-.shot-cap .tag{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--orange);}
-.shot-cap h3{font-size:18.5px;font-weight:800;margin-top:6px;letter-spacing:-.015em;}
-.shot-cap p{margin:6px 0 0;font-size:13.5px;color:var(--muted);line-height:1.5;}
-.shot.wide{grid-column:span 2;}
-.shot.wide .shot-img{aspect-ratio:16/7.2;}
-
-/* under the hood */
-.dark-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:22px;align-items:start;}
-.panel{
-  background:var(--card-d);border:1px solid var(--line);border-radius:22px;padding:28px 28px 26px;
-}
-.panel h3{font-size:22px;font-weight:800;letter-spacing:-.02em;}
-.panel .sub{margin:7px 0 20px;font-size:14.5px;color:var(--mlight);line-height:1.55;}
-.stack-list{display:flex;flex-direction:column;gap:10px;}
-.stack-row{
-  display:flex;align-items:center;gap:14px;padding:13px 15px;border-radius:13px;background:rgba(255,255,255,.035);
-  border:1px solid rgba(255,255,255,.06);
-}
-.stack-ic{
-  width:38px;height:38px;border-radius:11px;background:rgba(245,166,35,.14);color:var(--amber);
-  display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;flex:none;
-}
-.stack-row b{display:block;font-size:15px;font-weight:800;color:#fff;}
-.stack-row span{display:block;font-size:13px;color:var(--mlight);margin-top:2px;line-height:1.4;}
-.metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;margin-bottom:12px;}
-.metric{padding:18px 18px 16px;border-radius:15px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);}
-.metric .big{font-size:38px;font-weight:900;line-height:1;letter-spacing:-.035em;color:var(--amber);}
-.metric .cap{margin-top:7px;font-size:12.5px;color:var(--mlight);line-height:1.4;}
-.metric.hot{background:var(--grad);border:none;}
-.metric.hot .big{color:#fff;}
-.metric.hot .cap{color:rgba(255,255,255,.9);}
-.api-box{margin-top:12px;border-radius:15px;background:#10121C;border:1px solid rgba(255,255,255,.08);padding:17px 18px;overflow:hidden;}
-.api-box .lbl{font-size:11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--amber);}
-.api-line{display:flex;align-items:center;gap:10px;margin-top:9px;font-family:var(--mono);font-size:12.5px;color:#D6DBEA;white-space:nowrap;}
-.m{display:inline-block;width:46px;text-align:center;padding:3px 0;border-radius:5px;font-size:10px;font-weight:800;flex:none;letter-spacing:.03em;}
-.m.get{background:rgba(34,197,94,.16);color:var(--mint);}
-.m.post{background:rgba(59,130,246,.2);color:#93C5FD;}
-.m.put{background:rgba(245,166,35,.16);color:#FCD38A;}
-.m.patch{background:rgba(168,85,247,.2);color:#D8B4FE;}
-.m.del{background:rgba(239,68,68,.18);color:#FCA5A5;}
-.api-foot{margin-top:12px;padding-top:11px;border-top:1px solid rgba(255,255,255,.08);font-size:12.5px;color:var(--mlight);line-height:1.5;}
-
-/* presentation callout */
-.pres-card{
-  display:grid;grid-template-columns:.95fr 1.05fr;gap:0;border-radius:28px;overflow:hidden;
-  background:var(--ink);color:#fff;box-shadow:var(--shadow-d);
-}
-.pres-left{padding:44px 42px;position:relative;overflow:hidden;}
-.pres-left::before{
-  content:"";position:absolute;left:-130px;bottom:-170px;width:420px;height:420px;border-radius:50%;
-  background:radial-gradient(circle,rgba(245,166,35,.22),transparent 66%);
-}
-.pres-left h2{font-size:clamp(30px,3.4vw,42px);font-weight:800;margin-top:16px;letter-spacing:-.03em;line-height:1.08;position:relative;}
-.pres-left p{margin:16px 0 0;font-size:16px;line-height:1.6;color:var(--mlight);max-width:440px;position:relative;}
-.pres-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;position:relative;}
-.pres-meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:26px;font-size:12.5px;color:#8F96AC;position:relative;}
-.pres-meta b{color:#fff;font-weight:700;}
-.pres-right{
-  background:var(--grad);padding:36px 40px;display:flex;align-items:center;gap:30px;justify-content:center;
-}
-.qr-wrap{width:176px;height:176px;background:#fff;border-radius:16px;padding:9px;flex:none;box-shadow:0 16px 40px rgba(110,35,0,.28);}
-.qr-wrap img{width:100%;height:100%;border-radius:7px;}
-.pres-right .txt .lbl{font-size:11.5px;font-weight:800;letter-spacing:.14em;color:rgba(255,255,255,.82);text-transform:uppercase;}
-.pres-right .txt h3{font-size:27px;font-weight:800;margin-top:9px;line-height:1.15;letter-spacing:-.02em;}
-.pres-right .txt p{font-size:13.5px;color:rgba(255,255,255,.9);margin:10px 0 0;line-height:1.55;}
-.slide-thumbs{display:flex;gap:6px;margin-top:20px;}
-.slide-thumbs span{
-  height:6px;flex:1;border-radius:99px;background:rgba(255,255,255,.28);
-}
-.slide-thumbs span:first-child{background:#fff;}
-
-/* run */
-.run-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:stretch;}
-.term{
-  background:var(--ink);border-radius:20px;padding:22px 24px;color:#D4DAEA;font-family:var(--mono);
-  font-size:13.5px;line-height:1.85;overflow-x:auto;box-shadow:var(--shadow);
-}
-.term .bar{display:flex;gap:6px;margin-bottom:14px;}
-.term .bar i{width:9px;height:9px;border-radius:50%;display:block;}
-.term .c{color:#7C849B;}
-.term .g{color:var(--mint);}
-.term .a{color:var(--amber);}
-.run-notes{display:flex;flex-direction:column;gap:12px;}
-.note{
-  background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;display:flex;gap:14px;align-items:flex-start;
-}
-.note .ic{width:36px;height:36px;border-radius:10px;background:var(--amber-soft);color:var(--orange-d);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;flex:none;}
-.note b{display:block;font-size:15px;font-weight:800;}
-.note span{display:block;font-size:13.5px;color:var(--muted);margin-top:2px;line-height:1.5;}
-.note code{font-family:var(--mono);font-size:12.5px;background:#F4EFE7;padding:1px 5px;border-radius:5px;color:#5A4634;}
-
-/* team */
-.team-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
-.member{
-  background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px;display:flex;gap:18px;align-items:flex-start;
-  box-shadow:0 12px 34px rgba(40,25,10,.05);
-}
-.ava{
-  width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;
-  font-size:20px;font-weight:900;flex:none;
-}
-.ava.grad{background:var(--grad);color:#fff;box-shadow:0 10px 24px rgba(232,98,44,.3);}
-.ava.dark{background:var(--ink);color:var(--amber);}
-.member .role{font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--orange);}
-.member h3{font-size:24px;font-weight:800;margin-top:5px;letter-spacing:-.02em;}
-.member p{margin:9px 0 0;font-size:14.5px;line-height:1.6;color:var(--muted);}
-.member .tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:13px;}
-
-/* footer */
-.footer{background:#0C0D13;color:var(--mlight);padding:44px 0 38px;border-top:1px solid rgba(255,255,255,.06);}
-.foot-grid{display:flex;justify-content:space-between;gap:26px;flex-wrap:wrap;align-items:flex-start;}
-.foot-brand{display:flex;align-items:center;gap:11px;color:#fff;font-weight:800;font-size:16px;}
-.foot-links{display:flex;flex-wrap:wrap;gap:18px;font-size:13.5px;}
-.foot-links a{color:#C9CEDD;transition:.15s;}
-.foot-links a:hover{color:var(--amber);}
-.foot-note{margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.07);font-size:12.5px;line-height:1.6;color:#7F869C;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;}
-
-/* reveal */
-.js .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease;}
-.js .reveal.in{opacity:1;transform:none;}
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto;}
-  .js .reveal{opacity:1;transform:none;transition:none;}
-  *{transition:none !important;}
-}
-
-/* responsive */
-@media (max-width:1020px){
-  .hero-grid{grid-template-columns:1fr;gap:54px;}
-  .hero-lead{max-width:680px;}
-  .hero-visual{max-width:720px;}
-  .feat-grid{grid-template-columns:repeat(2,1fr);}
-  .feat.wide{grid-column:span 2;}
-  .gal-grid{grid-template-columns:repeat(2,1fr);}
-  .shot.wide{grid-column:span 2;}
-  .dark-grid,.run-grid,.pres-card{grid-template-columns:1fr;}
-  .pres-right{justify-content:flex-start;}
-  .top-in{position:relative;}
-  .top-nav{display:none;position:absolute;top:68px;left:-20px;right:-20px;background:#12131A;border-bottom:1px solid rgba(255,255,255,.1);padding:10px 20px 16px;flex-direction:column;align-items:stretch;box-shadow:0 24px 50px rgba(0,0,0,.45);}
-  .top-nav.open{display:flex;}
-  .top-nav a{padding:12px 12px;}
-  .top-cta{margin-left:0;justify-content:center;margin-top:6px;}
-  .burger{display:block;}
-}
-@media (max-width:760px){
-  .hero{padding:56px 0 76px;}
-  .hero h1{font-size:56px;}
-  .hero-sub{font-size:19px;}
-  .hero-lead{font-size:16px;}
-  .hero-badge{right:6px;bottom:-18px;}
-  .sec{padding:68px 0;}
-  .sec-head p{font-size:16px;}
-  .feat-grid,.gal-grid,.team-grid{grid-template-columns:1fr;}
-  .feat.wide,.shot.wide{grid-column:auto;}
-  .shot.wide .shot-img{aspect-ratio:16/11;}
-  .metrics{grid-template-columns:1fr 1fr;}
-  .pres-left{padding:32px 26px;}
-  .pres-right{padding:30px 26px;flex-direction:column;align-items:flex-start;}
-  .strip-in{font-size:11px;gap:14px 22px;}
-  .hero-actions .btn{flex:1;min-width:150px;}
-}
-@media (max-width:420px){
-  .metrics{grid-template-columns:1fr;}
-  .member{padding:22px;flex-direction:column;}
-}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Теплий Сезон — магазин верхнього одягу. Каталог курток, пальт, парок та жилетів.">
+    <title>Головна - Теплий Сезон</title>
+    <!-- Tailwind CSS 4 через CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+        @keyframes slideDown {
+            0% { max-height: 0; opacity: 0; }
+            100% { max-height: 400px; opacity: 1; }
+        }
+        @keyframes slideUp {
+            0% { max-height: 400px; opacity: 1; }
+            100% { max-height: 0; opacity: 0; }
+        }
+        .animate-slide-down { animation: slideDown 0.3s ease-out forwards; }
+        .animate-slide-up { animation: slideUp 0.3s ease-in forwards; }
+        .burger-line { transition: all 0.3s ease-in-out; }
+        .line1 { top: 4px; }
+        .line2 { top: 11px; }
+        .line3 { top: 18px; }
+        .open .line1 { transform: translateY(7px) rotate(45deg); }
+        .open .line2 { opacity: 0; }
+        .open .line3 { transform: translateY(-7px) rotate(-45deg); }
+        html { scroll-behavior: smooth; }
+    </style>
 </head>
-<body>
+<body class="bg-gray-100 flex flex-col min-h-screen">
+    
+    
+    
+    <nav class="bg-blue-700 p-4 shadow-md sticky top-0 z-40">
+        <div class="container mx-auto flex justify-between items-center gap-4">
+            <a href="index.html" class="text-white text-xl font-bold transition-transform duration-300 hover:scale-105 flex items-center gap-2 shrink-0">
+                <span aria-hidden="true">🧥</span> Теплий Сезон
+            </a>
 
-<header class="top">
-  <div class="wrap top-in">
-    <a class="brand" href="#top" aria-label="Теплий Сезон — на початок">
-      <span class="brand-mark">Т</span>
-      <span>Теплий Сезон<small>ЛР №9 · ІПЗ-22</small></span>
-    </a>
-    <nav class="top-nav" id="nav">
-      <a href="#features">Що зроблено</a>
-      <a href="#gallery">Інтерфейс</a>
-      <a href="#stack">Під капотом</a>
-      <a href="#presentation">Презентація</a>
-      <a href="#run">Запуск</a>
-      <a href="https://github.com/IceStormSS/lab9" target="_blank" rel="noopener">GitHub ↗</a>
-      <a class="top-cta" href="presentation.html">Дивитись слайди →</a>
-    </nav>
-    <button class="burger" id="burger" aria-label="Відкрити меню" aria-expanded="false">☰</button>
-  </div>
-</header>
+            <!-- Меню для широких екранів -->
+            <div class="hidden lg:flex items-center gap-5">
+                <a href="index.html" class="text-yellow-300 font-bold underline underline-offset-8 decoration-2">Головна</a>
+                <a href="shop/index.html" class="text-white hover:text-blue-200 transition-colors font-medium">Каталог</a>
+                <a href="wishlist/index.html" class="relative text-white hover:text-blue-200 transition-colors font-medium flex items-center gap-1">
+                    <span aria-hidden="true">♥</span> Обране
+                    
+                </a>
+                <a href="my-orders/index.html" class="text-white hover:text-blue-200 transition-colors font-medium">Мої замовлення</a>
+                <a href="about/index.html" class="text-white hover:text-blue-200 transition-colors font-medium">Про нас</a>
+                <a href="feedback/index.html" class="text-white hover:text-blue-200 transition-colors font-medium">Відгуки</a>
+                <a href="admin/index.html" class="bg-slate-900 hover:bg-slate-800 text-white px-3 py-1.5 rounded-lg text-sm font-semibold transition shadow">Адмін-панель</a>
+                <a href="apidocs/index.html" target="_blank" rel="noopener" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-1.5 rounded-lg text-sm font-semibold transition shadow">REST API</a>
+            </div>
 
-<main id="top">
-
-<!-- HERO -->
-<section class="hero">
-  <div class="wrap hero-grid">
-    <div>
-      <div class="eyebrow">Лабораторна робота №9 · Грудень 2026</div>
-      <h1>ТЕПЛИЙ <em>СЕЗОН.</em></h1>
-      <div class="hero-sub">Інтернет-магазин верхнього одягу</div>
-      <p class="hero-lead">Від легких вітрівок до теплих зимових пуховиків: реальні фото товарів, актуальні залишки на складі, обране й швидке оформлення замовлення — на Flask + SQLite.</p>
-      <div class="hero-actions">
-        <a class="btn btn-grad" href="presentation.html">Презентація проєкту <span>→</span></a>
-        <a class="btn btn-ghost" href="#gallery">Подивитись інтерфейс</a>
-        <a class="btn btn-ghost" href="presentation.pdf" download>PDF ↓</a>
-      </div>
-      <div class="hero-stats">
-        <div class="hero-stat"><b>20</b> товарів</div>
-        <div class="hero-stat"><b>7</b> категорій</div>
-        <div class="hero-stat"><b>125</b> тестів</div>
-        <div class="hero-stat"><b>18</b> API-операцій</div>
-      </div>
-    </div>
-    <div class="hero-visual">
-      <div class="hero-browser">
-        <div class="browser-bar">
-          <span class="bdot" style="background:#FF5F57"></span>
-          <span class="bdot" style="background:#FEBC2E"></span>
-          <span class="bdot" style="background:#28C840"></span>
-          <span class="browser-url">Теплий Сезон — головна сторінка</span>
+            <!-- Кнопка мобільного меню -->
+            <button id="mobile-menu-button" type="button" aria-label="Відкрити меню" aria-expanded="false"
+                    class="lg:hidden text-white w-6 h-6 relative cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white rounded">
+                <span class="burger-line line1 block absolute left-0 h-0.5 w-6 bg-current"></span>
+                <span class="burger-line line2 block absolute left-0 h-0.5 w-6 bg-current"></span>
+                <span class="burger-line line3 block absolute left-0 h-0.5 w-6 bg-current"></span>
+            </button>
         </div>
-        <img src="presentation/assets/home_top.jpg" alt="Головна сторінка магазину Теплий Сезон" width="1000" height="700">
-      </div>
-      <div class="hero-badge">
-        <div class="ic">✓</div>
-        <div><b>125 тестів · 77% покриття</b><span>GitHub Actions · CI успішний</span></div>
-      </div>
+
+        <!-- Мобільне меню -->
+        <div id="mobile-menu" class="hidden lg:hidden overflow-hidden pt-2">
+            <a href="index.html" class="block text-white hover:text-blue-200 py-2">Головна</a>
+            <a href="shop/index.html" class="block text-white hover:text-blue-200 py-2">Каталог</a>
+            <a href="wishlist/index.html" class="block text-white hover:text-blue-200 py-2">Обране </a>
+            <a href="my-orders/index.html" class="block text-white hover:text-blue-200 py-2">Мої замовлення</a>
+            <a href="about/index.html" class="block text-white hover:text-blue-200 py-2">Про нас</a>
+            <a href="feedback/index.html" class="block text-white hover:text-blue-200 py-2">Відгуки та контакти</a>
+            <a href="admin/index.html" class="block text-yellow-300 font-bold py-2">Адмін-панель</a>
+            <a href="apidocs/index.html" target="_blank" rel="noopener" class="block text-emerald-300 font-bold py-2">REST API (Swagger)</a>
+        </div>
+    </nav>
+
+    <!-- Відображення Flash-повідомлень -->
+    <div id="flash-area" class="container mx-auto px-4 mt-4 w-full" aria-live="polite">
+        
+            
+        
     </div>
-  </div>
+
+    <main class="container mx-auto p-4 flex-grow w-full">
+        
+<!-- Банер -->
+<section class="relative overflow-hidden bg-gradient-to-br from-blue-700 via-indigo-700 to-slate-900 text-white rounded-3xl p-8 md:p-14 mb-10 shadow-xl">
+    <div class="absolute -top-24 -right-24 w-72 h-72 bg-white/10 rounded-full blur-2xl" aria-hidden="true"></div>
+    <div class="absolute -bottom-24 -left-16 w-64 h-64 bg-sky-400/20 rounded-full blur-2xl" aria-hidden="true"></div>
+    <div class="relative max-w-3xl">
+        <p class="inline-block bg-white/10 border border-white/20 text-blue-100 text-xs font-semibold tracking-widest uppercase px-3 py-1 rounded-full mb-4">
+            Колекція 2026 · верхній одяг
+        </p>
+        <h1 class="text-3xl md:text-5xl font-black mb-4 tracking-tight">Теплий Сезон</h1>
+        <p class="text-base md:text-lg mb-8 text-blue-100 max-w-2xl">
+            Від легких вітровок до теплих зимових пуховиків. Реальні фото товарів, актуальні залишки
+            на складі та швидке оформлення замовлення — усе на Flask + SQLite.
+        </p>
+        <div class="flex flex-wrap gap-3">
+            <a href="shop/index.html" class="bg-white text-blue-700 font-bold py-3 px-7 rounded-full shadow hover:bg-blue-50 transition transform hover:-translate-y-0.5">
+                Перейти до каталогу
+            </a>
+            <a href="wishlist/index.html" class="bg-white/10 border border-white/25 hover:bg-white/20 text-white font-semibold py-3 px-7 rounded-full transition">
+                ♥ Моє обране
+            </a>
+        </div>
+
+        
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-9 max-w-2xl">
+            <div class="bg-white/10 border border-white/15 rounded-xl px-4 py-3">
+                <div class="text-2xl font-extrabold">20</div>
+                <div class="text-[11px] text-blue-100 uppercase tracking-wide">Товарів</div>
+            </div>
+            <div class="bg-white/10 border border-white/15 rounded-xl px-4 py-3">
+                <div class="text-2xl font-extrabold">7</div>
+                <div class="text-[11px] text-blue-100 uppercase tracking-wide">Категорій</div>
+            </div>
+            <div class="bg-white/10 border border-white/15 rounded-xl px-4 py-3">
+                <div class="text-2xl font-extrabold">20</div>
+                <div class="text-[11px] text-blue-100 uppercase tracking-wide">У наявності</div>
+            </div>
+            <div class="bg-white/10 border border-white/15 rounded-xl px-4 py-3">
+                <div class="text-2xl font-extrabold">1</div>
+                <div class="text-[11px] text-blue-100 uppercase tracking-wide">Відгуків</div>
+            </div>
+        </div>
+        
+    </div>
 </section>
 
-<div class="strip" aria-hidden="true">
-  <div class="wrap strip-in">
-    <span>Flask 3.1</span>
-    <span>SQLite · WAL</span>
-    <span>Pillow · BLOB-фото</span>
-    <span>REST API v1 / v2</span>
-    <span>Swagger UI</span>
-    <span>pytest · 125 тестів</span>
-    <span>GitHub Actions</span>
-    <span>Docker · Nginx · Render</span>
-  </div>
+<!-- Категорії -->
+
+<section class="mb-12">
+    <div class="flex justify-between items-center mb-4">
+        <h2 class="text-xl md:text-2xl font-bold text-gray-800">Категорії</h2>
+        <a href="shop/index.html" class="text-blue-600 hover:text-blue-800 font-semibold text-sm">Увесь каталог &rarr;</a>
+    </div>
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-3">
+        
+        
+        <a href="shop/index.html?category=%D0%9A%D1%83%D1%80%D1%82%D0%BA%D0%B8"
+           class="group bg-white border border-gray-100 rounded-2xl p-4 text-center shadow-sm hover:shadow-md hover:-translate-y-0.5 transition">
+            <div class="w-12 h-12 mx-auto mb-2 rounded-xl bg-gradient-to-br from-blue-600 to-sky-500 text-white flex items-center justify-center text-2xl">
+                🧥
+            </div>
+            <div class="text-xs font-bold text-gray-800 leading-tight group-hover:text-blue-700">Куртки</div>
+            <div class="text-[11px] text-gray-600 mt-0.5">5 тов.</div>
+        </a>
+        
+        
+        <a href="shop/index.html?category=%D0%9F%D0%B0%D0%BB%D1%8C%D1%82%D0%B0"
+           class="group bg-white border border-gray-100 rounded-2xl p-4 text-center shadow-sm hover:shadow-md hover:-translate-y-0.5 transition">
+            <div class="w-12 h-12 mx-auto mb-2 rounded-xl bg-gradient-to-br from-amber-600 to-orange-400 text-white flex items-center justify-center text-2xl">
+                🧥
+            </div>
+            <div class="text-xs font-bold text-gray-800 leading-tight group-hover:text-blue-700">Пальта</div>
+            <div class="text-[11px] text-gray-600 mt-0.5">4 тов.</div>
+        </a>
+        
+        
+        <a href="shop/index.html?category=%D0%9B%D0%B5%D0%B3%D0%BA%D0%B8%D0%B9+%D0%B2%D0%B5%D1%80%D1%85%D0%BD%D1%96%D0%B9+%D0%BE%D0%B4%D1%8F%D0%B3"
+           class="group bg-white border border-gray-100 rounded-2xl p-4 text-center shadow-sm hover:shadow-md hover:-translate-y-0.5 transition">
+            <div class="w-12 h-12 mx-auto mb-2 rounded-xl bg-gradient-to-br from-teal-600 to-emerald-400 text-white flex items-center justify-center text-2xl">
+                🧢
+            </div>
+            <div class="text-xs font-bold text-gray-800 leading-tight group-hover:text-blue-700">Легкий верхній одяг</div>
+            <div class="text-[11px] text-gray-600 mt-0.5">3 тов.</div>
+        </a>
+        
+        
+        <a href="shop/index.html?category=%D0%9F%D0%B0%D1%80%D0%BA%D0%B8"
+           class="group bg-white border border-gray-100 rounded-2xl p-4 text-center shadow-sm hover:shadow-md hover:-translate-y-0.5 transition">
+            <div class="w-12 h-12 mx-auto mb-2 rounded-xl bg-gradient-to-br from-green-700 to-lime-500 text-white flex items-center justify-center text-2xl">
+                🧥
+            </div>
+            <div class="text-xs font-bold text-gray-800 leading-tight group-hover:text-blue-700">Парки</div>
+            <div class="text-[11px] text-gray-600 mt-0.5">3 тов.</div>
+        </a>
+        
+        
+        <a href="shop/index.html?category=%D0%96%D0%B8%D0%BB%D0%B5%D1%82%D0%B8"
+           class="group bg-white border border-gray-100 rounded-2xl p-4 text-center shadow-sm hover:shadow-md hover:-translate-y-0.5 transition">
+            <div class="w-12 h-12 mx-auto mb-2 rounded-xl bg-gradient-to-br from-violet-600 to-purple-400 text-white flex items-center justify-center text-2xl">
+                🦺
+            </div>
+            <div class="text-xs font-bold text-gray-800 leading-tight group-hover:text-blue-700">Жилети</div>
+            <div class="text-[11px] text-gray-600 mt-0.5">2 тов.</div>
+        </a>
+        
+        
+        <a href="shop/index.html?category=%D0%97%D0%B8%D0%BC%D0%BE%D0%B2%D0%B8%D0%B9+%D0%BE%D0%B4%D1%8F%D0%B3"
+           class="group bg-white border border-gray-100 rounded-2xl p-4 text-center shadow-sm hover:shadow-md hover:-translate-y-0.5 transition">
+            <div class="w-12 h-12 mx-auto mb-2 rounded-xl bg-gradient-to-br from-indigo-700 to-blue-400 text-white flex items-center justify-center text-2xl">
+                ❄️
+            </div>
+            <div class="text-xs font-bold text-gray-800 leading-tight group-hover:text-blue-700">Зимовий одяг</div>
+            <div class="text-[11px] text-gray-600 mt-0.5">2 тов.</div>
+        </a>
+        
+        
+        <a href="shop/index.html?category=%D0%A1%D0%BF%D0%BE%D1%80%D1%82%D0%B8%D0%B2%D0%BD%D0%B8%D0%B9+%D0%BE%D0%B4%D1%8F%D0%B3"
+           class="group bg-white border border-gray-100 rounded-2xl p-4 text-center shadow-sm hover:shadow-md hover:-translate-y-0.5 transition">
+            <div class="w-12 h-12 mx-auto mb-2 rounded-xl bg-gradient-to-br from-red-600 to-orange-500 text-white flex items-center justify-center text-2xl">
+                🎿
+            </div>
+            <div class="text-xs font-bold text-gray-800 leading-tight group-hover:text-blue-700">Спортивний одяг</div>
+            <div class="text-[11px] text-gray-600 mt-0.5">1 тов.</div>
+        </a>
+        
+    </div>
+</section>
+
+
+<!-- Популярні товари -->
+
+<section class="mb-12">
+    <div class="flex justify-between items-center mb-6">
+        <h2 class="text-xl md:text-2xl font-bold text-gray-800">Популярні товари</h2>
+        <a href="shop/index.html" class="text-blue-600 hover:text-blue-800 font-semibold text-sm">Усі товари &rarr;</a>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        
+            
+    <article class="group bg-white rounded-2xl shadow-sm hover:shadow-xl transition duration-200 border border-gray-100 overflow-hidden flex flex-col">
+        <div class="relative">
+            <a href="product/20/index.html" class="block">
+                
+    
+    <div class="relative w-full aspect-[4/3] overflow-hidden bg-gray-100 ">
+        
+            <img src="images/products/20.jpg?v=20261211173426"
+                 alt="Куртка гірськолижна"
+                 loading="lazy" decoding="async"
+                 class="w-full h-full object-cover transition duration-300 group-hover:scale-105">
+        
+
+        <span class="absolute top-3 left-3 bg-white/90 backdrop-blur-sm text-gray-800 px-2.5 py-1 rounded-full text-[11px] font-semibold shadow-sm">
+            🎿 Спортивний одяг
+        </span>
+
+        
+    </div>
+
+            </a>
+            <div class="absolute top-3 right-3">
+    
+    <form method="POST" action="wishlist/index.html" data-wishlist-toggle="20">
+        <button type="submit"
+                title="Додати в обране"
+                aria-label="Додати в обране"
+                class="flex items-center justify-center gap-1.5 rounded-lg font-semibold transition cursor-pointer
+                       h-9 w-9 bg-white/90 hover:bg-white shadow-sm text-lg
+                       text-gray-600 ">
+            <span aria-hidden="true">♡</span>
+            
+        </button>
+    </form>
+</div>
+        </div>
+
+        <div class="p-5 flex flex-col flex-grow">
+            <div class="flex items-start justify-between gap-2 mb-2">
+                <h2 class="font-bold text-gray-900 text-base leading-snug">
+                    <a href="product/20/index.html" class="hover:text-blue-700 transition">Куртка гірськолижна</a>
+                </h2>
+            </div>
+            <p class="text-gray-600 text-xs mb-3 line-clamp-2 flex-grow">Професійна гірськолижна куртка зі снігозахистом.</p>
+
+            <div class="mb-3">
+    
+    <span class="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-1 rounded-full bg-emerald-100 text-emerald-800">
+        <span class="w-1.5 h-1.5 rounded-full bg-current"></span>В наявності: 10 шт.
+    </span>
 </div>
 
-<!-- FEATURES -->
-<section class="sec sec-cream" id="features">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div class="eyebrow">Що зроблено в ЛР9</div>
-      <h2>Сім можливостей, одна мета — магазин, якому можна довіряти</h2>
-      <p>Кожна нова функція закриває реальну потребу покупця або адміністратора: від фото та залишків до безпечного оформлення замовлення.</p>
+            <div class="flex items-center justify-between pt-3 border-t border-gray-100 mt-auto">
+                <div>
+                    <span class="text-[10px] text-gray-600 block uppercase tracking-wide">Ціна</span>
+                    <span class="text-lg font-extrabold text-gray-900">5400.00 <span class="text-xs font-normal text-gray-600">грн</span></span>
+                </div>
+                <a href="product/20/index.html"
+                   class="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-4 py-2 rounded-lg text-xs transition shadow-sm">
+                    Деталі
+                </a>
+            </div>
+        </div>
+    </article>
+
+        
+            
+    <article class="group bg-white rounded-2xl shadow-sm hover:shadow-xl transition duration-200 border border-gray-100 overflow-hidden flex flex-col">
+        <div class="relative">
+            <a href="product/19/index.html" class="block">
+                
+    
+    <div class="relative w-full aspect-[4/3] overflow-hidden bg-gray-100 ">
+        
+            <img src="images/products/19.jpg?v=20261211171732"
+                 alt="Шуба штучна"
+                 loading="lazy" decoding="async"
+                 class="w-full h-full object-cover transition duration-300 group-hover:scale-105">
+        
+
+        <span class="absolute top-3 left-3 bg-white/90 backdrop-blur-sm text-gray-800 px-2.5 py-1 rounded-full text-[11px] font-semibold shadow-sm">
+            ❄️ Зимовий одяг
+        </span>
+
+        
     </div>
-    <div class="feat-grid">
-      <article class="feat reveal">
-        <div class="num">01 / ФОТО</div>
-        <div class="ico">🖼️</div>
-        <h3>Фото товарів у SQLite</h3>
-        <p>Завантаження в адмінці, перевірка <code>Pillow.verify()</code>, EXIF-поворот, стиснення до 1200 px і JPEG q82. Зберігання як BLOB із кешуванням і версійним URL.</p>
-        <div class="feat-foot"><span class="pill">ETag → 304</span><span class="pill">immutable-кеш</span><span class="pill">?v=updated_at</span></div>
-      </article>
-      <article class="feat reveal">
-        <div class="num">02 / СКЛАД</div>
-        <div class="ico">📦</div>
-        <h3>Облік складу без oversell</h3>
-        <p>Залишок списується в тій самій транзакції, що й створення замовлення. Скасування повертає товар на склад. Нестача — <code>409 Conflict</code>.</p>
-        <div class="feat-foot"><span class="pill">бейджі наявності</span><span class="pill">low-stock ≤ 3</span><span class="pill">транзакції</span></div>
-      </article>
-      <article class="feat reveal">
-        <div class="num">03 / ОБРАНЕ</div>
-        <div class="ico">❤️</div>
-        <h3>Обране в сесії</h3>
-        <p>Серце на картці товару й лічильник у навігації. Окрема сторінка <code>/wishlist</code> без реєстрації та зайвих акаунтів.</p>
-        <div class="feat-foot"><span class="pill">session-based</span><span class="pill">/wishlist</span><span class="pill">очищення списку</span></div>
-      </article>
-      <article class="feat reveal">
-        <div class="num">04 / КАТАЛОГ</div>
-        <div class="ico">🔍</div>
-        <h3>Розумний каталог</h3>
-        <p>Пошук за назвою чи описом, фільтр за категорією, ціною та наявністю. Сортування за ціною, назвою, новинками й наявністю, пагінація по 12 товарів.</p>
-        <div class="feat-foot"><span class="pill">7 категорій</span><span class="pill">whitelist сортувань</span><span class="pill">URL-стабільні фільтри</span></div>
-      </article>
-      <article class="feat reveal wide">
-        <div class="num">05 / АДМІНКА</div>
-        <div class="ico">⚙️</div>
-        <h3>Адмін-панель: склад і контент під контролем</h3>
-        <p>Дашборд показує вартість складу, позиції без залишку та товари без фото. Редагування товарів в акордеоні, керування фото, замовленнями й статусами, промокодами <code>SALE10</code>, <code>WARM20</code>, <code>WINTER15</code>, <code>VIP30</code>, клієнтами та відгуками.</p>
-        <div class="feat-foot"><span class="pill">дашборд</span><span class="pill">CRUD товарів</span><span class="pill">статуси замовлень</span><span class="pill">модерація відгуків</span></div>
-      </article>
-      <article class="feat grad reveal">
-        <div class="num">06 / API</div>
-        <div class="ico">{ }</div>
-        <h3>REST API v1 та v2</h3>
-        <p>18 операцій, спільний серіалізатор і нова пагінація v2. Поля <code>stock</code>, <code>in_stock</code>, <code>has_image</code>, <code>image_url</code>. Жива документація Swagger UI.</p>
-        <div class="feat-foot"><span class="pill">15 операцій v1</span><span class="pill">3 операції v2</span><span class="pill">/apidocs/</span></div>
-      </article>
-      <article class="feat reveal">
-        <div class="num">07 / ЯКІСТЬ</div>
-        <div class="ico">✓</div>
-        <h3>125 тестів і 77% покриття</h3>
-        <p>30 нових тестів для ЛР9: фото, склад, обране, сортування, 409/404, безпека. CI на GitHub Actions, Docker smoke-test, Locust і backup/restore drill.</p>
-        <div class="feat-foot"><span class="pill">0 невдалих</span><span class="pill">p95 = 19 мс</span><span class="pill">GitHub Actions</span></div>
-      </article>
-      <article class="feat reveal">
-        <div class="num">08 / ДОКУМЕНТАЦІЯ</div>
-        <div class="ico">📄</div>
-        <h3>Презентація та звіт</h3>
-        <p>19 слайдів у трьох форматах: веб-версія, PDF і PPTX. Плюс <code>LAB09.md</code>, <code>README.md</code>, Swagger і звіти обох учасників у <code>lab-reports/</code>.</p>
-        <div class="feat-foot"><span class="pill">веб-слайди</span><span class="pill">PDF</span><span class="pill">PPTX</span></div>
-      </article>
+
+            </a>
+            <div class="absolute top-3 right-3">
+    
+    <form method="POST" action="wishlist/index.html" data-wishlist-toggle="19">
+        <button type="submit"
+                title="Додати в обране"
+                aria-label="Додати в обране"
+                class="flex items-center justify-center gap-1.5 rounded-lg font-semibold transition cursor-pointer
+                       h-9 w-9 bg-white/90 hover:bg-white shadow-sm text-lg
+                       text-gray-600 ">
+            <span aria-hidden="true">♡</span>
+            
+        </button>
+    </form>
+</div>
+        </div>
+
+        <div class="p-5 flex flex-col flex-grow">
+            <div class="flex items-start justify-between gap-2 mb-2">
+                <h2 class="font-bold text-gray-900 text-base leading-snug">
+                    <a href="product/19/index.html" class="hover:text-blue-700 transition">Шуба штучна</a>
+                </h2>
+            </div>
+            <p class="text-gray-600 text-xs mb-3 line-clamp-2 flex-grow">Модна еко-шуба з м&#39;якого штучного хутра.</p>
+
+            <div class="mb-3">
+    
+    <span class="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-1 rounded-full bg-emerald-100 text-emerald-800">
+        <span class="w-1.5 h-1.5 rounded-full bg-current"></span>В наявності: 10 шт.
+    </span>
+</div>
+
+            <div class="flex items-center justify-between pt-3 border-t border-gray-100 mt-auto">
+                <div>
+                    <span class="text-[10px] text-gray-600 block uppercase tracking-wide">Ціна</span>
+                    <span class="text-lg font-extrabold text-gray-900">6200.00 <span class="text-xs font-normal text-gray-600">грн</span></span>
+                </div>
+                <a href="product/19/index.html"
+                   class="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-4 py-2 rounded-lg text-xs transition shadow-sm">
+                    Деталі
+                </a>
+            </div>
+        </div>
+    </article>
+
+        
+            
+    <article class="group bg-white rounded-2xl shadow-sm hover:shadow-xl transition duration-200 border border-gray-100 overflow-hidden flex flex-col">
+        <div class="relative">
+            <a href="product/18/index.html" class="block">
+                
+    
+    <div class="relative w-full aspect-[4/3] overflow-hidden bg-gray-100 ">
+        
+            <img src="images/products/18.jpg?v=20261211171732"
+                 alt="Дублянка"
+                 loading="lazy" decoding="async"
+                 class="w-full h-full object-cover transition duration-300 group-hover:scale-105">
+        
+
+        <span class="absolute top-3 left-3 bg-white/90 backdrop-blur-sm text-gray-800 px-2.5 py-1 rounded-full text-[11px] font-semibold shadow-sm">
+            ❄️ Зимовий одяг
+        </span>
+
+        
     </div>
-  </div>
+
+            </a>
+            <div class="absolute top-3 right-3">
+    
+    <form method="POST" action="wishlist/index.html" data-wishlist-toggle="18">
+        <button type="submit"
+                title="Додати в обране"
+                aria-label="Додати в обране"
+                class="flex items-center justify-center gap-1.5 rounded-lg font-semibold transition cursor-pointer
+                       h-9 w-9 bg-white/90 hover:bg-white shadow-sm text-lg
+                       text-gray-600 ">
+            <span aria-hidden="true">♡</span>
+            
+        </button>
+    </form>
+</div>
+        </div>
+
+        <div class="p-5 flex flex-col flex-grow">
+            <div class="flex items-start justify-between gap-2 mb-2">
+                <h2 class="font-bold text-gray-900 text-base leading-snug">
+                    <a href="product/18/index.html" class="hover:text-blue-700 transition">Дублянка</a>
+                </h2>
+            </div>
+            <p class="text-gray-600 text-xs mb-3 line-clamp-2 flex-grow">Тепла натуральна дублянка високої якості.</p>
+
+            <div class="mb-3">
+    
+    <span class="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-1 rounded-full bg-emerald-100 text-emerald-800">
+        <span class="w-1.5 h-1.5 rounded-full bg-current"></span>В наявності: 10 шт.
+    </span>
+</div>
+
+            <div class="flex items-center justify-between pt-3 border-t border-gray-100 mt-auto">
+                <div>
+                    <span class="text-[10px] text-gray-600 block uppercase tracking-wide">Ціна</span>
+                    <span class="text-lg font-extrabold text-gray-900">7500.00 <span class="text-xs font-normal text-gray-600">грн</span></span>
+                </div>
+                <a href="product/18/index.html"
+                   class="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-4 py-2 rounded-lg text-xs transition shadow-sm">
+                    Деталі
+                </a>
+            </div>
+        </div>
+    </article>
+
+        
+            
+    <article class="group bg-white rounded-2xl shadow-sm hover:shadow-xl transition duration-200 border border-gray-100 overflow-hidden flex flex-col">
+        <div class="relative">
+            <a href="product/17/index.html" class="block">
+                
+    
+    <div class="relative w-full aspect-[4/3] overflow-hidden bg-gray-100 ">
+        
+            <img src="images/products/17.jpg?v=20261211171732"
+                 alt="Анорак"
+                 loading="lazy" decoding="async"
+                 class="w-full h-full object-cover transition duration-300 group-hover:scale-105">
+        
+
+        <span class="absolute top-3 left-3 bg-white/90 backdrop-blur-sm text-gray-800 px-2.5 py-1 rounded-full text-[11px] font-semibold shadow-sm">
+            🧥 Парки
+        </span>
+
+        
+    </div>
+
+            </a>
+            <div class="absolute top-3 right-3">
+    
+    <form method="POST" action="wishlist/index.html" data-wishlist-toggle="17">
+        <button type="submit"
+                title="Додати в обране"
+                aria-label="Додати в обране"
+                class="flex items-center justify-center gap-1.5 rounded-lg font-semibold transition cursor-pointer
+                       h-9 w-9 bg-white/90 hover:bg-white shadow-sm text-lg
+                       text-gray-600 ">
+            <span aria-hidden="true">♡</span>
+            
+        </button>
+    </form>
+</div>
+        </div>
+
+        <div class="p-5 flex flex-col flex-grow">
+            <div class="flex items-start justify-between gap-2 mb-2">
+                <h2 class="font-bold text-gray-900 text-base leading-snug">
+                    <a href="product/17/index.html" class="hover:text-blue-700 transition">Анорак</a>
+                </h2>
+            </div>
+            <p class="text-gray-600 text-xs mb-3 line-clamp-2 flex-grow">Куртка-анорак з великою кишенею-кенгуру.</p>
+
+            <div class="mb-3">
+    
+    <span class="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-1 rounded-full bg-emerald-100 text-emerald-800">
+        <span class="w-1.5 h-1.5 rounded-full bg-current"></span>В наявності: 10 шт.
+    </span>
+</div>
+
+            <div class="flex items-center justify-between pt-3 border-t border-gray-100 mt-auto">
+                <div>
+                    <span class="text-[10px] text-gray-600 block uppercase tracking-wide">Ціна</span>
+                    <span class="text-lg font-extrabold text-gray-900">2600.00 <span class="text-xs font-normal text-gray-600">грн</span></span>
+                </div>
+                <a href="product/17/index.html"
+                   class="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-4 py-2 rounded-lg text-xs transition shadow-sm">
+                    Деталі
+                </a>
+            </div>
+        </div>
+    </article>
+
+        
+    </div>
 </section>
 
-<!-- GALLERY -->
-<section class="sec sec-white" id="gallery">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div class="eyebrow">Живий інтерфейс</div>
-      <h2>Справжні екрани застосунку</h2>
-      <p>Скриншоти зняті з локального Flask-сервера на чистій демо-базі: 20 товарів, 7 категорій, реальні фото й постери для демо-наповнення.</p>
+
+<!-- Переваги -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+    <div class="bg-white rounded-2xl shadow-sm p-6 border border-gray-100">
+        <div class="text-3xl mb-3" aria-hidden="true">⭐</div>
+        <h3 class="font-bold text-lg mb-2 text-gray-900">Якість та надійність</h3>
+        <p class="text-gray-600 text-sm">Працюємо з перевіреними виробниками та використовуємо сертифіковані матеріали.</p>
     </div>
-    <div class="gal-grid">
-      <article class="shot wide reveal">
-        <div class="shot-img"><img src="presentation/assets/catalog_filtered.jpg" alt="Каталог товарів із фільтром за категорією та сортуванням" loading="lazy"></div>
-        <div class="shot-cap">
-          <div class="tag">Каталог</div>
-          <h3>Фільтри, сортування та пагінація</h3>
-          <p>Категорія, ціна, наявність і пошук зберігаються в URL — можна ділитися посиланням на добірку.</p>
-        </div>
-      </article>
-      <article class="shot reveal">
-        <div class="shot-img"><img src="presentation/assets/product_top.jpg" alt="Сторінка товару Куртка гірськолижна з фото та залишком" loading="lazy"></div>
-        <div class="shot-cap">
-          <div class="tag">Картка товару</div>
-          <h3>Фото, ціна, залишок</h3>
-          <p>Справжнє фото з BLOB, бейдж наявності, категорія й хлібні крихти.</p>
-        </div>
-      </article>
-      <article class="shot reveal">
-        <div class="shot-img"><img src="presentation/assets/wishlist_top.jpg" alt="Сторінка обраного з двома товарами" loading="lazy"></div>
-        <div class="shot-cap">
-          <div class="tag">Обране</div>
-          <h3>Список бажань у сесії</h3>
-          <p>Лічильник у меню, серце на картці та окрема сторінка <span class="mono">/wishlist</span>.</p>
-        </div>
-      </article>
-      <article class="shot reveal">
-        <div class="shot-img"><img src="presentation/assets/admin_top.jpg" alt="Дашборд адмін-панелі Теплий Сезон" loading="lazy"></div>
-        <div class="shot-cap">
-          <div class="tag">Адмінка</div>
-          <h3>Дашборд магазину</h3>
-          <p>Замовлення, клієнти, промокоди, вартість складу й позиції без фото.</p>
-        </div>
-      </article>
-      <article class="shot reveal">
-        <div class="shot-img"><img src="presentation/assets/apidocs_scrolled.jpg" alt="Swagger UI документація REST API" loading="lazy"></div>
-        <div class="shot-cap">
-          <div class="tag">REST API</div>
-          <h3>Swagger UI</h3>
-          <p>18 операцій v1/v2 із прикладами відповідей і кодами помилок.</p>
-        </div>
-      </article>
-      <article class="shot reveal">
-        <div class="shot-img"><img src="presentation/assets/feedback.jpg" alt="Сторінка відгуків магазину" loading="lazy"></div>
-        <div class="shot-cap">
-          <div class="tag">Відгуки</div>
-          <h3>Зворотний зв'язок</h3>
-          <p>Форма з валідацією та модерацією в адмінці.</p>
-        </div>
-      </article>
-      <article class="shot reveal">
-        <div class="shot-img"><img src="presentation/assets/about.jpg" alt="Сторінка про магазин Теплий Сезон" loading="lazy"></div>
-        <div class="shot-cap">
-          <div class="tag">Про магазин</div>
-          <h3>Історія та цінності</h3>
-          <p>Сторінка бренду та блок переваг на головній.</p>
-        </div>
-      </article>
-      <article class="shot reveal">
-        <div class="shot-img"><img src="presentation/assets/home_full.jpg" alt="Повна головна сторінка магазину" loading="lazy"></div>
-        <div class="shot-cap">
-          <div class="tag">Головна</div>
-          <h3>Вітрина магазину</h3>
-          <p>Hero-блок, статистика, категорії, популярні товари й відгуки.</p>
-        </div>
-      </article>
+    <div class="bg-white rounded-2xl shadow-sm p-6 border border-gray-100">
+        <div class="text-3xl mb-3" aria-hidden="true">🚚</div>
+        <h3 class="font-bold text-lg mb-2 text-gray-900">Швидка доставка</h3>
+        <p class="text-gray-600 text-sm">Відправляємо замовлення по всій Україні протягом 1–2 днів службою Нова Пошта.</p>
     </div>
-  </div>
+    <div class="bg-white rounded-2xl shadow-sm p-6 border border-gray-100">
+        <div class="text-3xl mb-3" aria-hidden="true">🔄</div>
+        <h3 class="font-bold text-lg mb-2 text-gray-900">Обмін і повернення</h3>
+        <p class="text-gray-600 text-sm">Не підійшов розмір? Легко обміняємо або повернемо кошти протягом 14 днів.</p>
+    </div>
 </section>
 
-<!-- UNDER THE HOOD -->
-<section class="sec sec-dark dark" id="stack">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div class="eyebrow">Під капотом</div>
-      <h2>Простий стек. Серйозна інженерія.</h2>
-      <p>Без зайвих залежностей: Flask, SQLite у режимі WAL, шаблони Jinja2 і Tailwind CSS. Інфраструктура для публічного запуску — в окремій гілці <b class="mono" style="color:#fff">feature/lab09-infra</b>.</p>
+<!-- Останні відгуки -->
+
+<section class="mb-10">
+    <div class="flex justify-between items-center mb-4">
+        <h2 class="text-xl md:text-2xl font-bold text-gray-800">Відгуки клієнтів</h2>
+        <a href="feedback/index.html" class="text-blue-600 hover:text-blue-800 font-semibold text-sm">Залишити відгук &rarr;</a>
     </div>
-    <div class="dark-grid">
-      <div class="panel reveal">
-        <h3>Архітектура та стек</h3>
-        <p class="sub">Один застосунок — два способи запуску: локально/Docker і Render Blueprint.</p>
-        <div class="stack-list">
-          <div class="stack-row">
-            <div class="stack-ic">UI</div>
-            <div><b>Jinja2 · Tailwind CSS 4</b><span>20 шаблонів, адаптивні сітки, макрос картки товару, хлібні крихти</span></div>
-          </div>
-          <div class="stack-row">
-            <div class="stack-ic">BE</div>
-            <div><b>Python 3.12+ · Flask 3.1</b><span>6 Blueprints, валідація payload, серіалізатори, Pillow і Flasgger</span></div>
-          </div>
-          <div class="stack-row">
-            <div class="stack-ic">DB</div>
-            <div><b>SQLite 3 · WAL · 7 таблиць</b><span>5 індексів, фото як BLOB, ідемпотентні міграції без ORM</span></div>
-          </div>
-          <div class="stack-row">
-            <div class="stack-ic">CI</div>
-            <div><b>Docker · Nginx · Gunicorn · Render</b><span>GitHub Actions, health-check <span class="mono">/health</span>, rate limit 10 r/m, backup/restore</span></div>
-          </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        
+        <div class="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm flex flex-col justify-between">
+            <p class="text-gray-700 italic text-sm mb-3">“Чудовий магазин! Замовляла пальто оверсайз — якість перевершила очікування!”</p>
+            <div class="text-xs text-gray-600 font-medium">
+                <span class="font-bold text-gray-800">Марія Шевченко</span>
+            </div>
         </div>
-      </div>
-      <div class="panel reveal">
-        <h3>Якість у цифрах</h3>
-        <p class="sub">Успішний прогін CI 11.12.2026 · <span class="mono">main f93a269</span> · <span class="mono">feature/lab09-infra dec53f6</span></p>
-        <div class="metrics">
-          <div class="metric hot"><div class="big">125</div><div class="cap">успішних тестів pytest · 0 невдалих</div></div>
-          <div class="metric"><div class="big">77%</div><div class="cap">покриття Python-коду</div></div>
-          <div class="metric"><div class="big">409</div><div class="cap">запитів Locust · 20.83 RPS · p95 = 19 мс</div></div>
-          <div class="metric"><div class="big">18</div><div class="cap">REST-операцій · 15 у v1 + 3 у v2</div></div>
-        </div>
-        <div class="api-box">
-          <div class="lbl">Ключові маршрути API</div>
-          <div class="api-line"><span class="m get">GET</span>/api/v1/products?category=Куртки&amp;sort=price_asc</div>
-          <div class="api-line"><span class="m post">POST</span>/api/v1/orders <span style="color:#7F869C">→ 409 при нестачі</span></div>
-          <div class="api-line"><span class="m patch">PATCH</span>/api/v1/orders/{id}/status</div>
-          <div class="api-line"><span class="m get">GET</span>/api/v2/products?page=1&amp;per_page=6</div>
-          <div class="api-foot">Swagger UI: <b style="color:#fff">/apidocs/</b> · Health-check: <b style="color:#fff">/health</b> · нові поля <span class="mono">stock</span>, <span class="mono">in_stock</span>, <span class="mono">has_image</span>, <span class="mono">image_url</span></div>
-        </div>
-      </div>
+        
     </div>
-  </div>
 </section>
 
-<!-- PRESENTATION -->
-<section class="sec sec-cream" id="presentation">
-  <div class="wrap">
-    <div class="pres-card reveal">
-      <div class="pres-left">
-        <div class="eyebrow" style="color:var(--amber)">Презентація · 19 слайдів</div>
-        <h2>Від ідеї<br>до живого продукту</h2>
-        <p>Повний шлях ЛР9: мета, команда 50/50, стек, архітектура, сім можливостей, безпека, схема БД, REST API, якість, інфраструктура та розгортання.</p>
-        <div class="pres-actions">
-          <a class="btn btn-grad" href="presentation.html">Відкрити слайди <span>→</span></a>
-          <a class="btn btn-ghost" href="presentation.pdf" download>PDF ↓</a>
-          <a class="btn btn-ghost" href="presentation.pptx" download>PPTX ↓</a>
-        </div>
-        <div class="pres-meta">
-          <span><b>16:9</b> · 1280×720</span>
-          <span>Керування: <b>← →</b> або <b>пробіл</b></span>
-          <span>Повний екран: <b>F</b></span>
-        </div>
-        <div class="slide-thumbs" aria-hidden="true">
-          <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-        </div>
-      </div>
-      <div class="pres-right">
-        <div class="qr-wrap"><img src="presentation/assets/qr-pages.png" alt="QR-код на GitHub Pages проєкту" width="888" height="888"></div>
-        <div class="txt">
-          <div class="lbl">GitHub Pages · Live</div>
-          <h3>icestormss.github.io/lab9</h3>
-          <p>Ця сторінка та веб-презентація опубліковані на GitHub Pages. Flask-демо запускається локально або в Docker — інструкція нижче.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
 
-<!-- RUN -->
-<section class="sec sec-white" id="run">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div class="eyebrow">Запуск проєкту</div>
-      <h2>П'ять команд — і магазин працює локально</h2>
-      <p>GitHub Pages хостить лише статичну сторінку та презентацію. Повноцінний Flask-застосунок із SQLite запускається локально або через Docker.</p>
-    </div>
-    <div class="run-grid">
-      <div class="term reveal" role="img" aria-label="Команди для локального запуску проєкту">
-        <div class="bar"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i></div>
-        <div><span class="c"># 1 · клонувати репозиторій</span></div>
-        <div>git clone https://github.com/IceStormSS/lab9.git</div>
-        <div>cd lab9</div>
-        <div>&nbsp;</div>
-        <div><span class="c"># 2 · віртуальне середовище та залежності</span></div>
-        <div>python -m venv .venv</div>
-        <div>.venv\Scripts\activate <span class="c"># Windows</span></div>
-        <div>pip install -r requirements.txt</div>
-        <div>&nbsp;</div>
-        <div><span class="c"># 3 · запуск і перевірка</span></div>
-        <div>python app.py <span class="c"># http://127.0.0.1:5000</span></div>
-        <div>pytest -q <span class="c"># 125 passed</span></div>
-        <div>&nbsp;</div>
-        <div><span class="c"># 4 · Docker + Nginx</span></div>
-        <div>docker compose up --build <span class="c"># :8080</span></div>
-        <div><span class="g">✓</span> <span class="a">Swagger UI:</span> http://127.0.0.1:5000/apidocs/</div>
-      </div>
-      <div class="run-notes reveal">
-        <div class="note">
-          <div class="ic">1</div>
-          <div><b>Демо-дані вже в репозиторії</b><span>SQLite-база <code>db.sqlite</code> містить 20 товарів, 7 категорій, 4 промокоди та відгуки. Для чистої демонстрації використовуйте копію БД.</span></div>
-        </div>
-        <div class="note">
-          <div class="ic">2</div>
-          <div><b>Тести й покриття</b><span><code>pytest --cov=app --cov=models --cov=routes --cov=services</code> — 125 тестів, 77% покриття. CI запускається на кожен push у <code>main</code>.</span></div>
-        </div>
-        <div class="note">
-          <div class="ic">3</div>
-          <div><b>Інфраструктура — гілка <span class="mono">feature/lab09-infra</span></b><span><code>render.yaml</code> (Render Blueprint), <code>deploy/nginx/security.conf</code>, <code>tests/load/locustfile.py</code>, backup/restore drill і Postman-колекція.</span></div>
-        </div>
-        <div class="note">
-          <div class="ic">4</div>
-          <div><b>Документація</b><span><code>README.md</code>, <code>docs/LAB09.md</code>, <code>docs/presentation.html</code>, PDF/PPTX і звіти в <code>lab-reports/</code>.</span></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
 
-<!-- TEAM -->
-<section class="sec sec-cream" id="team">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div class="eyebrow">Команда</div>
-      <h2>Дві частини. Один продукт.<br><span style="white-space:nowrap">50 / 50.</span></h2>
-    </div>
-    <div class="team-grid">
-      <article class="member reveal">
-        <div class="ava grad">ОБ</div>
-        <div>
-          <div class="role">Частина 1 · 50% · застосунок</div>
-          <h3>Олександр Биков</h3>
-          <p>Фото товарів, облік складу, обране, розумний каталог, адмінка, UI/UX, розширений REST API v1/v2, 30 нових тестів, документація й презентація.</p>
-          <div class="tags"><span class="pill">Flask · Jinja2</span><span class="pill">Pillow · BLOB</span><span class="pill">REST API</span><span class="pill">pytest</span></div>
+    </main>
+
+    <footer class="bg-slate-900 text-gray-400 py-8 mt-12">
+        <div class="container mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-4 text-sm">
+            <p>&copy; 2026 Теплий Сезон. Лабораторна робота №9 — завершення розробки та презентація проєкту.</p>
+            <div class="flex flex-wrap items-center justify-center gap-4">
+                <a href="shop/index.html" class="hover:text-white transition">Каталог</a>
+                <a href="about/index.html" class="hover:text-white transition">Про нас</a>
+                <a href="apidocs/index.html" target="_blank" rel="noopener" class="hover:text-white transition">API-документація</a>
+                <a href="admin/index.html" class="hover:text-white transition">Адмін-панель</a>
+                <a href="presentation.html" class="hover:text-white transition">Презентація ЛР9</a>
+            </div>
         </div>
-      </article>
-      <article class="member reveal">
-        <div class="ava dark">ММ</div>
-        <div>
-          <div class="role">Частина 2 · 50% · інфраструктура</div>
-          <h3>Мазурик Матвій</h3>
-          <p>Render Blueprint, CI/CD і Docker smoke-test, Nginx security, rate limit, Locust-навантаження, backup/restore drill, Postman-колекція та звіт.</p>
-          <div class="tags"><span class="pill">Render · Docker</span><span class="pill">Nginx</span><span class="pill">GitHub Actions</span><span class="pill">Locust</span></div>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
+    </footer>
 
-</main>
+    <script>
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
 
-<footer class="footer">
-  <div class="wrap">
-    <div class="foot-grid">
-      <div>
-        <div class="foot-brand"><span class="brand-mark" style="width:30px;height:30px;font-size:15px;border-radius:9px">Т</span> Теплий Сезон</div>
-        <div style="margin-top:10px;font-size:13.5px;max-width:430px;line-height:1.6">Навчальний проєкт з основ програмної інженерії · ІПЗ-22 · Лабораторна робота №9 · Грудень 2026.</div>
-      </div>
-      <div class="foot-links">
-        <a href="presentation.html">Презентація</a>
-        <a href="presentation.pdf">PDF</a>
-        <a href="presentation.pptx">PPTX</a>
-        <a href="https://github.com/IceStormSS/lab9" target="_blank" rel="noopener">GitHub-репозиторій ↗</a>
-        <a href="https://github.com/IceStormSS/lab9/blob/main/docs/LAB09.md" target="_blank" rel="noopener">LAB09.md ↗</a>
-      </div>
-    </div>
-    <div class="foot-note">
-      <span>© 2026 Теплий Сезон · Биков Олександр &amp; Мазурик Матвій</span>
-      <span>GitHub Pages хостить статичну сторінку та презентацію · Flask-застосунок запускається локально / Docker / Render</span>
-    </div>
-  </div>
-</footer>
+        if (mobileMenuButton && mobileMenu) {
+            mobileMenuButton.addEventListener('click', () => {
+                const isOpen = mobileMenuButton.classList.toggle('open');
+                mobileMenuButton.setAttribute('aria-expanded', isOpen);
+                mobileMenuButton.setAttribute('aria-label', isOpen ? 'Закрити меню' : 'Відкрити меню');
 
+                if (isOpen) {
+                    mobileMenu.classList.remove('hidden', 'animate-slide-up');
+                    mobileMenu.classList.add('animate-slide-down');
+                } else {
+                    mobileMenu.classList.remove('animate-slide-down');
+                    mobileMenu.classList.add('animate-slide-up');
+                    setTimeout(() => {
+                        mobileMenu.classList.add('hidden');
+                    }, 300);
+                }
+            });
+        }
+    </script>
 <script>
-(function(){
-  var burger = document.getElementById('burger');
-  var nav = document.getElementById('nav');
-  if (burger && nav) {
-    burger.addEventListener('click', function(){
-      var open = nav.classList.toggle('open');
-      burger.setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
-    nav.querySelectorAll('a').forEach(function(a){
-      a.addEventListener('click', function(){ nav.classList.remove('open'); burger.setAttribute('aria-expanded','false'); });
-    });
-  }
-  var items = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(en){
-        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
-      });
-    }, {threshold:.12, rootMargin:'0px 0px -30px 0px'});
-    items.forEach(function(el){ io.observe(el); });
-  } else {
-    items.forEach(function(el){ el.classList.add('in'); });
-  }
-})();
+window.SITE_BASE = "";
+window.SITE_PAGE = "home";
+window.SITE_ORDER_ID = null;
+window.SITE_DATA = {"products":[{"id":1,"name":"Зимова куртка-пуховик","category":"Куртки","price":3200.0,"description":"Теплий пуховик з водовідштовхувальної тканини.","stock":10,"has_image":true,"image":"images/products/1.jpg","icon":"🧥","gradient":"from-blue-600 to-sky-500","stock_label":"В наявності: 10 шт.","stock_classes":"bg-emerald-100 text-emerald-800"},{"id":2,"name":"Демісезонна куртка","category":"Куртки","price":2400.0,"description":"Зручна вітрозахисна куртка на весну та осінь.","stock":10,"has_image":true,"image":"images/products/2.jpg","icon":"🧥","gradient":"from-blue-600 to-sky-500","stock_label":"В наявності: 10 шт.","stock_classes":"bg-emerald-100 text-emerald-800"},{"id":3,"name":"Шкіряна куртка","category":"Куртки","price":5800.0,"description":"Стильна куртка з натуральної шкіри.","stock":10,"has_image":true,"image":"images/products/3.jpg","icon":"🧥","gradient":"from-blue-600 to-sky-500","stock_label":"В наявності: 10 шт.","stock_classes":"bg-emerald-100 text-emerald-800"},{"id":4,"name":"Джинсова куртка","category":"Куртки","price":1900.0,"description":"Класична джинсовка з міцного деніму.","stock":10,"has_image":true,"image":"images/products/4.jpg","icon":"🧥","gradient":"from-blue-600 to-sky-500","stock_label":"В наявності: 10 шт.","stock_classes":"bg-emerald-100 text-emerald-800"},{"id":5,"name":"Бомбер","category":"Куртки","price":2100.0,"description":"Молодіжний легкий бомбер на блискавці.","stock":10,"has_image":true,"image":"images/products/5.jpg","icon":"🧥","gradient":"from-blue-600 to-sky-500","stock_label":"В наявності: 10 шт.","stock_classes":"bg-emerald-100 text-emerald-800"},{"id":6,"name":"Класичне пальто","category":"Пальта","price":4500.0,"description":"Елегантне двобортне пальто прямого крою.","stock":10,"has_image":true,"image":"images/products/6.jpg","icon":"🧥","gradient":"from-amber-600 to-orange-400","stock_label":"В наявності: 10 шт.","stock_classes":"bg-emerald-100 text-emerald-800"},{"id":7,"name":"Вовняне пальто оверсайз","category":"Пальта","price":5200.0,"description":"Тепле затишне пальто з натуральної вовни.","stock":10,"has_image":true,"image":"images/products/7.jpg","icon":"🧥","gradient":"from-amber-600 to-orange-400","stock_label":"В наявності: 10 шт.","stock_classes":"bg-emerald-100 text-emerald-800"},{"id":8,"name":"Тренч","category":"Пальта","price":3900.0,"description":"Класичний бежевий тренчкот.","stock":10,"has_image":true,"image":"images/products/8.jpg","icon":"🧥","gradient":"from-amber-600 to-orange-400","stock_label":"В наявності: 10 шт.","stock_classes":"bg-emerald-100 text-emerald-800"},{"id":9,"name":"Пальто-кокон","category":"Пальта","price":4800.0,"description":"Об'ємне пальто вільного силуету.","stock":10,"has_image":true,"image":"images/products/9.jpg","icon":"🧥","gradient":"from-amber-600 to-orange-400","stock_label":"В наявності: 10 шт.","stock_classes":"bg-emerald-100 text-emerald-800"},{"id":10,"name":"Вітровка","category":"Легкий верхній одяг","price":1800.0,"description":"Ультралегка вітровка для пробіжок та прогулянок.","stock":10,"has_image":true,"image":"images/products/10.jpg","icon":"🧢","gradient":"from-teal-600 to-emerald-400","stock_label":"В наявності: 10 шт.","stock_classes":"bg-emerald-100 text-emerald-800"},{"id":11,"name":"Дощовик","category":"Легкий верхній одяг","price":1500.0,"description":"Непромокальний стильний плащ-дощовик.","stock":10,"has_image":true,"image":"images/products/11.jpg","icon":"🧢","gradient":"from-teal-600 to-emerald-400","stock_label":"В наявності: 10 шт.","stock_classes":"bg-emerald-100 text-emerald-800"},{"id":12,"name":"Софтшелл","category":"Легкий верхній одяг","price":2300.0,"description":"Функціональна мембранна куртка.","stock":10,"has_image":true,"image":"images/products/12.jpg","icon":"🧢","gradient":"from-teal-600 to-emerald-400","stock_label":"В наявності: 10 шт.","stock_classes":"bg-emerald-100 text-emerald-800"},{"id":13,"name":"Жилет утеплений","category":"Жилети","price":1700.0,"description":"Зручний жилет на синтепоні для прохолодних днів.","stock":10,"has_image":true,"image":"images/products/13.jpg","icon":"🦺","gradient":"from-violet-600 to-purple-400","stock_label":"В наявності: 10 шт.","stock_classes":"bg-emerald-100 text-emerald-800"},{"id":14,"name":"Жилет пуховий","category":"Жилети","price":2000.0,"description":"Легкий та теплий жилет з пуховим наповнювачем.","stock":10,"has_image":true,"image":"images/products/14.jpg","icon":"🦺","gradient":"from-violet-600 to-purple-400","stock_label":"В наявності: 10 шт.","stock_classes":"bg-emerald-100 text-emerald-800"},{"id":15,"name":"Парка з капюшоном","category":"Парки","price":4100.0,"description":"Подовжена куртка-парка з глибоким капюшоном.","stock":10,"has_image":true,"image":"images/products/15.jpg","icon":"🧥","gradient":"from-green-700 to-lime-500","stock_label":"В наявності: 10 шт.","stock_classes":"bg-emerald-100 text-emerald-800"},{"id":16,"name":"Парка зимова з хутром","category":"Парки","price":4900.0,"description":"Зимова утеплена парка з натуральним хутром.","stock":10,"has_image":true,"image":"images/products/16.jpg","icon":"🧥","gradient":"from-green-700 to-lime-500","stock_label":"В наявності: 10 шт.","stock_classes":"bg-emerald-100 text-emerald-800"},{"id":17,"name":"Анорак","category":"Парки","price":2600.0,"description":"Куртка-анорак з великою кишенею-кенгуру.","stock":10,"has_image":true,"image":"images/products/17.jpg","icon":"🧥","gradient":"from-green-700 to-lime-500","stock_label":"В наявності: 10 шт.","stock_classes":"bg-emerald-100 text-emerald-800"},{"id":18,"name":"Дублянка","category":"Зимовий одяг","price":7500.0,"description":"Тепла натуральна дублянка високої якості.","stock":10,"has_image":true,"image":"images/products/18.jpg","icon":"❄️","gradient":"from-indigo-700 to-blue-400","stock_label":"В наявності: 10 шт.","stock_classes":"bg-emerald-100 text-emerald-800"},{"id":19,"name":"Шуба штучна","category":"Зимовий одяг","price":6200.0,"description":"Модна еко-шуба з м'якого штучного хутра.","stock":10,"has_image":true,"image":"images/products/19.jpg","icon":"❄️","gradient":"from-indigo-700 to-blue-400","stock_label":"В наявності: 10 шт.","stock_classes":"bg-emerald-100 text-emerald-800"},{"id":20,"name":"Куртка гірськолижна","category":"Спортивний одяг","price":5400.0,"description":"Професійна гірськолижна куртка зі снігозахистом.","stock":10,"has_image":true,"image":"images/products/20.jpg","icon":"🎿","gradient":"from-red-600 to-orange-500","stock_label":"В наявності: 10 шт.","stock_classes":"bg-emerald-100 text-emerald-800"}],"coupons":{"SALE10":10,"WARM20":20,"WINTER15":15,"VIP30":30},"orders":[{"id":1,"customer_name":"Олександр Коваленко","customer_phone":"+380501234567","customer_address":"м. Київ, вул. Хрещатик, 1","status":"В обробці","total_price":3200.0,"coupon_code":null,"discount_amount":0,"created_at":"2026-12-11 17:17:32","items":[{"product_id":1,"product_name":"Зимова куртка-пуховик","product_category":"Куртки","quantity":1,"price":3200.0}]},{"id":2,"customer_name":"Марія Шевченко","customer_phone":"+380679876543","customer_address":"м. Львів, вул. Городоцька, 15","status":"Нове","total_price":4680.0,"coupon_code":"SALE10","discount_amount":520.0,"created_at":"2026-12-11 17:17:32","items":[{"product_id":7,"product_name":"Вовняне пальто оверсайз","product_category":"Пальта","quantity":1,"price":5200.0}]}]};
 </script>
+<script src="static/site.js" defer></script>
 </body>
 </html>

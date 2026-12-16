@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Деталі замовлення #2 - Адмін-панель</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-gray-100 flex flex-col min-h-screen">
+    <!-- Верхня панель адмінки -->
+    <header class="bg-slate-900 text-white shadow-md">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <span class="text-xl font-black tracking-wider text-blue-400">⚙️ АДМІНКА</span>
+                <span class="text-xs bg-slate-800 text-gray-300 px-2 py-1 rounded">Теплий Сезон</span>
+            </div>
+            <div class="flex items-center gap-4 text-sm">
+                <a href="../../../index.html" class="text-gray-300 hover:text-white flex items-center gap-1 transition">
+                    &larr; На сайт
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <div class="container mx-auto px-4 py-6 flex-grow flex flex-col md:flex-row gap-6">
+        <!-- Бокове меню -->
+        <aside class="w-full md:w-64 bg-white rounded-xl shadow-sm border border-gray-200 p-4 shrink-0 h-fit">
+            <h3 class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-3 px-3">Навігація</h3>
+            <nav class="space-y-1">
+                <a href="../../../admin/index.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium hover:bg-blue-50 hover:text-blue-600 transition text-gray-700">
+                    <span>📊</span> Загальний огляд
+                </a>
+                <a href="../../../admin/orders/index.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium hover:bg-blue-50 hover:text-blue-600 transition text-gray-700">
+                    <span>📦</span> Замовлення (Частина 2)
+                </a>
+                <a href="../../../admin/coupons/index.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium hover:bg-blue-50 hover:text-blue-600 transition text-gray-700">
+                    <span>🏷️</span> Промокоди (Рівень 3)
+                </a>
+                <a href="../../../admin/feedbacks/index.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium hover:bg-blue-50 hover:text-blue-600 transition text-gray-700">
+                    <span>💬</span> Відгуки (Feedback)
+                </a>
+                <a href="../../../admin/products/index.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium hover:bg-blue-50 hover:text-blue-600 transition text-gray-700">
+                    <span>🧥</span> Товари магазину
+                </a>
+                <a href="../../../admin/customers/index.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium hover:bg-blue-50 hover:text-blue-600 transition text-gray-700">
+                    <span>👥</span> Клієнти (Рівень 2)
+                </a>
+            </nav>
+
+            <div class="mt-6 pt-6 border-t border-gray-200">
+                <h3 class="text-xs font-bold text-green-600 uppercase tracking-wider mb-2 px-3">Статус модулів:</h3>
+                <div class="px-3 py-2 bg-green-50 rounded-lg text-xs text-green-800 space-y-1">
+                    <p class="font-bold">✔ Частина 1 (Олександр): OK</p>
+                    <p class="font-bold">✔ Частина 2 (Матвій): OK</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Основна робоча зона -->
+        <main class="flex-grow">
+            <!-- Flash-повідомлення -->
+            
+                
+            
+
+            
+<div class="mb-6">
+    <a href="../../../admin/orders/index.html" class="text-sm font-semibold text-blue-600 hover:text-blue-800 flex items-center gap-1 mb-2">
+        &larr; Назад до списку замовлень
+    </a>
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div class="flex items-center gap-3">
+            <h1 class="text-2xl font-black text-gray-900">Замовлення #2</h1>
+            <span class="text-xs px-3 py-1 rounded-full font-bold
+                bg-blue-100 text-blue-700
+                ">
+                Нове
+            </span>
+        </div>
+        <span class="text-xs text-gray-400">Створено: 2026-12-11 17:17:32</span>
+    </div>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+    <!-- Стовпець 1 та 2: Склад замовлення (order_items Many-to-Many) -->
+    <div class="lg:col-span-2 space-y-6">
+        <div class="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
+            <div class="px-6 py-4 border-b border-gray-100">
+                <h2 class="text-base font-bold text-gray-900 flex items-center gap-2">
+                    <span>🧥</span> Замовлені товари (Таблиця order_items)
+                </h2>
+                <p class="text-xs text-gray-500">Зв'язок багатьох замовлень із багатьма товарами з фіксацією ціни на момент покупки</p>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-left text-sm text-gray-700">
+                    <thead class="bg-gray-50 text-xs uppercase text-gray-400 border-b border-gray-100">
+                        <tr>
+                            <th class="px-6 py-3">Товар</th>
+                            <th class="px-6 py-3">Категорія</th>
+                            <th class="px-6 py-3 text-center">К-сть</th>
+                            <th class="px-6 py-3 text-right">Ціна за од.</th>
+                            <th class="px-6 py-3 text-right">Сума</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-100">
+                        
+                        <tr class="hover:bg-gray-50">
+                            <td class="px-6 py-4 font-bold text-gray-900">
+                                Вовняне пальто оверсайз
+                                <span class="block text-xs font-normal text-gray-400">ID товару: #7</span>
+                            </td>
+                            <td class="px-6 py-4 text-xs text-gray-600">Пальта</td>
+                            <td class="px-6 py-4 text-center font-bold text-gray-900">1</td>
+                            <td class="px-6 py-4 text-right font-medium">5200.00 грн</td>
+                            <td class="px-6 py-4 text-right font-bold text-gray-900">5200.00 грн</td>
+                        </tr>
+                        
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Фінансовий підсумок -->
+            <div class="p-6 bg-gray-50 border-t border-gray-100 space-y-2 text-sm">
+                
+                <div class="flex justify-between items-center text-emerald-700 font-medium">
+                    <span>🏷️ Застосований промокод (SALE10):</span>
+                    <span>-520.00 грн</span>
+                </div>
+                
+                <div class="flex justify-between items-center text-lg font-extrabold text-gray-900 pt-2 border-t border-gray-200">
+                    <span>Загальна сума до сплати:</span>
+                    <span class="text-blue-600">4680.00 грн</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Стовпець 3: Керування статусом та дані покупця -->
+    <div class="space-y-6">
+        <!-- Зміна статусу замовлення -->
+        <div class="bg-white rounded-xl border border-gray-200 shadow-sm p-6">
+            <h3 class="text-sm font-bold text-gray-900 mb-3 flex items-center gap-2">
+                <span>🔄</span> Змінити статус замовлення
+            </h3>
+            <form method="POST" action="#" data-demo-action="1" class="space-y-3">
+                <div>
+                    <label class="block text-xs font-semibold text-gray-600 mb-1">Поточний статус:</label>
+                    <select name="status" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                        
+                            <option value="Нове" selected>Нове</option>
+                        
+                            <option value="В обробці" >В обробці</option>
+                        
+                            <option value="Відправлено" >Відправлено</option>
+                        
+                            <option value="Доставлено" >Доставлено</option>
+                        
+                            <option value="Скасовано" >Скасовано</option>
+                        
+                    </select>
+                </div>
+                <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded-lg text-sm transition shadow cursor-pointer">
+                    Зберегти статус
+                </button>
+            </form>
+        </div>
+
+        <!-- Дані покупця -->
+        <div class="bg-white rounded-xl border border-gray-200 shadow-sm p-6 text-sm">
+            <h3 class="text-sm font-bold text-gray-900 mb-3 flex items-center gap-2">
+                <span>👤</span> Інформація про клієнта
+            </h3>
+            <div class="space-y-3 text-xs">
+                <div>
+                    <span class="text-gray-400 block mb-0.5">Ім'я та прізвище:</span>
+                    <span class="font-bold text-gray-800 text-sm">Марія Шевченко</span>
+                </div>
+                <div>
+                    <span class="text-gray-400 block mb-0.5">Номер телефону:</span>
+                    <span class="font-mono text-gray-800 font-semibold text-sm">+380679876543</span>
+                </div>
+                <div>
+                    <span class="text-gray-400 block mb-0.5">Адреса доставки:</span>
+                    <span class="text-gray-700">м. Львів, вул. Городоцька, 15</span>
+                </div>
+                
+                <div>
+                    <span class="text-gray-400 block mb-0.5">ID в базі клієнтів:</span>
+                    <span class="bg-purple-50 text-purple-700 font-bold px-2 py-0.5 rounded border border-purple-200">
+                        Клієнт #2
+                    </span>
+                </div>
+                
+            </div>
+        </div>
+
+        <!-- Видалення замовлення -->
+        <div class="bg-red-50 border border-red-200 rounded-xl p-4 text-center">
+            <p class="text-xs text-red-700 mb-2 font-medium">Небезпечна зона</p>
+            <form method="POST" action="#" data-demo-action="1" onsubmit="return confirm('Ви впевнені, що бажаєте безповоротно видалити це замовлення?');">
+                <button type="submit" class="text-xs bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-4 rounded-lg transition cursor-pointer">
+                    Видалити замовлення
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+
+        </main>
+    </div>
+<script>
+window.SITE_BASE = "../../../";
+window.SITE_PAGE = "admin";
+window.SITE_ORDER_ID = null;
+window.SITE_DATA = {"products":[{"id":1,"name":"Зимова куртка-пуховик","category":"Куртки","price":3200.0,"description":"Теплий пуховик з водовідштовхувальної тканини.","stock":10,"has_image":true,"image":"images/products/1.jpg","icon":"🧥","gradient":"from-blue-600 to-sky-500","stock_label":"В наявності: 10 шт.","stock_classes":"bg-emerald-100 text-emerald-800"},{"id":2,"name":"Демісезонна куртка","category":"Куртки","price":2400.0,"description":"Зручна вітрозахисна куртка на весну та осінь.","stock":10,"has_image":true,"image":"images/products/2.jpg","icon":"🧥","gradient":"from-blue-600 to-sky-500","stock_label":"В наявності: 10 шт.","stock_classes":"bg-emerald-100 text-emerald-800"},{"id":3,"name":"Шкіряна куртка","category":"Куртки","price":5800.0,"description":"Стильна куртка з натуральної шкіри.","stock":10,"has_image":true,"image":"images/products/3.jpg","icon":"🧥","gradient":"from-blue-600 to-sky-500","stock_label":"В наявності: 10 шт.","stock_classes":"bg-emerald-100 text-emerald-800"},{"id":4,"name":"Джинсова куртка","category":"Куртки","price":1900.0,"description":"Класична джинсовка з міцного деніму.","stock":10,"has_image":true,"image":"images/products/4.jpg","icon":"🧥","gradient":"from-blue-600 to-sky-500","stock_label":"В наявності: 10 шт.","stock_classes":"bg-emerald-100 text-emerald-800"},{"id":5,"name":"Бомбер","category":"Куртки","price":2100.0,"description":"Молодіжний легкий бомбер на блискавці.","stock":10,"has_image":true,"image":"images/products/5.jpg","icon":"🧥","gradient":"from-blue-600 to-sky-500","stock_label":"В наявності: 10 шт.","stock_classes":"bg-emerald-100 text-emerald-800"},{"id":6,"name":"Класичне пальто","category":"Пальта","price":4500.0,"description":"Елегантне двобортне пальто прямого крою.","stock":10,"has_image":true,"image":"images/products/6.jpg","icon":"🧥","gradient":"from-amber-600 to-orange-400","stock_label":"В наявності: 10 шт.","stock_classes":"bg-emerald-100 text-emerald-800"},{"id":7,"name":"Вовняне пальто оверсайз","category":"Пальта","price":5200.0,"description":"Тепле затишне пальто з натуральної вовни.","stock":10,"has_image":true,"image":"images/products/7.jpg","icon":"🧥","gradient":"from-amber-600 to-orange-400","stock_label":"В наявності: 10 шт.","stock_classes":"bg-emerald-100 text-emerald-800"},{"id":8,"name":"Тренч","category":"Пальта","price":3900.0,"description":"Класичний бежевий тренчкот.","stock":10,"has_image":true,"image":"images/products/8.jpg","icon":"🧥","gradient":"from-amber-600 to-orange-400","stock_label":"В наявності: 10 шт.","stock_classes":"bg-emerald-100 text-emerald-800"},{"id":9,"name":"Пальто-кокон","category":"Пальта","price":4800.0,"description":"Об'ємне пальто вільного силуету.","stock":10,"has_image":true,"image":"images/products/9.jpg","icon":"🧥","gradient":"from-amber-600 to-orange-400","stock_label":"В наявності: 10 шт.","stock_classes":"bg-emerald-100 text-emerald-800"},{"id":10,"name":"Вітровка","category":"Легкий верхній одяг","price":1800.0,"description":"Ультралегка вітровка для пробіжок та прогулянок.","stock":10,"has_image":true,"image":"images/products/10.jpg","icon":"🧢","gradient":"from-teal-600 to-emerald-400","stock_label":"В наявності: 10 шт.","stock_classes":"bg-emerald-100 text-emerald-800"},{"id":11,"name":"Дощовик","category":"Легкий верхній одяг","price":1500.0,"description":"Непромокальний стильний плащ-дощовик.","stock":10,"has_image":true,"image":"images/products/11.jpg","icon":"🧢","gradient":"from-teal-600 to-emerald-400","stock_label":"В наявності: 10 шт.","stock_classes":"bg-emerald-100 text-emerald-800"},{"id":12,"name":"Софтшелл","category":"Легкий верхній одяг","price":2300.0,"description":"Функціональна мембранна куртка.","stock":10,"has_image":true,"image":"images/products/12.jpg","icon":"🧢","gradient":"from-teal-600 to-emerald-400","stock_label":"В наявності: 10 шт.","stock_classes":"bg-emerald-100 text-emerald-800"},{"id":13,"name":"Жилет утеплений","category":"Жилети","price":1700.0,"description":"Зручний жилет на синтепоні для прохолодних днів.","stock":10,"has_image":true,"image":"images/products/13.jpg","icon":"🦺","gradient":"from-violet-600 to-purple-400","stock_label":"В наявності: 10 шт.","stock_classes":"bg-emerald-100 text-emerald-800"},{"id":14,"name":"Жилет пуховий","category":"Жилети","price":2000.0,"description":"Легкий та теплий жилет з пуховим наповнювачем.","stock":10,"has_image":true,"image":"images/products/14.jpg","icon":"🦺","gradient":"from-violet-600 to-purple-400","stock_label":"В наявності: 10 шт.","stock_classes":"bg-emerald-100 text-emerald-800"},{"id":15,"name":"Парка з капюшоном","category":"Парки","price":4100.0,"description":"Подовжена куртка-парка з глибоким капюшоном.","stock":10,"has_image":true,"image":"images/products/15.jpg","icon":"🧥","gradient":"from-green-700 to-lime-500","stock_label":"В наявності: 10 шт.","stock_classes":"bg-emerald-100 text-emerald-800"},{"id":16,"name":"Парка зимова з хутром","category":"Парки","price":4900.0,"description":"Зимова утеплена парка з натуральним хутром.","stock":10,"has_image":true,"image":"images/products/16.jpg","icon":"🧥","gradient":"from-green-700 to-lime-500","stock_label":"В наявності: 10 шт.","stock_classes":"bg-emerald-100 text-emerald-800"},{"id":17,"name":"Анорак","category":"Парки","price":2600.0,"description":"Куртка-анорак з великою кишенею-кенгуру.","stock":10,"has_image":true,"image":"images/products/17.jpg","icon":"🧥","gradient":"from-green-700 to-lime-500","stock_label":"В наявності: 10 шт.","stock_classes":"bg-emerald-100 text-emerald-800"},{"id":18,"name":"Дублянка","category":"Зимовий одяг","price":7500.0,"description":"Тепла натуральна дублянка високої якості.","stock":10,"has_image":true,"image":"images/products/18.jpg","icon":"❄️","gradient":"from-indigo-700 to-blue-400","stock_label":"В наявності: 10 шт.","stock_classes":"bg-emerald-100 text-emerald-800"},{"id":19,"name":"Шуба штучна","category":"Зимовий одяг","price":6200.0,"description":"Модна еко-шуба з м'якого штучного хутра.","stock":10,"has_image":true,"image":"images/products/19.jpg","icon":"❄️","gradient":"from-indigo-700 to-blue-400","stock_label":"В наявності: 10 шт.","stock_classes":"bg-emerald-100 text-emerald-800"},{"id":20,"name":"Куртка гірськолижна","category":"Спортивний одяг","price":5400.0,"description":"Професійна гірськолижна куртка зі снігозахистом.","stock":10,"has_image":true,"image":"images/products/20.jpg","icon":"🎿","gradient":"from-red-600 to-orange-500","stock_label":"В наявності: 10 шт.","stock_classes":"bg-emerald-100 text-emerald-800"}],"coupons":{"SALE10":10,"WARM20":20,"WINTER15":15,"VIP30":30},"orders":[{"id":1,"customer_name":"Олександр Коваленко","customer_phone":"+380501234567","customer_address":"м. Київ, вул. Хрещатик, 1","status":"В обробці","total_price":3200.0,"coupon_code":null,"discount_amount":0,"created_at":"2026-12-11 17:17:32","items":[{"product_id":1,"product_name":"Зимова куртка-пуховик","product_category":"Куртки","quantity":1,"price":3200.0}]},{"id":2,"customer_name":"Марія Шевченко","customer_phone":"+380679876543","customer_address":"м. Львів, вул. Городоцька, 15","status":"Нове","total_price":4680.0,"coupon_code":"SALE10","discount_amount":520.0,"created_at":"2026-12-11 17:17:32","items":[{"product_id":7,"product_name":"Вовняне пальто оверсайз","product_category":"Пальта","quantity":1,"price":5200.0}]}]};
+</script>
+<script src="../../../static/site.js" defer></script>
+</body>
+</html>
